@@ -1,0 +1,13 @@
+Gói hậu kỳ postfx.min.js (đặt ở assets/vendor/) được đóng gói từ các tệp trong thư mục này.
+
+Thư viện:
+- postprocessing 6.34.3 (pmndrs, giấy phép Zlib): quầng sáng mipmap, khử răng cưa SMAA, bộ ghép hậu kỳ.
+- n8ao 1.9.4 (N8python, giấy phép CC0 / ISC): bóng tiếp xúc (ambient occlusion).
+Cả hai dùng chung bản Three.js r147 đã có trong assets/vendor (window.THREE), không nạp thêm bản Three.js thứ hai.
+
+Đóng gói lại (cần Node.js):
+  1. Ở một thư mục tạm:  npm i postprocessing@6.34.3 n8ao@1.9.4 esbuild@0.24.0
+  2. node build.mjs <đường dẫn tới node_modules ở bước 1> <đường dẫn ra>/postfx.min.js
+  3. Mở postfx.min.js, thay "sRGBTransferOETF(gl_FragColor)" bằng "LinearTosRGB(gl_FragColor)"
+     (hàm cũ có trong Three.js r147; N8AO viết cho Three.js mới hơn).
+Tắt thư viện để so sánh: thêm ?pp=0 vào cuối địa chỉ trang (dùng lại hậu kỳ tự viết trong canh3d.js).

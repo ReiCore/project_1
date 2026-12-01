@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Hồ sơ sản xuất Sài Gòn Chuẩn Vị: ý tưởng, kịch bản, storyboard, danh sách cảnh cần chụp, quy trình, phân công, kiểm thử và ghi công.">
+  <title>Hồ sơ sản xuất · Sài Gòn Chuẩn Vị</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .doc{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,110px) var(--gutter) 80px}
+    .doc-hero h1{margin:0;font-family:var(--f-brush);font-weight:400;font-size:clamp(3rem,7vw,5.4rem);line-height:.98}
+    .doc-hero h1 em{font-style:normal;color:var(--bulb)}
+    .doc-hero p{max-width:60ch;color:var(--steam-dim);font-size:18px;margin:22px 0 0}
+    .toc{margin:44px 0 0;padding:22px 26px;background:var(--night-2);border:1px solid #2c2925;border-radius:4px;columns:2;column-gap:40px}
+    .toc a{display:block;padding:5px 0;text-decoration:none;color:var(--steam);font-weight:600;font-size:15px;break-inside:avoid}
+    .toc a:hover{color:var(--bulb)}
+    .toc a span{display:inline-block;min-width:30px;color:var(--bulb);font-variant-numeric:tabular-nums}
+    .doc section{padding-top:clamp(64px,8vw,96px)}
+    .doc h2{margin:0 0 20px;font-family:var(--f-sign);font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:.015em;text-transform:uppercase;color:var(--bulb)}
+    .doc h3{margin:32px 0 10px;font-size:19px;font-weight:800}
+    .doc p,.doc li{max-width:72ch;color:#ddd8ce}
+    .doc ul,.doc ol{padding-left:22px}
+    .doc li{margin:6px 0}
+    .lede{font-family:var(--f-brush);font-size:clamp(24px,2.6vw,32px);line-height:1.25;color:var(--steam);max-width:30ch;margin:0 0 18px}
+    .tbl{overflow-x:auto;margin:18px 0;border:1px solid #2c2925;border-radius:4px}
+    table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+    th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid #2c2925}
+    th{background:var(--night-2);color:var(--bulb);font-weight:700;white-space:nowrap;position:sticky;top:0}
+    td{color:#ddd8ce}
+    tr:last-child td{border-bottom:0}
+    td.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--steam)}
+    td code{white-space:nowrap}
+    .fill td{height:44px}
+    .note{padding:16px 20px;background:var(--night-2);border:1px dashed #4f483f;border-radius:4px;color:var(--steam-dim);font-size:15px;max-width:none}
+    .note b{color:var(--steam)}
+    .check{list-style:none;padding:0}
+    .check li{position:relative;padding-left:32px}
+    .check li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:1.5px solid var(--bulb);border-radius:3px}
+    .back{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--bulb);margin-bottom:28px}
+    .back svg{width:18px;height:18px;transform:rotate(180deg)}
+    @media (max-width:700px){.toc{columns:1}}
+    @media print{:root{--night:#fff;--night-2:#f2f2f2;--steam:#111;--steam-dim:#333;--bulb:#7a3b00}body{background:#fff;color:var(--steam)}.topbar,.foot,.back{display:none}.doc p,.doc li,td{color:var(--steam)}}
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.4 10.9c.6.5.9 1.1.9 1.8V17h5v-1.3c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3z" fill="currentColor"/><path d="M9.5 19h5M10.3 21h3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Sài Gòn Chuẩn Vị, về trang chủ">
+    <svg class="brand-bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg>
+    <span class="brand-name">Sài Gòn <b>Chuẩn Vị</b></span>
+  </a>
+  <nav class="topnav" aria-label="Mục lục hồ sơ">
+    <a href="#y-tuong">Ý tưởng</a><a href="#storyboard">Storyboard</a><a href="#danh-sach-canh">Cảnh cần chụp</a><a href="#quy-trinh">Quy trình</a><a href="#ghi-cong">Ghi công</a>
+  </nav>
+</header>
+
+<main class="doc" id="noi-dung">
+  <a class="back" href="index.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Về con hẻm</a>
+  <div class="doc-hero">
+    <h1>Hồ sơ<br><em>sản xuất.</em></h1>
+    <p>Mọi thứ phía sau website Sài Gòn Chuẩn Vị: ý tưởng, kịch bản, storyboard, danh sách cảnh cần chụp, quy trình làm, phân công, kiểm thử và ghi công. Trang này in được (Ctrl+P) để nộp kèm báo cáo.</p>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#y-tuong"><span>1</span>Ý tưởng &amp; đối tượng</a>
+    <a href="#chat-lieu"><span>2</span>Năm chất liệu đa phương tiện</a>
+    <a href="#kich-ban"><span>3</span>Kịch bản trải nghiệm</a>
+    <a href="#storyboard"><span>4</span>Kịch bản phim &amp; storyboard</a>
+    <a href="#danh-sach-canh"><span>5</span>Danh sách cảnh cần chụp/quay</a>
+    <a href="#am-thanh"><span>6</span>Âm thanh</a>
+    <a href="#quy-trinh"><span>7</span>Quy trình sản xuất</a>
+    <a href="#phan-cong"><span>8</span>Phân công</a>
+    <a href="#kiem-thu"><span>9</span>Kiểm thử</a>
+    <a href="#thuyet-trinh"><span>10</span>Kịch bản thuyết trình</a>
+    <a href="#ghi-cong"><span>11</span>Nguồn &amp; ghi công</a>
+  </nav>
+
+  <section id="y-tuong" aria-labelledby="h-y-tuong">
+    <h2 id="h-y-tuong">1. Ý tưởng &amp; đối tượng</h2>
+    <p class="lede">Chuẩn vị Sài Gòn không nằm trong công thức, mà trong cách gọi, cách ăn và nhịp của từng quán.</p>
+    <p><b>Chủ đề:</b> văn hóa ăn uống đường phố Sài Gòn qua bốn món quen: bánh mì, hủ tiếu gõ, cơm tấm, cà phê sữa đá.</p>
+    <p><b>Thông điệp:</b> “Theo đèn tìm vị chuẩn.” Người xem đi dọc một con hẻm đêm, theo một dây bóng đèn, ghé từng quán để biết ăn sao cho đúng điệu.</p>
+    <p><b>Đối tượng:</b> sinh viên, người trẻ, người thích tìm hiểu văn hóa ẩm thực qua câu chuyện ngắn; người ở xa muốn biết “ăn như người Sài Gòn” là thế nào.</p>
+    <p><b>Mục tiêu trải nghiệm:</b> trong 3 đến 5 phút, người xem hiểu vị chuẩn của từng món nằm ở đâu, tự tay “gọi món” ở cả bốn quán, xem phim 90 giây, rồi tải về một tấm biển quán của riêng mình.</p>
+    <p><b>Vì sao chọn hình thức hẻm đêm:</b> ở Sài Gòn, biển hiệu và dây đèn là cách người ta tìm quán. Mỗi quán có một chất liệu biển riêng (kính xe đẩy, bìa carton viết tay, biển tôn đỏ, bạt xanh), nên mỗi món có một giọng nói riêng mà vẫn chung một con đường.</p>
+  </section>
+
+  <section id="chat-lieu" aria-labelledby="h-chat-lieu">
+    <h2 id="h-chat-lieu">2. Năm chất liệu đa phương tiện</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Chất liệu</th><th>Vai trò trong câu chuyện</th><th>Thực hiện</th></tr></thead>
+      <tbody>
+        <tr><td><b>Văn bản</b></td><td>Giải thích vị chuẩn nằm ở đâu, câu gọi món, điều nên tránh.</td><td>Nhóm biên soạn từ hiểu biết chung về văn hóa ăn uống Sài Gòn; giọng văn gần gũi, câu ngắn.</td></tr>
+        <tr><td><b>Hình ảnh</b></td><td>Cho thấy món ăn và không gian thật của quán.</td><td>10 ảnh nhóm tự chụp, 3 ảnh toàn cảnh 360° (xem mục 5) và minh họa nét vẽ SVG cho biển hiệu, dây đèn, ổ bánh mì, phin cà phê. Khi chưa có ảnh 360°, phần “Đứng giữa hẻm” dựng con hẻm ba chiều bằng code (shader dò tia trên WebGL) và ghi rõ trên khung hình đó là bản dựng.</td></tr>
+        <tr><td><b>Âm thanh</b></td><td>Mỗi quán một “tiếng”: gõ tre, vỏ bánh giòn, than xèo, đá chạm ly; nền phố đêm.</td><td>Tổng hợp trực tiếp bằng Web Audio API trong trình duyệt (file <code>audio.js</code>). Không tự phát; người xem chủ động bật. Trong phần “Đứng giữa hẻm”, mỗi quán là một nguồn âm đặt trong không gian ba chiều (HRTF): quay đầu thì tiếng đổi tai, lại gần thì tiếng to và rõ hơn. Trên cả trang, bốn quán kêu suốt và to nhỏ theo chỗ người xem đang cuộn tới: đi qua đoạn hẻm nối giữa hai quán là nghe quán cũ lùi dần, quán mới rõ dần.</td></tr>
+        <tr><td><b>Video</b></td><td>Cô đọng cả con hẻm trong 90 giây.</td><td>Phim “Một đêm theo đèn”, 90 giây, 10 cảnh dựng từ 10 ảnh: chuyển động máy chậm, chuyển cảnh mờ chồng, nhãn từng quán, nhạc nền và tiếng động theo cảnh. Phụ đề WebVTT và bản lời dẫn dạng chữ.</td></tr>
+        <tr><td><b>Tương tác</b></td><td>Biến người xem thành khách: tự gọi món, được “chủ quán” phản hồi.</td><td>Đứng giữa hẻm là một màn chơi góc nhìn thứ nhất: tự đi lại trong hẻm (phím W A S D hoặc cần gạt cảm ứng), theo dây đèn ghé đủ bốn quán để đóng dấu vào sổ, nghe tiếng gõ để tìm và gọi gánh hủ tiếu, đủ bốn quán thì dây đèn chạy sáng mừng. Nướng lại ổ và kẹp bánh mì đúng thứ tự; nghe tiếng gõ để gọi hủ tiếu đúng lúc gánh qua cửa; nướng sườn bằng tai, pha nước mắm, dọn dĩa và chan từng muỗng; gọi đúng tên món cà phê, pha phin, rồi kéo ghế ngồi vỉa hè. Không có một đáp án: chủ quán phân biệt “sai thật” (vỏ khét, nước mắm mặn chát, đổ hết chén) với “khác gu”, và gọi tên kiểu của từng người. Bốn quán dùng chung một “sổ gọi món”: quán sau nhắc lại khẩu vị khách đã gọi ở quán trước. Một mẩu sổ carton ghim ở góc màn hình đi theo người xem suốt trang và dùng chung với màn chơi 360°: ghé quán trong hẻm hay dừng lại đọc quán trên trang đều được ghi “đã ghé”, gọi món đạt thì đóng dấu “chuẩn”, và sổ luôn chỉ quán kế tiếp còn thiếu. Giữa hai quán có một đoạn hẻm nối: dây đèn bật dần, biển quán phía trước đung đưa, nền đổi màu dần sang chất liệu quán sau. Cuộn từ đầu trang xuống, máy quay của hẻm thu nhỏ 3D lao vào hẻm rồi tan vào bóng đêm, và màn chơi 360° hiện lên ngay chỗ đó, phủ vừa màn hình (dừng lưng chừng thì trang hút nhẹ cho khung vào đúng chỗ); lời giới thiệu nằm trên tấm carton mở đầu. Bấm “Vào quán” thì không cuộn vèo qua trang: màn hình tối lại, dây đèn chớp chớp rồi sáng, biển quán hiện ra kèm tiếng của quán, rồi mở ra ngay trong quán; biển chỉ đường “Ra lại hẻm” đưa về đúng chỗ đang đứng, đúng hướng nhìn, màn chơi chạy tiếp. Cả trang chỉ có một nút bật tiếng, trên thanh đầu trang (lúc màn chơi phủ kín màn hình thì hiện đúng nút đó trong khung). Luật “ăn liền” có hệ quả theo thời gian thật: bánh mì để lâu thì nguội, hủ tiếu để lâu thì sợi nở. Cuối hành trình, biển quán được điền sẵn từ sổ gọi món, vẽ bằng Canvas và tải về PNG.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="kich-ban" aria-labelledby="h-kich-ban">
+    <h2 id="h-kich-ban">3. Kịch bản trải nghiệm</h2>
+    <ol>
+      <li><b>Đầu hẻm (mở đầu):</b> dây bóng đèn bật sáng từng bóng, bốn biển quán treo trên dây. Tiêu đề “Theo đèn tìm vị chuẩn.” Nút “Đi vào hẻm”, nút bật tiếng.</li>
+      <li><b>Đứng giữa hẻm (màn chơi):</b> bấm “Đi vào hẻm” là tới con hẻm đêm. Tấm carton ở đầu hẻm chỉ cách chơi; bấm “Vào hẻm” thì máy quay hạ từ trên cao ngoài phố xuống ngang tầm mắt, màn hình chuyển toàn màn hình. Người chơi tự đi lại bằng W A S D (cần gạt trên điện thoại), kéo để nhìn quanh, va vào tường, xe, ghế thì dừng. Trời mưa lất phất, hạt mưa sáng lên khi rơi ngang bóng đèn, vũng nước gợn vòng; nút “Tắt mưa” ở góc trên cho trời tạnh (hạt mưa thưa dần rồi dứt, mái và dù còn nhỏ giọt thêm một lúc, mặt đường vẫn ướt soi bóng đèn), bấm lại “Bật mưa” thì mưa rơi lại, cả ở hẻm 3D đầu trang và trong tiếng hẻm. Tới trước quán thì hiện nút “Ghé quán” mang chất liệu của quán; ghé đủ bốn quán thì sổ được đóng đủ dấu, dây đèn chạy sáng và tấm biển tôn “Đủ bốn quán rồi!” hiện ra. Bản đồ carton vẫn cho đi nhanh tới đầu, giữa, cuối hẻm. Mỗi biển quán còn tối cho tới khi người xem nhìn thẳng vào nó một lúc thì mới sáng đèn. Bật tiếng thì mỗi quán phát tiếng từ đúng hướng của mình: tiếng rắc vỏ bánh ở xe kính, than xèo và quạt nan ở quán cơm tấm, đá chạm ly ở quán cà phê, xe máy ngoài phố lớn sau lưng. Chú bán hủ tiếu đội nón lá đẩy gánh đi dọc hẻm, hai tay nắm thanh đẩy, bước chân khớp với tốc độ xe, tới cuối hẻm thì quay đầu xe đi ngược lại; người xem nghe tiếng gõ, quay về phía nó rồi gọi “Hủ tiếu ơi!”, chú đẩy gánh tới trước mặt rồi đứng lại, quay sang người xem: “Có liền! Ăn gì nè?”. Trời mưa nên quán nào cũng có chỗ che: quán cơm tấm có mái tôn vươn ra che cả bếp than, bàn và khách (đỡ bằng giá sắt chéo bắt vào tường, không dựng cột giữa hẻm), xe hủ tiếu cắm một cây dù tám múi đỏ kem che cả xe lẫn người đẩy, xe bánh mì đậu trước tiệm cắt tóc đã kéo cửa cuốn nên kéo mái hiên bạt sọc xanh trắng của tiệm ra che cả xe, cô bán và chỗ khách đứng mua (gắn ngay dưới biển neon, đứng ở đầu hẻm vẫn thấy biển), quán cà phê ngồi dưới bạt xanh; nước nhỏ giọt từ mép mái, diềm bạt và vành dù, dưới mái, dưới dù, dưới bạt thì không có hạt mưa rơi xuyên qua. Quán nào cũng có người: cô bán bánh mì đứng sau xe kính, cô bán cơm tấm cầm quạt nan quạt bếp than và anh khách dân văn phòng ngồi ghế nhựa chờ cơm, cô bán cà phê trẻ mặc đồ bộ đứng nói chuyện với khách, chị khách đội mũ ngồi ghế nhựa ngắm phố, ông cụ ngồi bên bàn thấp. Bản đồ hẻm vẽ trên miếng carton cho biết mình đứng đâu, đang nhìn hướng nào. Bấm biển quán thì hiện tấm thẻ đúng chất liệu quán đó, có nút “Vào quán” dẫn xuống phần quán bên dưới.</li>
+      <li><b>Ba luật của hẻm:</b> tấm carton viết tay ba thói quen chung: gọi rõ, tự nêm, ăn liền.</li>
+      <li><b>Quán bánh mì:</b> năm lớp làm nên vị chuẩn. Người xem nướng lại ổ (lấy ra sớm thì vỏ mềm, để lâu thì khét), rồi kẹp theo thứ tự: pate, bơ sát ruột bánh; thịt chả ở giữa; rau, đồ chua trên cùng. Thập cẩm, ổ pate, ổ chả, ổ chay hay “bánh mì không” đều là kiểu chuẩn. Ổ đạt thì phải “cắn” khi vỏ còn giòn (30 giây); để lâu, ổ bánh xỉn màu và cô nhắc.</li>
+      <li><b>Gánh hủ tiếu gõ:</b> người xem ra cửa chờ; gánh đi ngang hẻm, tiếng gõ “cóc, cóc cóc” to dần và lệch tai theo hướng gánh. Phải gọi vọng ra “Hủ tiếu ơi!” đúng lúc gánh qua trước cửa: gọi sớm chú chưa nghe, gọi trễ thì lỡ, chờ vòng sau. Chọn sợi, nước hay khô, đồ thêm; chú chạy về trụng sợi rồi bưng tô tới tận cửa. Tô tới thì ăn liền trước khi sợi nở (40 giây).</li>
+      <li><b>Quán cơm tấm:</b> biển tôn đỏ. Pha chén nước mắm bằng bốn thanh (đường, nước mắm, chanh, tỏi ớt); biểu đồ đặt chén của khách cạnh chén của cô, và cô gọi tên kiểu: ngọt dịu, đậm đà, chua thanh, cân bằng. Nướng sườn bằng tai: tiếng xèo đổi sang lách tách là lật được; sườn vàng đều hay cháy cạnh đều chuẩn, để quá là khét. Dọn dĩa theo gu rồi chan nước mắm từng muỗng; đổ hết chén một lần là cơm nhão.</li>
+      <li><b>Quán cà phê:</b> cả màn hình là tấm bạt xanh. Gọi món (đen đá, sữa đá, bạc xỉu, hay “nâu đá” để nghe cô nhắc tên gọi Sài Gòn) và chọn số muỗng; mỗi lựa chọn là một kiểu, từ “đen không đường” tới “sữa đá ngọt đậm, kiểu chú xe ôm”. Pha phin, phải chờ phin nhỏ hết. Xong thì kéo ghế ngồi vỉa hè: xe chạy ngang, đá tan theo thời gian thật, trà đá rót thêm miễn phí. Ngược với hai quán trên, ở đây ngồi tới tan đá vẫn là đúng điệu.</li>
+      <li><b>Thước phim:</b> 90 giây đi lại cả con hẻm (cao trào cảm xúc).</li>
+      <li><b>Treo biển quán của bạn (kết):</b> sổ gọi món liệt kê những gì người xem đã gọi ở từng quán; món và câu gọi món trên biển được điền sẵn từ sổ. Người xem đặt tên quán, chọn chất liệu, sửa câu nếu muốn, rồi tải về tấm biển.</li>
+      <li><b>Cuối hẻm:</b> “Chuẩn vị không nằm trong công thức. Nó nằm trong hẻm.”</li>
+    </ol>
+    <p>Dây đèn chạy dọc mép phải trang, các bóng sáng dần khi người xem đi sâu vào hẻm. Đây là sợi chỉ dẫn đường của cả trải nghiệm.</p>
+    <p><b>Con hẻm nhớ khách.</b> Mỗi lựa chọn được ghi vào “sổ gọi món”, và các quán đọc chung cuốn sổ đó. Kẹp bánh mì không ớt thì sang hủ tiếu, chú bán nói “Ớt chú để riêng”; sang cơm tấm, chén nước mắm không tỏi ớt vẫn được tính là chuẩn, theo kiểu của khách. Pha nước mắm thiên ngọt thì cô bán cà phê cho thêm sữa. Để ổ bánh mì nguội thì chú hủ tiếu dặn ăn liền. Không có thứ tự bắt buộc, ghé quán nào trước cũng được. Ý đồ: “chuẩn vị” không phải một công thức cố định, mà là cách gọi và cách ăn của từng người trong nhịp của hẻm.</p>
+  </section>
+
+  <section id="storyboard" aria-labelledby="h-storyboard">
+    <h2 id="h-storyboard">4. Kịch bản phim &amp; storyboard</h2>
+    <p><b>Phim:</b> “Một đêm theo đèn”, 90 giây, 1920×1080, 30 khung/giây. 10 cảnh × 9 giây, chuyển cảnh mờ chồng 0,9 giây. Lời dẫn thể hiện bằng chữ (phụ đề), có thể thu thêm giọng đọc. Nhạc nền: bản lo-fi “Sài Gòn đêm” 32 nhịp tổng hợp bằng Web Audio, dài vừa đúng 90 giây (mục 6).</p>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>Thời gian</th><th>Cỡ cảnh · máy</th><th>Hình</th><th>Âm thanh</th><th>Lời dẫn</th></tr></thead>
+      <tbody id="sb-body">
+        <tr><td class="num">1</td><td class="num">00:00–00:09</td><td>Toàn · máy đứng yên, chân máy</td><td>Đầu hẻm chập tối, dây bóng đèn bật sáng từng bóng.</td><td>Công tắc, nền phố, xe máy xa</td><td>Sài Gòn về đêm, hẻm nào cũng có một dây đèn.</td></tr>
+        <tr><td class="num">2</td><td class="num">00:09–00:18</td><td>Trung · lia nhẹ trái sang phải</td><td>Xe bánh mì kính, tay người bán nướng lại ổ bánh.</td><td>Than tí tách, vỏ bánh giòn</td><td>Ổ bánh phải nướng lại, cho vỏ giòn lên.</td></tr>
+        <tr><td class="num">3</td><td class="num">00:18–00:27</td><td>Đặc tả · cầm tay, góc trên</td><td>Rạch ổ bánh, quết pate, bơ, xếp đồ chua, ngò.</td><td>Tiếng dao, tiếng rắc</td><td>Pate một mặt, bơ một mặt, đồ chua cho đủ vị.</td></tr>
+        <tr><td class="num">4</td><td class="num">00:27–00:36</td><td>Trung · máy theo người bán</td><td>Người bán hủ tiếu gõ đi vào hẻm, gõ thanh tre.</td><td>“Cóc, cóc cóc”</td><td>Có món tự tìm tới mình, bằng tiếng gõ.</td></tr>
+        <tr><td class="num">5</td><td class="num">00:36–00:45</td><td>Cận · từ trên xuống</td><td>Chan nước lèo vào tô, hơi nước bốc; thêm giá, tóp mỡ.</td><td>Chan nước, muỗng chạm tô</td><td>Nước lèo trong, thêm giá, thêm tóp mỡ.</td></tr>
+        <tr><td class="num">6</td><td class="num">00:45–00:54</td><td>Đặc tả · thấp ngang vỉ</td><td>Sườn trên vỉ than hồng, quạt cho khói bốc.</td><td>Than xèo xèo, quạt nan</td><td>Sườn nướng than, khói cũng là một phần của vị.</td></tr>
+        <tr><td class="num">7</td><td class="num">00:54–01:03</td><td>Trung · góc 45°</td><td>Dĩa cơm tấm, rưới mỡ hành, chan nước mắm.</td><td>Muỗng nĩa chạm dĩa</td><td>Chan nước mắm từ từ. Ngọt dịu mới chuẩn.</td></tr>
+        <tr><td class="num">8</td><td class="num">01:03–01:12</td><td>Đặc tả · macro, chiếu ngược sáng</td><td>Phin nhỏ từng giọt xuống lớp sữa đặc.</td><td>Giọt cà phê</td><td>Chờ phin. Chậm lại một nhịp.</td></tr>
+        <tr><td class="num">9</td><td class="num">01:12–01:21</td><td>Toàn · máy đứng, tốc độ chậm</td><td>Khuấy sữa, đổ vào ly đá; hàng ghế nhựa quay ra đường, xe chạy mờ.</td><td>Đá chạm ly, xe máy</td><td>Ngồi quay ra đường, nhìn phố đi qua.</td></tr>
+        <tr><td class="num">10</td><td class="num">01:21–01:30</td><td>Toàn · máy lùi chậm</td><td>Hẻm khuya, quán dọn ghế, dây đèn tắt dần; hiện tên phim.</td><td>Nền phố lặng dần</td><td>Chuẩn vị không nằm trong công thức. Nó nằm trong hẻm.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><b>Bản dựng hiện tại</b> (<code>assets/phim/phim-chuan-vi.mp4</code>, 1920×1080, H.264/AAC, 37 MB) theo đúng bảng này: mỗi cảnh 9 giây; mở đầu dây đèn bật và hiện tên phim, kết thúc dây đèn tắt dần. Phim được dựng bằng canvas và ghi lại bằng MediaRecorder trong trình duyệt, nhạc và tiếng động phát cùng lúc nên khớp hình. Khi nhóm thay ảnh hoặc quay clip thật, dựng lại và ghi đè cùng tên file; phụ đề dùng <code>assets/phim/phu-de.vtt</code>. Nếu không có file phim, website tự quay về animatic.</p>
+  </section>
+
+  <section id="danh-sach-canh" aria-labelledby="h-dsc">
+    <h2 id="h-dsc">5. Danh sách cảnh cần chụp/quay</h2>
+    <p>Đặt ảnh vào <code>assets/anh/</code> <b>đúng tên file</b>, website tự hiện ảnh, không cần sửa code. Ảnh JPG, cạnh dài 1600–2400 px, mỗi ảnh nên dưới 600 KB. Mỗi cảnh phim quay 8–12 giây, giữ máy ổn định, chừa 2 giây đầu và cuối.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Đã có</th><th>Tên file</th><th>Dùng ở</th><th>Cỡ cảnh · khổ</th><th>Mô tả &amp; ánh sáng</th></tr></thead>
+      <tbody>
+        <tr><td>☐</td><td><code>banh-mi.jpg</code></td><td>Quán bánh mì, cảnh 3</td><td>Đặc tả · 4:5 dọc</td><td>Ổ bánh cắt chéo, thấy đủ lớp. Đèn vàng từ trái, nền tối.</td></tr>
+        <tr><td>☐</td><td><code>banh-mi-xe.jpg</code></td><td>Cảnh 2</td><td>Trung · 16:9</td><td>Xe bánh mì kính, tay nướng lại ổ bánh. Thấy chữ trên kính.</td></tr>
+        <tr><td>☐</td><td><code>hu-tieu-go.jpg</code></td><td>Quán hủ tiếu, cảnh 4</td><td>Toàn/trung · 16:7</td><td>Người bán gõ thanh tre trong hẻm. <b>Xin phép trước khi chụp người.</b></td></tr>
+        <tr><td>☐</td><td><code>hu-tieu-to.jpg</code></td><td>Quán hủ tiếu, cảnh 5</td><td>Cận · 1:1</td><td>Tô vừa chan nước, hơi bốc, thấy tóp mỡ. Chụp từ trên xuống.</td></tr>
+        <tr><td>☐</td><td><code>com-tam.jpg</code></td><td>Quán cơm tấm, cảnh 7</td><td>Trung · 3:2</td><td>Dĩa sườn bì chả, trứng ốp la, mỡ hành, đồ chua, chén nước mắm. Góc 45°.</td></tr>
+        <tr><td>☐</td><td><code>com-tam-than.jpg</code></td><td>Quán cơm tấm, cảnh 6</td><td>Đặc tả · 16:7</td><td>Sườn trên vỉ, than hồng, khói. Tốc độ 1/250 s trở lên.</td></tr>
+        <tr><td>☐</td><td><code>ca-phe-phin.jpg</code></td><td>Quán cà phê, cảnh 8</td><td>Đặc tả · 4:5 dọc</td><td>Giọt cà phê rơi khỏi phin. Đèn chiếu ngược để giọt sáng.</td></tr>
+        <tr><td>☐</td><td><code>ca-phe-ghe.jpg</code></td><td>Quán cà phê, cảnh 9</td><td>Toàn · 3:2</td><td>Hàng ghế nhựa quay ra đường, xe máy chạy mờ (1/15 s, chân máy).</td></tr>
+        <tr><td>☐</td><td><code>hem-dem.jpg</code></td><td>Cảnh 1</td><td>Toàn · 16:9</td><td>Đầu hẻm chập tối, dây đèn sáng. Chụp lúc trời còn xanh (giờ xanh).</td></tr>
+        <tr><td>☐</td><td><code>hem-khuya.jpg</code></td><td>Cảnh 10</td><td>Toàn · 16:9</td><td>Hẻm khuya, quán dọn ghế.</td></tr>
+        <tr><td>☐</td><td><code>hem-360-1.jpg</code></td><td>Đứng giữa hẻm, đầu hẻm</td><td>Toàn cảnh 360° · 2:1 hoặc ảnh Panorama</td><td>Đứng ở đầu hẻm, máy ngang tầm mắt (khoảng 1,5 m), dây đèn đã sáng. Thấy xe bánh mì phía trước.</td></tr>
+        <tr><td>☐</td><td><code>hem-360-2.jpg</code></td><td>Đứng giữa hẻm, giữa hẻm</td><td>Toàn cảnh 360°</td><td>Đứng giữa hẻm, thấy biển cơm tấm và bếp than.</td></tr>
+        <tr><td>☐</td><td><code>hem-360-3.jpg</code></td><td>Đứng giữa hẻm, cuối hẻm</td><td>Toàn cảnh 360°</td><td>Đứng gần quán cà phê, thấy hàng ghế nhựa và tấm bạt xanh.</td></tr>
+        <tr><td>☑</td><td><code>phim/phim-chuan-vi.mp4</code></td><td>Thước phim</td><td>1920×1080 · H.264/AAC</td><td>Dựng 10 cảnh theo storyboard, khoảng 90 giây, dưới 40 MB.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Lưu ý khi đi chụp</h3>
+    <ul>
+      <li>Xin phép chủ quán và người bán trước khi chụp, quay. Tránh quay rõ mặt khách lạ.</li>
+      <li>Mỗi món chụp ít nhất ba cỡ cảnh: toàn, trung, đặc tả. Chọn tấm đẹp nhất theo đúng khổ ở bảng trên.</li>
+      <li>Ghi âm riêng 20–30 giây tiếng nền mỗi quán (tiếng gõ, tiếng than, tiếng đá) để dùng cho phim.</li>
+      <li>Website chỉ nói về văn hóa chung, không ghi tên hay địa chỉ quán. Nếu muốn ghi ơn quán đã cho chụp, thêm vào mục 11.</li>
+      <li><b>Ảnh 360°:</b> dùng chế độ Toàn cảnh (Panorama) của điện thoại, xoay một vòng thật chậm, giữ máy dọc và tựa vào cột hoặc chân máy cho khỏi rung. Có máy 360° thì xuất ảnh khổ 2:1. Che hoặc tránh mặt người lạ và biển số xe.</li>
+      <li>Sau khi đặt ảnh 360°, mở trang với <code>?chinh-360</code> ở cuối địa chỉ: kéo cho biển quán nằm giữa màn hình, bấm “Gắn …”, rồi chép cấu hình hiện ra vào <code>assets/anh/hem-360.js</code>.</li>
+    </ul>
+  </section>
+
+  <section id="am-thanh" aria-labelledby="h-am-thanh">
+    <h2 id="h-am-thanh">6. Âm thanh</h2>
+    <p>Toàn bộ âm thanh trên website được <b>tổng hợp bằng code</b> (Web Audio API), không dùng file ghi âm hay nhạc có bản quyền:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Tiếng</th><th>Cách tạo</th></tr></thead>
+      <tbody>
+        <tr><td>Gõ tre (hủ tiếu gõ)</td><td>Sóng sin 690–780 Hz tắt nhanh trong 0,09 s, cộng bội âm tam giác và một xung nhiễu lọc dải 2,6 kHz.</td></tr>
+        <tr><td>Gánh hủ tiếu đi ngang</td><td>Cùng tiếng gõ tre, nhịp “cóc, cóc cóc” mỗi 1,3 giây; âm lượng tăng khi gánh tới gần cửa, vị trí trái/phải đi theo hướng gánh. Người xem nghe tiếng để biết lúc nào gọi.</td></tr>
+        <tr><td>Vỏ bánh mì giòn</td><td>Chín hạt nhiễu ngắn 30–80 ms, lọc dải 2,6–6,4 kHz, âm lượng và vị trí trái/phải ngẫu nhiên.</td></tr>
+        <tr><td>Than xèo</td><td>Nhiễu lọc cao 3,2 kHz làm nền, rải hàng chục tiếng lách tách 6–18 ms.</td></tr>
+        <tr><td>Vỉ sườn, lò nướng ổ bánh</td><td>Tiếng xèo kéo dài, code điều khiển theo độ chín: càng chín tiếng lách tách càng dày và to. Nghe đổi nhịp là lúc lật sườn, lấy ổ ra.</td></tr>
+        <tr><td>Cắn ổ nguội, húp nước lèo</td><td>Hai nhịp nhiễu lọc thấp 420–500 Hz cho tiếng bẹp đục; nhiễu lọc dải quét 700 lên 2600 Hz cho tiếng húp.</td></tr>
+        <tr><td>Đá chạm ly</td><td>Bốn tiếng sin 2,3–3,8 kHz kèm bội âm 1,48 lần, tắt trong 0,35 s.</td></tr>
+        <tr><td>Giọt phin</td><td>Sin trượt tần số 1500 xuống 420 Hz trong 70 ms.</td></tr>
+        <tr><td>Rót nước, khuấy, xe máy</td><td>Nhiễu lọc dải quét tần số; dao động răng cưa qua bộ lọc thấp, di chuyển trái sang phải.</td></tr>
+        <tr><td>Nhạc nền “Sài Gòn đêm”</td><td>Lo-fi 86 nhịp/phút, 32 ô nhịp (khoảng 89 giây) rồi lặp. Vòng hợp âm Fmaj9, Em9, Am9, Gsus chơi bằng đàn điện tổng hợp (sin cộng bội âm, rung âm lượng, đảo trái phải). Bass sin, trống tổng hợp nhịp lắc, tiếng đĩa than lép bép. Câu nhạc ngũ cung giọng La thứ, nốt luyến lên một cung như đàn bầu, có tiếng vọng nhịp chấm và vang hẻm.</td></tr>
+        <tr><td>Âm thanh không gian (Hẻm 360°)</td><td>Mỗi quán là một nguồn âm đặt ở toạ độ thật trong hẻm, qua bộ lọc HRTF của Web Audio (<code>PannerNode</code>), nên hai tai nghe lệch nhau như đầu người thật. Người nghe đứng ở chỗ camera và quay theo hướng nhìn. Nguồn càng xa thì càng nhỏ, tiếng càng tối (bộ lọc thông thấp mô phỏng không khí nuốt bớt âm cao) và tỉ lệ tiếng vang càng lớn. Tai dựa vào ba điều này để đoán khoảng cách.</td></tr>
+        <tr><td>Tiếng hẻm theo bước chân (cả trang)</td><td>Bốn quán là bốn nguồn âm chạy liên tục: vỏ bánh giòn và dao chạm thớt, tiếng gõ hủ tiếu trôi chậm từ trái sang phải như gánh đang đi, bếp than xèo và quạt nan, đá chạm ly và xe máy chạy ngang quán cà phê. Bốn lần mỗi giây, trang đo mỗi quán cách giữa màn hình bao nhiêu màn hình cuộn rồi chỉnh âm lượng (giảm theo hàm mũ), bộ lọc thông thấp (xa thì tối) và phần tiếng vang hẻm (xa thì vang nhiều hơn tiếng gốc). Nền phố, mưa lất phất, giọt nước rớt từ mái tôn và nhạc nền chạy suốt; đứng trong quán thì nhạc nhỏ bớt nhường chỗ cho tiếng quán. Người xem đang tự làm món thì tiếng nền của quán đó nhỏ lại; đang ra cửa chờ gánh hủ tiếu thì tiếng gõ nền tạm im để khỏi lẫn với trò chơi; tới phần 360° hay phim thì tiếng nền trang hạ xuống.</td></tr>
+        <tr><td>Tiếng vang của hẻm</td><td>Một đáp ứng xung tổng hợp riêng cho con hẻm: hai bức tường song song cách 3,6 m dội tiếng qua lại mỗi 2 × 3,6 ÷ 343 ≈ 21 mili giây (flutter echo), tắt dần rồi tan thành một đuôi vang ngắn, càng về sau càng tối. Mọi tiếng trong hẻm đi qua bộ vang này (<code>ConvolverNode</code>).</td></tr>
+        <tr><td>Bước chân, dao xẻ bánh, quạt nan</td><td>Bước chân: nhiễu lọc thấp 380–500 Hz cộng tiếng lép nhép lọc dải. Dao chạm thớt: sóng tam giác 1,8 kHz rất ngắn và hai xung nhiễu 4 kHz. Quạt nan: năm nhịp nhiễu lọc dải 600–1000 Hz.</td></tr>
+        <tr><td>Nền phố đêm</td><td>Nhiễu nâu lọc thấp 380 Hz nằm dưới nhạc, tiếng xe máy xa ngẫu nhiên mỗi 9–21 giây, tiếng gõ hủ tiếu đúng nhịp mỗi vòng nhạc. Nhạc tự tắt khi phim phát.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Phim dùng cùng bản nhạc và các tiếng động trên, cân lại độ lớn khoảng −18 dB và chặn đỉnh để không vỡ tiếng. Nếu nhóm thu âm thật ngoài quán, có thể trộn thêm vào phim.</p>
+  </section>
+
+  <section id="quy-trinh" aria-labelledby="h-quy-trinh">
+    <h2 id="h-quy-trinh">7. Quy trình sản xuất</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Giai đoạn</th><th>Công việc</th><th>Kết quả</th></tr></thead>
+      <tbody>
+        <tr><td><b>Tiền kỳ</b></td><td>Chọn chủ đề, thông điệp, đối tượng. Viết nội dung bốn quán. Chọn hình thức “hẻm đêm, dây đèn, biển quán”. Viết kịch bản trải nghiệm và storyboard phim.</td><td>Kịch bản, storyboard, danh sách cảnh</td></tr>
+        <tr><td><b>Sản xuất</b></td><td>Đi chụp ảnh, quay phim theo danh sách cảnh; thu âm nền tại quán.</td><td>10 ảnh, 10 clip, file âm thanh</td></tr>
+        <tr><td><b>Hậu kỳ</b></td><td>Chọn ảnh, chỉnh màu ấm theo đèn vàng, xuất JPG. Dựng phim 90 giây, chuyển cảnh mờ chồng, chèn phụ đề, cân âm lượng.</td><td><code>assets/anh/*.jpg</code>, <code>phim-chuan-vi.mp4</code>, <code>phu-de.vtt</code></td></tr>
+        <tr><td><b>Tích hợp</b></td><td>Website HTML/CSS/JS thuần, phông tự lưu trữ. Đầu trang là hẻm thu nhỏ 3D dựng bằng Three.js (tự lưu trữ), làm như một mô hình thu nhỏ chụp bằng máy ảnh thật: tường và mặt đường dùng ảnh vật liệu thật, món ăn, xe bánh mì, máy lạnh, điện kế là mô hình quét 3D từ đồ thật, xe Cub là mô hình dựng tay, ánh sáng môi trường HDRI, hậu kỳ quầng sáng, nhòe tilt-shift, tông phim, hạt nhiễu, mưa phùn, vũng nước soi bóng đèn; màu được đổi sang không gian tuyến tính trước khi tính ánh sáng nên áo quần, biển hiệu lên đúng màu, không bạc thếch; nón ánh sáng dưới dây đèn, vũng sáng trên mặt đường, hai biển neon trên mặt tiền; khối hẻm lơ lửng, bốn quán có người bán và khách là mô hình người thật có khung xương, chạy hoạt ảnh (đứng nói chuyện, ngồi chuyện trò, đứng thở; chú bán hủ tiếu đội nón lá gắn vào xương đầu), bốn món ăn lơ lửng; kéo để xoay, bấm món để máy quay bay tới và xem thẻ món (món trước, món sau), cuộn thì máy quay lao vào hẻm; máy yếu, không có WebGL hoặc thêm ?no3d thì tự quay về dây đèn SVG; bật giảm chuyển động thì cảnh đứng yên. âm thanh Web Audio, tương tác bốn quán, bưu thiếp Canvas. Màn chơi trong hẻm: phần chơi (di chuyển, va chạm, nhiệm vụ, âm thanh 3D) tự viết; con hẻm vẽ bằng Three.js với vật liệu ảnh thật và mô hình quét (tường vữa nhuộm sơn, cửa cuốn tôn, cửa sổ song sắt, ban công phơi đồ, xe Cub, xe bánh mì kính, dĩa cơm tấm), mặt đường ướt soi ngược cả con hẻm bằng một lượt vẽ phản chiếu, vũng nước gợn theo hạt mưa, khói than, quầng sáng; không khí đêm dựng bằng code mà không thêm đèn thật (hình cộng sáng, gần như không làm máy nặng thêm): nón ánh sáng trong hơi ẩm dưới dây đèn và đèn tuýp, sương mỏng nhiều lớp tạo chiều sâu, vũng sáng trên mặt đường, bốn biển neon (nhà nghỉ, cắt tóc gội đầu, karaoke, phở 24 giờ, có bóng chập chờn) in bóng xuống mặt đường ướt, xe máy chạy ngang đầu hẻm với đèn pha quét qua, mưa vạch mảnh đầu sáng đuôi mờ, tường có rêu chân tường, vệt nước loang, giấy dán “khoan cắt bê tông”, mảng vữa bong lộ gạch, than hồng và sườn nướng bóng mỡ, xe Cub dựng tay và xe Vespa quét từ xe thật đậu sát tường, xe máy có người lái chạy ngang đường lớn, mái tôn sóng dựng bằng lưới thật che quán cơm, mái hiên bạt sọc có diềm lượn sóng (cắt theo độ trong của ảnh) và tay đòn xếp che xe bánh mì, dù che mưa trên gánh hủ tiếu đi và quay đầu theo xe, giọt nước nhỏ từ mép mái và vành dù, hạt mưa dưới mái che được ẩn đi (kiểm tra từng hạt mỗi khung hình), nút Bật/Tắt mưa phát một sự kiện chung cho hẻm 360°, hẻm 3D đầu trang và tiếng mưa (mưa, giọt nước, gợn vũng nước và tiếng mưa nhỏ dần theo những nhịp khác nhau), người bán và khách là mô hình người thật có khung xương như ở đầu trang, dùng chung bộ code <code>nguoi3d.js</code> cho cả hai cảnh: mượn hoạt ảnh giữa các kiểu khung xương khác nhau (Mixamo, Renderpeople, Ready Player Me; tư thế gốc dang tay chữ T hay chữ A đều được, code bù hướng từng đoạn tay chân), tự sửa vật liệu bị để nhầm ở chế độ trong suốt (chỉ tóc, mi mắt được cắt theo độ trong, quần áo và da vẽ đặc), người ngồi đặt hông đúng trên mặt ghế, cô bán cơm tấm quạt bếp than bằng IK tay phải với quạt nan đan tre vẽ bằng code; máy quay ở sau lưng ai thì không vẽ người đó cho nhẹ máy, điện thoại thì bớt ba khách ngồi; chú bán hủ tiếu đẩy gánh bằng hoạt ảnh đi bộ mượn từ một mô hình khác cùng kiểu khung xương Mixamo, chuyển sang khung xương của chú bằng code (đo độ xoay của từng xương so với tư thế gốc rồi đặt sang xương cùng tên, giữ nhịp nhấp nhô của hông), hai tay tự vươn tới thanh đẩy bằng IK hai đoạn xương (vai, khuỷu, cổ tay), lòng quán vẽ chi tiết (kệ tạp hóa đầy hàng, bảng giá cơm tấm có chữ thật, tủ kính inox, tiệm vá xe treo vỏ xe), cây kiểng lá thật, cửa sổ song sắt kẻ ô; hậu kỳ bằng thư viện: bóng tiếp xúc N8AO (góc tường, gầm xe, chân ghế tối lại như thật, tính riêng cho sương và quầng neon trong suốt), quầng sáng lấy mẫu nhiều tầng của pmndrs postprocessing, khử răng cưa SMAA trên điện thoại; máy không dựng được thì quay về shader dò tia tự viết; khi đã có ảnh toàn cảnh của nhóm thì chiếu ảnh lên mặt cầu hoặc mặt trụ.</td><td>Thư mục <code>Sai-Gon-Chuan-Vi/</code> chạy offline</td></tr>
+        <tr><td><b>Kiểm thử</b></td><td>Thử trên Chrome/Edge máy tính, điện thoại, bàn phím; thử trên máy chiếu thật.</td><td>Checklist mục 9</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="phan-cong" aria-labelledby="h-phan-cong">
+    <h2 id="h-phan-cong">8. Phân công</h2>
+    <p>Nhóm điền thông tin thật trước khi nộp.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Thành viên</th><th>MSSV</th><th>Vai trò</th><th>Công việc đã làm</th><th>Mức đóng góp</th></tr></thead>
+      <tbody class="fill">
+        <tr><td></td><td></td><td>Trưởng nhóm, kịch bản</td><td></td><td></td></tr>
+        <tr><td></td><td></td><td>Chụp ảnh, quay phim</td><td></td><td></td></tr>
+        <tr><td></td><td></td><td>Dựng phim, âm thanh</td><td></td><td></td></tr>
+        <tr><td></td><td></td><td>Website, tương tác</td><td></td><td></td></tr>
+        <tr><td></td><td></td><td>Nội dung, kiểm thử, báo cáo</td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="kiem-thu" aria-labelledby="h-kiem-thu">
+    <h2 id="h-kiem-thu">9. Kiểm thử</h2>
+    <ul class="check">
+      <li>Mở bằng <code>MO-WEBSITE-WINDOWS.bat</code> hoặc <code>python serve.py</code>; trang chủ hiện đủ dây đèn và bốn biển quán.</li>
+      <li>Bật tiếng hẻm: nghe nền phố và xe máy; tắt được ngay.</li>
+      <li>Bánh mì: chưa nướng, vỏ mềm hay khét thì bị nhắc; pate kẹp sau rau thì bị nhắc thứ tự; thập cẩm, ổ chả, ổ chay, bánh mì không đều hiện nhãn “Kiểu của bạn”; “Làm lại” đưa cả lò về nguội.</li>
+      <li>Hủ tiếu: “Ra cửa chờ” thì gánh đi ngang; gọi sớm bị nhắc, để qua thì “Chờ vòng sau”, gọi đúng lúc thì hiện bảng gọi món; tô khô có chén nước lèo riêng; “Gọi lại từ đầu” xóa sạch.</li>
+      <li>Cơm tấm: kéo các thanh, biểu đồ so với chén của cô cập nhật; mặn chát, ngọt như chè, quá chua, quá cay là sai; còn lại hiện tên kiểu. Lật sườn sớm bị chặn, để quá thì khét; chan đủ ba muỗng thì cô gọi tên cả dĩa; “Đổ hết chén” bị nhắc.</li>
+      <li>Cà phê: chọn món và số muỗng (đen đá cho chọn 0); đã rót thì khóa món; khuấy khi phin chưa nhỏ xong thì bị nhắc; “Kéo ghế ngồi” mở cảnh vỉa hè, đồng hồ ngồi chạy, trà đá rót thêm được.</li>
+      <li>Ăn liền: bánh mì đạt thì hiện thanh “Độ giòn”, cắn ngay thì giòn, chờ quá 30 giây thì ổ xỉn màu và bị nhắc; hủ tiếu chờ quá 40 giây thì “sợi nở”; cà phê để tan hết đá vẫn được khen.</li>
+      <li>Sổ gọi món: kẹp bánh mì không ớt rồi gọi hủ tiếu, chú bán nhắc lại chuyện không ăn cay; pha nước mắm ngọt thì cô cà phê để sẵn ba muỗng sữa; ghé quán nào thì sổ ghi quán đó, kèm kiểu và các ghi chú (gọi hụt, sườn cháy cạnh, chan từ từ, số ly trà đá).</li>
+      <li>Đứng giữa hẻm: bấm “Vào hẻm” thì máy quay hạ xuống và vào toàn màn hình; W A S D đi được, không đi xuyên tường, xe bánh mì, bếp than, ghế, người bán, khách ngồi; đứng trước quán thì hiện nút ghé, ghé đủ bốn quán thì hiện tấm biển mừng; tải lại trang trong cùng thẻ thì sổ vẫn giữ dấu. Dây đèn trong hẻm bật dần; kéo chuột (hoặc vuốt ngang trên điện thoại) để nhìn quanh; Ctrl + cuộn hoặc nút +/− để phóng to; nút toàn màn hình vào và thoát được (Esc), thoát xong trang không bị nhảy.</li>
+      <li>Đứng giữa hẻm: nhìn thẳng vào một biển quán một lúc thì biển sáng đèn; bấm biển thì hiện thẻ đúng chất liệu quán, “Vào quán” dẫn xuống đúng phần quán; Esc đóng thẻ.</li>
+      <li>Đứng giữa hẻm: mũi tên dưới đất, phím 1, 2, 3 và các bóng đèn trên bản đồ carton đều đưa tới đầu, giữa, cuối hẻm; bản đồ cho thấy chỗ đứng và hướng nhìn.</li>
+      <li>Đứng giữa hẻm: bật tiếng, đeo tai nghe, quay đầu thì tiếng mỗi quán đổi tai; mép màn hình chỉ về phía tiếng gõ khi gánh ở ngoài khung hình; gọi “Hủ tiếu ơi!” thì gánh ghé lại trước mặt. Chú bán hủ tiếu đẩy gánh, tay nắm thanh đẩy, chân không trượt trên mặt đường; tới đầu hẻm hoặc cuối hẻm thì quay đầu xe, chú đi vòng về phía giữa hẻm; gánh dừng thì chú quay mặt về phía người xem, đi vòng sang bên thì chú xoay người theo.</li>
+      <li>Đứng giữa hẻm: danh sách “Trong hẻm có gì” bên dưới ghi hướng và số bước tới từng quán, cập nhật theo chỗ đứng; dùng được bằng bàn phím (mũi tên, Tab tới từng biển).</li>
+      <li>Đứng giữa hẻm: đặt thử một ảnh 360° vào <code>assets/anh/hem-360-1.jpg</code>, tải lại trang, nhãn đổi thành “Ảnh 360° nhóm chụp” và ảnh hiện thay hẻm dựng bằng code.</li>
+      <li>Phim/animatic: phát, dừng, tua, bật tắt phụ đề; đọc được bản lời dẫn.</li>
+      <li>Biển quán: đổi tên, món, chất liệu, câu gọi; tải về PNG đúng chữ có dấu.</li>
+      <li>Biển quán điền sẵn từ sổ gọi món (món của quán ghé gần nhất, câu gọi tối đa 48 ký tự); câu người xem tự gõ không bị ghi đè; “Xóa sổ” đưa sổ, câu chào và biển về trống.</li>
+      <li>Trước buổi bảo vệ: mở tab mới (hoặc bấm “Xóa sổ”) để sổ gọi món từ lúc tập không còn.</li>
+      <li>Bàn phím: dùng Tab đi hết trang, thấy viền chọn; thanh tua phim dùng được phím mũi tên.</li>
+      <li>Điện thoại (khoảng 390 px): không tràn ngang, chữ đọc được, chạm được các nút.</li>
+      <li>Ảnh và phim: đặt thử một ảnh vào <code>assets/anh/</code>, tải lại trang, ảnh hiện thay khung chờ.</li>
+    </ul>
+  </section>
+
+  <section id="thuyet-trinh" aria-labelledby="h-thuyet-trinh">
+    <h2 id="h-thuyet-trinh">10. Kịch bản thuyết trình (5 phút)</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Thời gian</th><th>Nội dung</th></tr></thead>
+      <tbody>
+        <tr><td class="num">00:00–00:40</td><td>Ý tưởng: “chuẩn vị” nằm ở cách gọi, cách ăn. Vì sao chọn hẻm đêm và dây đèn. Đối tượng.</td></tr>
+        <tr><td class="num">00:40–01:40</td><td>Mở trang, bật tiếng hẻm, bấm “Đi vào hẻm”. Đứng giữa hẻm 360°: quay một vòng cho hội đồng nghe tiếng mỗi quán đổi tai; nghe tiếng gõ, quay về phía gánh rồi gọi “Hủ tiếu ơi!”; đi vào giữa hẻm cho thấy khói than cơm tấm và mặt đường ướt phản chiếu đèn. Nói một câu về kỹ thuật: shader dò tia tự viết, âm thanh HRTF, tiếng vang 21 mili giây giữa hai bức tường. Bấm biển bánh mì, “Vào quán”.</td></tr>
+        <tr><td class="num">01:40–02:40</td><td>Demo nhanh các quán: nướng ổ rồi kẹp bánh mì không ớt, cắn ngay khi còn giòn; gọi hủ tiếu đúng lúc gánh qua để nghe chú nhắc chuyện không ăn cay; gọi “nâu đá” cho cô nhắc tên, pha phin (cố ý khuấy sớm để thấy lời nhắc). Nếu thiếu giờ, bỏ phần nước mắm, nướng sườn và ngồi vỉa hè.</td></tr>
+        <tr><td class="num">02:40–03:40</td><td>Phát phim 90 giây (hoặc một đoạn), bật phụ đề; nói về storyboard và cách quay.</td></tr>
+        <tr><td class="num">03:40–04:20</td><td>Chỉ sổ gọi món: biển đã tự điền món và câu gọi đúng như vừa gọi. Đặt tên quán rồi tải tấm biển về.</td></tr>
+        <tr><td class="num">04:20–05:00</td><td>Quy trình, phân công thật, nguồn tư liệu, việc dùng AI hỗ trợ, hướng phát triển.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="ghi-cong" aria-labelledby="h-ghi-cong">
+    <h2 id="h-ghi-cong">11. Nguồn &amp; ghi công</h2>
+    <ul>
+      <li><b>Hình ảnh và phim:</b> ảnh và phim chính thức do nhóm tự chụp, quay, đặt trong <code>assets/anh/</code> và <code>assets/phim/</code>. Website không dùng ảnh tạo bằng AI. Minh họa nét (biển hiệu, dây đèn, ổ bánh mì, phin, ghế) vẽ bằng SVG trong mã nguồn. Con hẻm ba chiều trong phần “Đứng giữa hẻm” và hẻm thu nhỏ ở đầu trang được dựng bằng Three.js từ vật liệu ảnh thật và mô hình quét 3D có giấy phép mở (ghi ở mục “Mô hình 3D” bên dưới), không phải ảnh chụp hay ảnh AI; khung hình 360° ghi rõ điều đó cho tới khi có ảnh 360° của nhóm.</li>
+      <li><b>Ảnh tham khảo tạm thời</b> (thư mục <code>assets/anh-tham-khao/</code>): ảnh có giấy phép mở trên Wikimedia Commons, chụp ở Việt Nam, chỉ hiện khi khung tương ứng chưa có ảnh nhóm chụp, không in chữ ghi công đè lên ảnh; tác giả, giấy phép và nguồn của từng ảnh ghi ở danh sách dưới đây. Ảnh đã được thu nhỏ, giữ nguyên nội dung. Ảnh nhóm chụp đặt vào <code>assets/anh/</code> cùng tên sẽ tự thay thế. Ảnh minh họa không khớp hoàn toàn với từng cảnh trong kịch bản (ví dụ khung hủ tiếu gõ đang dùng ảnh người bán hàng rong trong đêm mưa, không phải gánh hủ tiếu).
+        <ul class="ref-list">
+          <li><code>banh-mi.jpg</code>: Ổ bánh mì xẻ dọc: pa tê, thịt nguội, đồ chua, dưa leo, ớt và ngò. Stu Spivack, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.vi">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC.jpg">Wikimedia Commons</a>.</li>
+          <li><code>hu-tieu-go.jpg</code>: Đêm mưa Sài Gòn: người bán hàng rong che dù bên lề đường, đèn xe in trên mặt đường ướt. M Huy Photography, <a href="https://creativecommons.org/licenses/by/2.0/deed.vi">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Under_the_rain_-_Flickr_-_M_Huy_Photography.jpg">Wikimedia Commons</a>.</li>
+          <li><code>hu-tieu-to.jpg</code>: Tô hủ tiếu Nam Vang nhìn từ trên xuống: tôm, nước dùng trong, hành lá. Phương Huy, Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%A7_t%C3%ADu_Nam_Vang_(h%E1%BB%A7_t%C3%ADu_t%C3%B4m),_qu%C3%A1n_C%E1%BA%A7u_Tr%E1%BA%AFng,_K%C3%AAnh_n%C6%B0%E1%BB%9Bc_%C4%91en_(3).jpg">Wikimedia Commons</a>.</li>
+          <li><code>com-tam.jpg</code>: Dĩa cơm tấm sườn nướng, trứng ốp la, chả trứng, đồ chua và dưa leo. Phương Huy, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.vi">CC0</a>, <a href="https://commons.wikimedia.org/wiki/File:C%C6%A1m_t%E1%BA%A5m_SG_%E1%BB%9F_ch%E1%BB%A3_BL_ng8th4n2023_(d%C4%A9a_c%C6%A1m_s%C6%B0%E1%BB%9Dn_tr%E1%BB%A9ng_ch%E1%BA%A3)_(3).jpg">Wikimedia Commons</a>.</li>
+          <li><code>com-tam-than.jpg</code>: Thịt ướp đỏ nướng trên vỉ than, khói bốc lên, ở một xe hàng ven công viên Lê Thị Riêng. Phương Huy, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng_than_(tr%C6%B0%E1%BB%9Bc_Cv_LTR),_ng26th9n2022_(3).jpg">Wikimedia Commons</a>.</li>
+          <li><code>ca-phe-phin.jpg</code>: Phin nhôm đặt trên ly, cà phê đen nằm trên lớp sữa đặc. Phương Huy, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.vi">CC0</a>, <a href="https://commons.wikimedia.org/wiki/File:Cafe_%C4%90%E1%BA%A3o_c%C3%A1_Koi_ng10th9n2022_(ly_c%C3%A0_ph%C3%AA_s%E1%BB%AFa_n%C3%B3ng)_(3).jpg">Wikimedia Commons</a>.</li>
+          <li><code>ca-phe-ghe.jpg</code>: Vỉa hè Sài Gòn giờ trưa: khách ngồi ghế nhựa thấp sát mép đường. RG72, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Homoj_tagman%C4%9Das_sur_trotuaro_en_Ho-%C4%88i-Min-urbo.jpg">Wikimedia Commons</a>.</li>
+          <li><code>hem-dem.jpg</code>: Hẻm 40 Bùi Viện ban đêm, dãy xe máy và bảng hiệu sáng đèn. Kevin Decherf from France, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.vi">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Alley_40_Bui_Vien,_Saigon_(27305914518).jpg">Wikimedia Commons</a>.</li>
+          <li><code>banh-mi-xe.jpg</code>: Ảnh đen trắng: người bán bánh mì bò lá lốt ở bến Bình Đông, một cậu bé đứng chờ. Tri Nguyen from San Jose, United States, <a href="https://creativecommons.org/licenses/by/2.0/deed.vi">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_%2B_b%C3%B2_l%C3%A1_l%E1%BB%91t_b%C3%A1n_%E1%BB%9F_b%E1%BA%BFn_B%C3%ACnh_%C4%90%C3%B4ng_(6736086345).jpg">Wikimedia Commons</a>.</li>
+          <li><code>hem-khuya.jpg</code>: Ngã tư Sài Gòn về đêm, bảng hiệu neon và xe máy chạy ngang. Ryan Milani, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.vi">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Saigon_at_Night_(16878559621).jpg">Wikimedia Commons</a>.</li>
+        </ul></li>
+      <li><b>Âm thanh và nhạc nền:</b> tổng hợp bằng Web Audio API trong <code>audio.js</code> (cả trên website và trong phim); không dùng bản ghi âm hay nhạc có bản quyền.</li>
+      <li><b>Thư viện hậu kỳ:</b> postprocessing 6.34.3 (© 2015–2024 Raoul van Rüschen, pmndrs, giấy phép Zlib) cho quầng sáng và khử răng cưa SMAA; N8AO 1.9.4 (N8python, giấy phép CC0) cho bóng tiếp xúc (ambient occlusion). Đóng gói chung một tệp <code>assets/vendor/postfx.min.js</code>, dùng chung Three.js r147 bên dưới; thêm <code>?pp=0</code> vào địa chỉ để xem lại bản hậu kỳ tự viết.</li>
+      <li><b>Thư viện 3D:</b> Three.js r147 và các phần mở rộng đi kèm (tải mô hình GLTF, ảnh HDR, hậu kỳ, gộp hình) (© 2010–2022 three.js authors, giấy phép MIT), lưu trong <code>assets/vendor/</code>, dùng cho hẻm thu nhỏ ở đầu trang và hẻm 360°. Nhà ống, biển hiệu, ly cà phê sữa đá, gánh hủ tiếu, nón lá dựng bằng code; người bán và khách là mô hình có giấy phép mở, ghi ngay bên dưới.</li>
+      <li><b>Mô hình 3D quét từ đồ thật</b> (thư mục <code>assets/3d/models/</code>, lấy qua kho Objaverse, bản gốc trên Sketchfab): đã thu nhỏ lưới và ảnh để chạy nhẹ, một số mô hình cắt bỏ phần nền quét dính theo; giữ nguyên hình dạng và màu.
+        <ul class="ref-list">
+          <li>Ổ bánh mì (đầu trang): “Petit parisien Gainsbourg Sandwich”, alban, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/068c936a5343457eb9d4907234ea655f">Sketchfab</a>.</li>
+          <li>Tô hủ tiếu (đầu trang, gánh hủ tiếu): “Spicy Ramen Noodle”, JChing0319, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/101c08b5c8534944b43959b142a140b1">Sketchfab</a>.</li>
+          <li>Dĩa cơm tấm sườn (đầu trang, bàn quán cơm), đã cắt bỏ mặt bàn: “Metascan 20211111-1758 Broken Rice Pork Chop”, jimmygunawan, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/80182e56282c44baabaaef82d7c18067">Sketchfab</a>.</li>
+          <li>Xe Honda Super Cub (đậu trong hẻm, chạy ngoài đường lớn, đậu trên hẻm thu nhỏ đầu trang), đã dựng đứng lại và giảm lưới: “Super Cub 125”, harishmokariya58, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/e7e3055585874a0bb87b45870df2801f">Sketchfab</a>.</li>
+          <li>Xe Vespa đỏ đậu trong hẻm, quét từ xe thật, đã thêm pháp tuyến và đổi sang vật liệu nhận ánh sáng: “Vespa px125”, alban, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/d8d0022e70d048b4a87f7248655f73bf">Sketchfab</a>.</li>
+          <li>Cô bán bánh mì (đứng nói chuyện) ở hẻm thu nhỏ đầu trang và trong hẻm 360°, có khung xương và hoạt ảnh (dáng đứng nói chuyện này cũng được chuyển sang cho cô bán cà phê), đã nén ảnh vật liệu: “Free 018 Kana Talk”, endonoriko, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/0cb49eca498e4ce1b44d271a98d07148">Sketchfab</a>.</li>
+          <li>Cô bán cà phê (mặc đồ bộ áo len hồng, đứng nói chuyện với khách) ở hẻm thu nhỏ đầu trang và trong hẻm 360°, có khung xương (Ready Player Me), dáng đứng mượn của cô bán bánh mì chuyển khung xương bằng code, đã nén ảnh vật liệu: “TikTok girl”, VladislavKolesnikov, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/3e1a298caa3c471382f60f189b3a3342">Sketchfab</a>.</li>
+          <li>Chú bán hủ tiếu (đã đội thêm nón lá dựng bằng code) ở hẻm thu nhỏ đầu trang và trong hẻm 360°, có khung xương và hoạt ảnh, đã nén ảnh vật liệu: “Animated older man with beard wearing shorts”, 360SMS, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/92a3eff136824eb2ab6882dbf2215151">Sketchfab</a>.</li>
+          <li>Dáng đi của chú bán hủ tiếu đẩy gánh trong hẻm 360° (chỉ lấy khung xương và chuyển động, bỏ lưới và ảnh vật liệu, chuyển sang khung xương của chú bằng code): “Free 018 Kana Walk”, endonoriko, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/f465652729944a66aed790cd88fa0b0f">Sketchfab</a>.</li>
+          <li>Ông cụ ngồi uống cà phê ở hẻm thu nhỏ đầu trang và trong hẻm 360°, có khung xương, đã nén ảnh vật liệu, dáng ngồi mượn từ mô hình khác: “Old Man Idle”, jamie.piggott, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/8ec8f8a2022d491fa0d74279c4f07304">Sketchfab</a>.</li>
+          <li>Dáng ngồi của anh khách quán cơm (chỉ lấy khung xương và chuyển động, chuyển sang khung xương của mô hình Eric bằng code): “Woman Sitting Talking_Kinstyuri”, yuriannoue, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/9651e9fa81724d06b2d5c8527755715a">Sketchfab</a>.</li>
+          <li>Chị khách đội mũ ngồi ghế nhựa ngắm phố ở quán cà phê, hẻm thu nhỏ đầu trang và hẻm 360°, có khung xương, đã nén ảnh vật liệu, sửa vật liệu trong suốt thành vật liệu đặc, dáng ngồi mượn từ mô hình khác: “Fedora Woman - Sitting Relaxed”, nonny, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/dda6856830884a5599c322245ab5e0c9">Sketchfab</a>.</li>
+          <li>Dáng ngồi nói chuyện của chị khách đội mũ và ông cụ ở quán cà phê (chỉ lấy khung xương và chuyển động, chuyển sang khung xương của hai người bằng code): “Sitting Talking”, katymadier, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/5f81c38ad9f24b07aa02d171855ebe9c">Sketchfab</a>.</li>
+          <li>Cô bán cơm tấm (cầm thêm quạt nan dựng bằng code) ở hẻm thu nhỏ đầu trang và trong hẻm 360°, người quét bằng ảnh, có khung xương và hoạt ảnh đứng quay từ người thật, đã nén ảnh vật liệu và bớt khung hình hoạt ảnh: “Sophia Animated 003 - Idling”, Renderpeople (bản tải lại của nickflatt), <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/dc448c3be0e74f96a55fb475a13433cf">Sketchfab (Renderpeople)</a>, <a href="https://sketchfab.com/3d-models/191e2dcc0c82437a9bf283c003ea604d">bản đã dùng</a>.</li>
+          <li>Anh khách dân văn phòng ngồi chờ cơm tấm ở hẻm thu nhỏ đầu trang và trong hẻm 360°, người quét bằng ảnh, có khung xương, đã nén ảnh vật liệu: “Eric Rigged 001”, Renderpeople (bản tải lại của vladimir252), <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/a46bc9f67aaa415bb4f3241eef900e7f">Sketchfab (Renderpeople)</a>, <a href="https://sketchfab.com/3d-models/106dc89ad15d4a0a8fbfb39fbdb886f4">bản đã dùng</a>.</li>
+          <li>Xe bánh mì kính: “Low poly bánh mì cart”, ericdavis, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/e451f91d7d10403c98205cfa1abd3f71">Sketchfab</a>.</li>
+          <li>Hộp điện kế trên tường: “Back Alley Electric Boxes - Urban Tbilisi”, nikska, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/c6bf065ea05c40a393a4e3b7aa4e1258">Sketchfab</a>.</li>
+          <li>Máy lạnh cũ: “Old Air Conditioner”, ixMkc1, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/dd16906812c243efb345fb9953cd084b">Sketchfab</a>.</li>
+        </ul></li>
+      <li><b>Vật liệu và ánh sáng môi trường:</b> ảnh vật liệu nhựa đường, vữa, tôn, sắt gỉ, gạch bông, ván gỗ (asphalt_02, grey_plaster_02, blue_plaster_weathered, damaged_plaster, corrugated_iron_02, green_metal_rust, floor_tiles_06, distressed_painted_planks) và ảnh môi trường đêm “Shanghai Bund” từ <a href="https://polyhaven.com">Poly Haven</a>, giấy phép <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.vi">CC0</a>, lưu trong <code>assets/3d/tex/</code> và <code>assets/3d/env/</code>.</li>
+      <li><b>Phông chữ</b> (SIL Open Font License 1.1, lưu trong <code>assets/fonts/</code>): Be Vietnam Pro (Lâm Bảo, Tony Le, ViệtAnh Nguyễn); Anton (Vernon Adams); Protest Revolution (Octavio Pardo); Sriracha (Cadson Demak).</li>
+      <li><b>Mã nguồn, bố cục và lời văn:</b> xây dựng với sự hỗ trợ của công cụ AI (Claude, Anthropic). Nhóm kiểm tra, chỉnh sửa nội dung và chịu trách nhiệm về sản phẩm cuối. Nhóm cần đối chiếu quy định sử dụng AI của học phần và mô tả trung thực phần tự thực hiện.</li>
+      <li><b>Nội dung:</b> hiểu biết văn hóa chung về ăn uống Sài Gòn. Mỗi quán một kiểu, nên các “chuẩn” trên trang là cách ăn phổ biến, không phải công thức duy nhất. Không có số liệu khảo sát, lời chứng thực hay thông tin quán cụ thể.</li>
+    </ul>
+    <h3>Quyền riêng tư &amp; khả năng tiếp cận</h3>
+    <ul>
+      <li>Không thu thập dữ liệu. Tấm biển quán được vẽ ngay trên máy người xem. Sổ gọi món và các biển quán đã sáng đèn trong phần 360° chỉ lưu tạm trong tab đang mở (sessionStorage), đóng tab là mất, không gửi đi đâu.</li>
+      <li>Âm thanh không tự phát. Phim có phụ đề và bản lời dẫn dạng chữ.</li>
+      <li>Dùng được bằng bàn phím, có liên kết bỏ qua phần mở đầu, tôn trọng tùy chọn giảm chuyển động của hệ điều hành.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><svg class="brand-bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg><span>Sài Gòn <b>Chuẩn Vị</b></span></div>
+  <p>Project 1 · Sản xuất Đa phương tiện · 2026.</p>
+  <nav aria-label="Liên kết"><a href="index.html">Về con hẻm</a><a href="index.html#thuoc-phim">Xem phim</a><a href="index.html#bang-hieu">Treo biển quán</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Sài Gòn Chuẩn Vị: theo dây bóng đèn qua một con hẻm đêm, gọi món và ăn cho đúng điệu ở bốn quán quen: bánh mì, hủ tiếu gõ, cơm tấm, cà phê sữa đá.">
+  <title>Sài Gòn Chuẩn Vị · Theo đèn tìm vị chuẩn</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/protest-revolution-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anton-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css?v=20261130c">
+  <link rel="stylesheet" href="styles.css?v=20261130c">
+  <script src="audio.js?v=20261130c" defer></script>
+  <script src="assets/anh-tham-khao/nguon.js?v=20261130c" defer></script>
+  <script src="app.js?v=20261130c" defer></script>
+  <script src="assets/anh/hem-360.js?v=20261130c" defer></script>
+  <script src="assets/vendor/three.min.js" defer></script>
+  <script src="assets/vendor/three-ex/CopyShader.js" defer></script>
+  <script src="assets/vendor/three-ex/LuminosityHighPassShader.js" defer></script>
+  <script src="assets/vendor/three-ex/EffectComposer.js" defer></script>
+  <script src="assets/vendor/three-ex/RenderPass.js" defer></script>
+  <script src="assets/vendor/three-ex/ShaderPass.js" defer></script>
+  <script src="assets/vendor/three-ex/UnrealBloomPass.js" defer></script>
+  <script src="assets/vendor/three-ex/GLTFLoader.js" defer></script>
+  <script src="assets/vendor/three-ex/RGBELoader.js" defer></script>
+  <script src="assets/vendor/three-ex/BufferGeometryUtils.js" defer></script>
+  <script src="assets/vendor/three-ex/SkeletonUtils.js" defer></script>
+  <!-- hậu kỳ bằng thư viện: pmndrs postprocessing (Zlib) + N8AO (CC0), đóng gói dùng chung Three.js ở trên -->
+  <script src="assets/vendor/postfx.min.js?v=20261130c" defer></script>
+  <script src="canh3d.js?v=20261130c" defer></script>
+  <script src="nguoi3d.js?v=20261130c" defer></script>
+  <script src="hem360-3d.js?v=20261130c" defer></script>
+  <script src="hem360.js?v=20261130c" defer></script>
+  <script src="hem3d.js?v=20261130c" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 10.2a2.3 2.3 0 1 0 0 3.6M17 10.2a2.3 2.3 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L3.6 15a1.6 1.6 0 0 1 2.4-2.1L9 15.5V11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 7.5h3M18.5 3.5l2-2M21.5 7.5h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7.5 14a3.5 3.5 0 0 1-.4-7 5 5 0 0 1 9.6 1.1 3 3 0 0 1 .3 5.9z" fill="currentColor"/><path d="M8.6 16.6l-1 2.6M12.6 16.6l-1 2.6M16.6 16.6l-1 2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 16a3.5 3.5 0 0 1-.4-7 5 5 0 0 1 9.6 1.1 3 3 0 0 1 .3 5.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.4 10.9c.6.5.9 1.1.9 1.8V17h5v-1.3c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3z" fill="currentColor"/><path d="M9.5 19h5M10.3 21h3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip-link" href="#pano">Bỏ qua phần mở đầu, vào nội dung chính</a>
+
+<header class="topbar">
+  <a class="brand" href="#dau-hem" aria-label="Sài Gòn Chuẩn Vị, về đầu trang">
+    <svg class="brand-bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg>
+    <span class="brand-name">Sài Gòn <b>Chuẩn Vị</b></span>
+  </a>
+  <nav class="topnav" aria-label="Các quán trong hẻm">
+    <a href="#dung-giua-hem">Hẻm 360°</a><a href="#banh-mi">Bánh mì</a><a href="#hu-tieu-go">Hủ tiếu gõ</a><a href="#com-tam">Cơm tấm</a><a href="#ca-phe">Cà phê</a><a href="#thuoc-phim">Phim</a><a href="ho-so.html">Hồ sơ</a>
+  </nav>
+  <button class="sound-btn" id="sound-btn" type="button" aria-pressed="false">
+    <svg aria-hidden="true"><use href="#i-mute"/></svg><span>Bật tiếng hẻm</span>
+  </button>
+</header>
+
+<main>
+  <!-- ĐẦU HẺM -->
+  <section class="hero" id="dau-hem" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title"><span>Theo đèn</span> <span>tìm <em>vị chuẩn.</em></span></h1>
+      <p class="hero-lead">Một con hẻm, một dây bóng đèn, bốn quán quen. Ở Sài Gòn, ăn cho chuẩn không nằm trong công thức. Nó nằm ở cách gọi, cách nêm và lúc nào thì ăn.</p>
+      <div class="hero-actions">
+        <a class="btn btn-bulb" href="#pano">Đi vào hẻm <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <p class="hero-note"><svg aria-hidden="true"><use href="#i-sound"/></svg>Tiếng hẻm chỉ phát khi bạn bật, bằng nút trên cùng. Nên đeo tai nghe.</p>
+    </div>
+    <div class="hero-river" aria-hidden="false">
+      <svg class="river-wire" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true">
+        <path id="hero-wire" d="M120 -10 C 260 90, 330 160, 300 280 S 170 470, 250 600 S 560 760, 590 912" fill="none" stroke="#3a3530" stroke-width="2.5"/>
+      </svg>
+      <div class="river-bulbs" id="hero-bulbs" aria-hidden="true"></div>
+      <a class="hang hang-glass" href="#banh-mi" style="--x:52%;--y:9%;--r:-3deg"><span class="hang-word">Bánh mì<svg aria-hidden="true"><use href="#i-arrow"/></svg></span><small>xe kính · đầu hẻm</small></a>
+      <a class="hang hang-carton" href="#hu-tieu-go" style="--x:20%;--y:33%;--r:4deg"><span class="hang-word">hủ tiếu gõ<svg aria-hidden="true"><use href="#i-down"/></svg></span><small>nghe gõ là gọi</small></a>
+      <a class="hang hang-tin" href="#com-tam" style="--x:44%;--y:57%;--r:-2deg"><span class="hang-word">Cơm tấm<svg aria-hidden="true"><use href="#i-arrow"/></svg></span><small>sườn · bì · chả</small></a>
+      <a class="hang hang-tarp" href="#ca-phe" style="--x:14%;--y:79%;--r:3deg"><span class="hang-word">Cà phê<svg aria-hidden="true"><use href="#i-down"/></svg></span><small>sữa đá · ghế nhựa</small></a>
+    </div>
+    <!-- hẻm thu nhỏ 3D: chỉ hiện khi máy đủ sức (hem3d.js), không thì giữ dây đèn và bốn biển treo ở trên -->
+    <div class="hero-3d" id="hero-3d" hidden>
+      <canvas class="h3-canvas" aria-hidden="true"></canvas>
+      <div class="h3-pins" role="group" aria-label="Bốn món trong hẻm thu nhỏ"></div>
+      <div class="pano-card h3-card" hidden role="group" aria-label="Món đang xem">
+        <p class="pano-card-name h3-name"></p>
+        <p class="pano-card-line h3-line"></p>
+        <ul class="h3-ticks"></ul>
+        <div class="pano-card-act">
+          <a class="btn btn-sm h3-go" href="#banh-mi">Vào quán</a>
+          <span class="h3-arrows">
+            <button type="button" class="h3-prev" aria-label="Món trước"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="h3-next" aria-label="Món sau"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </span>
+          <button type="button" class="btn-link h3-back">Về toàn cảnh</button>
+        </div>
+      </div>
+      <p class="h3-hint" aria-hidden="true"><svg><use href="#i-hand"/></svg><span>Kéo để xoay hẻm · bấm vào món</span></p>
+      <p class="sr-only h3-say" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ĐỨNG GIỮA HẺM: 360° -->
+  <!-- máy quay ở đầu hẻm lao vào tới đâu thì màn chơi hiện ngay ở đó: không chen chữ giữa hai cảnh, lời giới thiệu nằm trên tấm carton mở đầu -->
+  <section class="alley" id="dung-giua-hem" aria-labelledby="alley-title">
+    <h2 class="sr-only" id="alley-title">Đứng giữa hẻm</h2>
+    <div class="pano" id="pano" tabindex="0" role="group" aria-roledescription="màn chơi" aria-label="Đi trong hẻm" aria-describedby="pano-keys">
+      <canvas class="pano-canvas" id="pano-canvas" aria-hidden="true"></canvas>
+      <div class="pano-spots" id="pano-spots"></div>
+      <div class="pano-top">
+        <p class="pano-tag" id="pano-tag">Hẻm dựng bằng code · chờ ảnh 360° nhóm chụp</p>
+        <div class="pano-tbtn">
+          <button type="button" class="pano-rain" data-pano-rain><svg aria-hidden="true"><use href="#i-rain"/></svg><span>Tắt mưa</span></button>
+          <button type="button" class="pano-sound" data-pano-sound aria-pressed="false"><svg aria-hidden="true"><use href="#i-mute"/></svg><span>Bật tiếng hẻm</span></button>
+        </div>
+      </div>
+      <p class="pano-hint" id="pano-hint" aria-hidden="true"><svg><use href="#i-hand"/></svg><span>Kéo để nhìn quanh</span></p>
+      <p class="pano-ear" id="pano-ear" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>tiếng gõ</span></p>
+      <div class="pano-card" id="pano-card" hidden role="dialog" aria-modal="false" aria-labelledby="pano-card-name">
+        <p class="pano-card-name" id="pano-card-name"></p>
+        <p class="pano-card-line" id="pano-card-line"></p>
+        <p class="pano-card-state" id="pano-card-state"></p>
+        <div class="pano-card-act">
+          <button type="button" class="btn btn-sm pano-card-call" id="pano-card-call" hidden>Gọi “Hủ tiếu ơi!”</button>
+          <a class="btn btn-sm pano-card-go" id="pano-card-go" href="#banh-mi">Vào quán</a>
+          <button type="button" class="btn-link" id="pano-card-close">Nhìn tiếp</button>
+        </div>
+      </div>
+      <div class="pano-bot">
+        <div class="pano-map">
+          <svg class="pano-map-svg" id="pano-map-svg" viewBox="0 0 300 68" aria-hidden="true"></svg>
+          <div class="pano-stops" id="pano-stops" role="group" aria-label="Chỗ đứng trong hẻm"></div>
+        </div>
+        <div class="pano-ctl">
+          <button type="button" class="ico-btn" data-pano-zoom="out" aria-label="Thu nhỏ"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <button type="button" class="ico-btn" data-pano-zoom="in" aria-label="Phóng to"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <button type="button" class="ico-btn" data-pano-full aria-pressed="false" aria-label="Xem toàn màn hình"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+        </div>
+      </div>
+      <div class="pano-quest" id="pano-quest" hidden>
+        <p class="pq-head"><span>Sổ ghé quán</span><b class="pq-n">0/4</b></p>
+        <ol class="pq-list">
+          <li data-k="banhmi"><i class="mat-dot m-glass" aria-hidden="true"></i><span>Bánh mì</span><em>Đã ghé</em></li>
+          <li data-k="hutieu"><i class="mat-dot m-carton" aria-hidden="true"></i><span>Hủ tiếu gõ</span><em>Đã ghé</em></li>
+          <li data-k="comtam"><i class="mat-dot m-tin" aria-hidden="true"></i><span>Cơm tấm</span><em>Đã ghé</em></li>
+          <li data-k="caphe"><i class="mat-dot m-tarp" aria-hidden="true"></i><span>Cà phê</span><em>Đã ghé</em></li>
+        </ol>
+      </div>
+      <button type="button" class="pano-act" id="pano-act" hidden><kbd>E</kbd><span></span></button>
+      <div class="pano-joy" id="pano-joy" hidden aria-hidden="true"><i></i></div>
+      <div class="pano-start" id="pano-start" hidden>
+        <div class="ps-card">
+          <p class="ps-kicker">Màn chơi giữa hẻm đêm</p>
+          <h3 class="ps-title">Đứng giữa hẻm.</h3>
+          <p class="ps-lead">Tự đi lại, theo dây đèn ghé đủ bốn quán.</p>
+          <p class="ps-quest">Gánh hủ tiếu đang đi trong hẻm. Nghe tiếng gõ, quay về phía nó rồi gọi.</p>
+          <ul class="ps-keys ps-keys-desk">
+            <li><span class="ps-k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>đi lại, giữ <kbd>Shift</kbd> để đi nhanh</li>
+            <li><span class="ps-k"><kbd><svg class="k-l" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">mũi tên trái</span></kbd><kbd><svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">mũi tên phải</span></kbd></span>quay đầu, hoặc kéo chuột</li>
+            <li><span class="ps-k"><kbd>E</kbd></span>ghé quán khi đứng gần</li>
+          </ul>
+          <ul class="ps-keys ps-keys-touch">
+            <li>Cần gạt bên trái để đi</li>
+            <li>Vuốt chỗ khác để nhìn quanh</li>
+            <li>Chạm nút giữa màn hình để ghé quán</li>
+          </ul>
+          <p class="ps-ear" id="ps-ear"><svg aria-hidden="true"><use href="#i-sound"/></svg><span>Nên bật tiếng và đeo tai nghe: quán nào ở hướng nào, nghe là biết.</span></p>
+          <div class="ps-act">
+            <button type="button" class="btn btn-bulb" data-go="sound">Vào hẻm, bật tiếng</button>
+            <button type="button" class="btn btn-ghost" data-go="quiet">Vào không tiếng</button>
+          </div>
+        </div>
+      </div>
+      <div class="pano-win" id="pano-win" hidden role="dialog" aria-modal="false" aria-labelledby="pano-win-title">
+        <h3 class="pw-title" id="pano-win-title">Đủ bốn quán rồi!</h3>
+        <p class="pw-line">Chuẩn vị không nằm trong công thức. Nó nằm trong hẻm.</p>
+        <div class="pw-act">
+          <a class="btn btn-bulb" href="#hem" data-win="go">Xuống tự gọi món</a>
+          <button type="button" class="btn btn-ghost" data-win="stay">Đi tiếp trong hẻm</button>
+        </div>
+      </div>
+      <p class="pano-load" id="pano-load" aria-hidden="true">Đang lên đèn…</p>
+      <div class="pano-nogl" id="pano-nogl" hidden>
+        <p>Máy này chưa chạy được WebGL nên chưa đứng giữa hẻm được.</p>
+        <p>Bốn quán vẫn ở ngay bên dưới, cứ đi tiếp nha.</p>
+        <p class="nogl-links"><a href="#banh-mi"><i class="mat-dot m-glass" aria-hidden="true"></i>Bánh mì</a><a href="#hu-tieu-go"><i class="mat-dot m-carton" aria-hidden="true"></i>Hủ tiếu gõ</a><a href="#com-tam"><i class="mat-dot m-tin" aria-hidden="true"></i>Cơm tấm</a><a href="#ca-phe"><i class="mat-dot m-tarp" aria-hidden="true"></i>Cà phê</a></p>
+      </div>
+      <p class="sr-only" id="pano-say" aria-live="polite"></p>
+    </div>
+    <div class="alley-foot">
+      <div class="alley-list">
+        <h3 class="mini">Trong hẻm có gì</h3>
+        <ul class="where-list" id="pano-list"></ul>
+      </div>
+      <div class="alley-docs">
+        <p class="alley-keys" id="pano-keys">Bàn phím: Enter để vào hẻm. W A S D hoặc mũi tên lên xuống để đi, mũi tên trái phải để quay, Page Up và Page Down để ngước hay cúi, giữ Shift để đi nhanh, phím E để ghé quán khi đứng gần. Phím 1, 2, 3 tự đi tới đầu, giữa, cuối hẻm; phím + và − để phóng to. Phím Tab đi qua từng biển quán.</p>
+        <details class="more">
+          <summary>Chụp ảnh 360° cho phần này</summary>
+          <ol>
+            <li>Ba ảnh toàn cảnh, đứng ở đầu hẻm, giữa hẻm, cuối hẻm, máy ngang tầm mắt (khoảng 1,5 m).</li>
+            <li>Điện thoại: chế độ Toàn cảnh (Panorama), xoay một vòng thật chậm. Có máy 360° thì xuất ảnh khổ 2:1.</li>
+            <li>Chụp lúc dây đèn đã sáng. Tựa máy vào cột hoặc dùng chân máy cho khỏi rung. Tránh quay rõ mặt người lạ.</li>
+            <li>Đặt file vào <code>assets/anh/hem-360-1.jpg</code>, <code>-2.jpg</code>, <code>-3.jpg</code>. Trình xem tự chuyển từ hẻm dựng bằng code sang ảnh thật.</li>
+            <li>Mở trang với <code>?chinh-360</code> ở cuối địa chỉ để gắn biển quán và mũi tên đi tiếp vào đúng chỗ trong ảnh, rồi chép cấu hình vào <code>assets/anh/hem-360.js</code>.</li>
+          </ol>
+        </details>
+        <details class="more">
+          <summary>Phần kỹ thuật</summary>
+          <ul>
+            <li><b>Hình.</b> Trình xem viết tay bằng WebGL, không dùng thư viện. Mỗi điểm ảnh bắn một tia vào con hẻm dựng bằng toán: tường nhà, dây điện, dây đèn, bốn quán. Tia chạm mặt đường ướt thì bắn thêm một tia phản chiếu, nên bóng đèn in xuống vũng nước.</li>
+            <li><b>Tiếng.</b> Mỗi quán là một nguồn âm đặt trong không gian ba chiều, qua bộ lọc HRTF của Web Audio. Quay đầu thì tiếng đổi tai. Đi lại gần thì tiếng to và sáng hơn; ở xa thì tiếng tối lại vì không khí nuốt bớt âm cao.</li>
+            <li><b>Tiếng vang.</b> Hai bức tường song song cách 3,6 m dội tiếng qua lại khoảng 21 mili giây một lần. Tiếng vang của hẻm được tổng hợp đúng theo khoảng cách đó.</li>
+            <li><b>Màn chơi.</b> Vòng lặp khung hình tự viết: đọc phím và cần gạt, tính vận tốc có quán tính, va chạm với tường, xe, ghế, gánh hàng bằng các hộp chữ nhật trên mặt đất. Mỗi bước chân là một tiếng tổng hợp, đầu nhún theo nhịp bước.</li>
+            <li><b>Hậu kỳ.</b> Cảnh được vẽ vào một ảnh trung gian, lọc lấy vùng sáng rồi làm nhòe ở hai độ phân giải để đèn tỏa quầng (bloom). Mưa là ba lớp hạt rơi trên ba mặt trụ quanh người chơi; hạt rơi xuống vũng nước tạo vòng gợn làm méo bóng đèn phản chiếu.</li>
+            <li><b>Ảnh thật.</b> Có ảnh nhóm chụp thì cùng trình xem chiếu ảnh lên mặt cầu (ảnh 2:1) hoặc mặt trụ (ảnh toàn cảnh điện thoại).</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUẬT CỦA HẺM -->
+  <section class="rules" id="hem" aria-labelledby="rules-title">
+    <div class="rules-intro">
+      <h2 id="rules-title">Ba luật<br>của hẻm.</h2>
+      <p>Không ai dán mấy điều này lên tường. Người Sài Gòn chỉ làm theo, như một thói quen. Đi hết hẻm này, bạn cũng sẽ biết.</p>
+    </div>
+    <div class="board" role="list">
+      <div class="board-row" role="listitem"><span class="board-n">1</span><p><strong>Gọi to, gọi rõ, thêm chữ “nha”.</strong> Quán đông, người bán nhớ món bằng tai. Nói luôn điều mình muốn: ít ớt, nhiều giá, không hành.</p></div>
+      <div class="board-row" role="listitem"><span class="board-n">2</span><p><strong>Nêm là quyền của khách.</strong> Ớt, chanh, tiêu, nước mắm luôn có sẵn trên bàn. Nếm trước, rồi nêm cho vừa miệng mình.</p></div>
+      <div class="board-row" role="listitem"><span class="board-n">3</span><p><strong>Ăn liền, đừng để chờ.</strong> Vỏ bánh giòn, tô nước nóng, ly đá vừa tan chỉ đúng vị trong vài phút đầu.</p></div>
+    </div>
+  </section>
+
+  <!-- QUÁN 1: BÁNH MÌ -->
+  <section class="stall stall-glass" id="banh-mi" aria-labelledby="bm-title" data-sound="crunch">
+    <div class="stall-head">
+      <h2 class="sign sign-glass" id="bm-title">Bánh mì</h2>
+      <p class="stall-lead">Nghe tiếng rắc trước khi nếm.</p>
+      <button class="hear" type="button" data-play="crunch"><svg aria-hidden="true"><use href="#i-sound"/></svg>Nghe vỏ bánh</button>
+    </div>
+    <div class="stall-grid">
+      <div class="stall-story">
+        <p class="body">Xe bánh mì kính đứng ở đầu hẻm từ sáng tới khuya. Ổ bánh được nướng lại trên lò nhỏ trước khi kẹp, nên vỏ mỏng, giòn, còn ruột thì xốp nhẹ. Vị chuẩn là sự cân bằng: béo của pate và bơ, mặn của thịt, chua giòn của đồ chua, thơm của ngò, và một chút cay.</p>
+        <h3 class="mini">Chuẩn vị nằm ở</h3>
+        <ul class="ticks">
+          <li><b>Ổ bánh nướng lại</b> vỏ mỏng, giòn; ruột xốp, không dai.</li>
+          <li><b>Pate một mặt, bơ một mặt</b> “bơ” ở đây là sốt trứng béo, không phải bơ sữa.</li>
+          <li><b>Chả lụa, thịt nguội</b> mỗi xe một kiểu: xá xíu, thịt nướng, chả cá.</li>
+          <li><b>Đồ chua, dưa leo, ngò</b> cà rốt và củ cải ngâm chua ngọt, cắt sợi.</li>
+          <li><b>Ớt và nước tương</b> vài giọt cuối cùng để chốt vị.</li>
+        </ul>
+        <figure class="order-call"><blockquote>“Cho con ổ thập cẩm, đủ hết, ít ớt nha cô!”</blockquote><figcaption>Gọi như người Sài Gòn</figcaption></figure>
+        <p class="dont"><b>Đừng</b> để ổ bánh nguội rồi mới ăn. Vỏ giòn chỉ giữ được vài phút.</p>
+      </div>
+      <div class="stall-side">
+        <figure class="slot slot-portrait" data-src="assets/anh/banh-mi.jpg" data-alt="Ổ bánh mì cắt đôi thấy rõ các lớp nhân, ảnh nhóm chụp">
+          <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M18 70c10-30 150-46 168-18 6 12-6 28-26 30L48 92c-22 2-36-8-30-22z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 74c40-6 90-14 140-20" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><path d="M60 58l6 8M92 52l5 8M124 48l5 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <p class="slot-tag">Khung chờ ảnh · <code>anh/banh-mi.jpg</code></p>
+            <p class="slot-brief">Đặc tả, khổ dọc 4:5. Ổ bánh cắt chéo, thấy đủ lớp: pate, thịt, đồ chua, ngò. Đèn vàng chiếu từ trái, nền tối.</p></div>
+        </figure>
+        <div class="maker maker-glass" id="maker-bm">
+          <h3 class="mini">Thử kẹp một ổ</h3>
+          <p class="maker-hint">Nướng lại ổ bánh trước. Rồi kẹp theo thứ tự: quét pate, bơ; xếp chả, thịt; rau và đồ chua lên trên cùng. Thập cẩm hay bánh mì không, kiểu nào cũng có cái chuẩn riêng.</p>
+          <p class="greet" data-greet="banhmi" hidden></p>
+          <div class="oven" id="bm-oven">
+            <div class="fresh-head"><span class="fresh-name">Nướng lại ổ bánh</span><span class="fresh-state" id="bm-oven-state">Ổ còn nguội</span></div>
+            <div class="oven-bar" aria-hidden="true"><span class="oven-zone" style="left:50%;width:30%"></span><i></i></div>
+            <p class="oven-legend" aria-hidden="true"><span>mềm</span><span>giòn</span><span>cháy</span></p>
+            <button type="button" class="btn btn-bulb btn-sm" id="bm-toast">Bỏ vào lò</button>
+          </div>
+          <svg class="loaf" viewBox="0 0 320 150" role="img" aria-labelledby="loaf-label">
+            <title id="loaf-label">Ổ bánh mì đang kẹp</title>
+            <path class="loaf-bot" d="M18 86c4 26 36 40 70 40h150c34 0 62-12 66-34z"/>
+            <g class="loaf-fill" id="loaf-fill"></g>
+            <path class="loaf-top" d="M14 84C20 40 92 20 168 20s134 22 140 64c-90 6-200 8-294 0z"/>
+            <path d="M70 48l10 10M120 36l10 11M172 32l10 11M224 38l9 11" stroke="#8c4f1c" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <div class="chips" role="group" aria-label="Các món để kẹp">
+            <button type="button" class="chip" aria-pressed="false" data-k="pate" data-c="#8a4b2a">Pate</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="bo" data-c="#f1d98a">Bơ</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="cha" data-c="#e4c7b5">Chả lụa</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="thit" data-c="#c76f68">Thịt nguội</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="dochua" data-c="#ef8a2e">Đồ chua</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="dualeo" data-c="#7fb069">Dưa leo</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="ngo" data-c="#3f8f3a">Ngò</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="ot" data-c="#d8322a">Ớt</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="tuong" data-c="#4a2a14">Nước tương</button>
+          </div>
+          <div class="maker-foot"><button type="button" class="btn btn-bulb btn-sm" id="bm-check">Đưa cô bán xem</button><button type="button" class="btn-link" id="bm-reset">Làm lại</button></div>
+          <p class="verdict" id="bm-verdict" role="status" aria-live="polite"></p>
+          <p class="kieu" id="bm-kieu" hidden></p>
+          <div class="fresh" id="bm-fresh" hidden>
+            <div class="fresh-head"><span class="fresh-name">Độ giòn</span><span class="fresh-state" data-state></span></div>
+            <div class="fresh-bar" aria-hidden="true"><i></i></div>
+            <button type="button" class="btn btn-bulb btn-sm" data-eat>Cắn một miếng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ĐOẠN HẺM NỐI: dây đèn rẽ ra từ dây chính, biển quán sau đung đưa; tiếng quán cũ nhỏ dần, quán mới rõ dần -->
+  <div class="lane-link" style="--glow:rgba(201,164,110,.2)">
+    <svg class="ll-wire" aria-hidden="true"><path/></svg>
+    <div class="ll-bulbs" aria-hidden="true"></div>
+    <a class="hang hang-carton ll-sign" href="#hu-tieu-go" tabindex="-1" aria-hidden="true"><span class="hang-word">hủ tiếu gõ</span><small>nghe gõ là gọi</small></a>
+    <div class="ll-copy">
+      <p class="ll-step">Đi thêm vài bước</p>
+      <p class="ll-say">Ổ bánh còn ấm trên tay. Sâu trong hẻm vọng ra tiếng gõ: cóc, cóc cóc.</p>
+      <a class="btn btn-ghost btn-sm ll-go" href="#hu-tieu-go">Đi tiếp tới gánh hủ tiếu <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </div>
+
+  <!-- QUÁN 2: HỦ TIẾU GÕ -->
+  <section class="stall stall-carton" id="hu-tieu-go" aria-labelledby="ht-title" data-sound="knock">
+    <div class="stall-head">
+      <h2 class="sign sign-carton" id="ht-title">hủ tiếu gõ</h2>
+      <p class="stall-lead">Món ăn tìm đến bạn, bằng tiếng gõ.</p>
+    </div>
+    <div class="knock-stage">
+      <div class="knock-copy">
+        <p class="body">Gánh hủ tiếu không đứng yên một chỗ. Người bán đi dọc hẻm, gõ hai thanh tre vào nhau thành nhịp “cóc, cóc cóc”. Nghe tiếng là biết món tới. Khách gọi vọng ra từ cửa, nhà trên lầu thì thả rổ xuống. Tô nhỏ, nước lèo hầm xương trong và ngọt, ăn nhanh cho ấm bụng lúc khuya.</p>
+        <h3 class="mini">Chuẩn vị nằm ở</h3>
+        <ul class="ticks">
+          <li><b>Nước lèo trong</b> ngọt từ xương hầm lâu, không đục.</li>
+          <li><b>Sợi hủ tiếu dai mềm</b> trụng nhanh, hoặc gọi “hủ tiếu mì” cho hai loại sợi.</li>
+          <li><b>Giá, hẹ, tóp mỡ</b> tóp mỡ giòn là phần nhiều người chờ nhất.</li>
+          <li><b>Tiêu, ớt</b> nêm ngay lúc tô còn bốc khói.</li>
+        </ul>
+      </div>
+      <div class="knock-side">
+      <div class="knock-box">
+        <svg class="lane" id="ht-lane" viewBox="0 0 360 130" role="img" aria-labelledby="lane-label">
+          <title id="lane-label">Con hẻm trước cửa nhà, gánh hủ tiếu đi ngang</title>
+          <path class="lane-wall" d="M0 34h132v76H0zM300 26h60v84h-60z"/>
+          <path class="lane-house" d="M186 30h108v80H186z"/>
+          <ellipse class="lane-pool" cx="240" cy="111" rx="50" ry="7"/>
+          <rect class="lane-door" x="224" y="58" width="32" height="52" rx="2"/>
+          <circle class="lane-lamp" cx="240" cy="46" r="5"/>
+          <path class="lane-ground" d="M0 112h360"/>
+          <g class="lane-bubble" id="ht-bubble" opacity="0"><path d="M192 4h96a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6h-40l-8 9-4-9h-44a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z"/><text x="240" y="26" text-anchor="middle">Hủ tiếu ơi!</text></g>
+          <g class="lane-cart" id="ht-cart" transform="translate(-70 0)">
+            <path class="cart-roof" d="M-40 70h50l-7-10h-36z"/>
+            <rect class="cart-body" x="-36" y="72" width="42" height="28" rx="3"/>
+            <path class="cart-pole" d="M-15 60v-8"/>
+            <circle class="cart-lamp" cx="-15" cy="48" r="5"/>
+            <circle class="cart-wheel" cx="-27" cy="104" r="7"/><circle class="cart-wheel" cx="-3" cy="104" r="7"/>
+            <circle class="cart-man" cx="24" cy="60" r="7"/>
+            <path class="cart-man-line" d="M24 67v24M24 91l-6 19M24 91l6 19M24 74l11-8M24 74l-9 6"/>
+            <path class="cart-sticks" d="M33 62l10-10M37 66l10-10"/>
+          </g>
+        </svg>
+        <p class="knock-count" id="lane-status" role="status" aria-live="polite">Ngồi trong nhà, lắng nghe ngoài hẻm.</p>
+        <button type="button" class="btn btn-bulb btn-sm" id="ht-lane-btn">Ra cửa chờ</button>
+        <div class="knock-order" id="knock-order" hidden>
+          <p class="marker-line">“Có liền! Ăn gì nè?”</p>
+          <p class="greet" data-greet="hutieu" hidden></p>
+          <div class="chips" role="group" aria-label="Chọn sợi">
+            <button type="button" class="chip" aria-pressed="true" data-g="soi" data-k="hutieu">Hủ tiếu</button>
+            <button type="button" class="chip" aria-pressed="false" data-g="soi" data-k="mi">Mì</button>
+            <button type="button" class="chip" aria-pressed="false" data-g="soi" data-k="hutieumi">Hủ tiếu mì</button>
+          </div>
+          <div class="chips" role="group" aria-label="Ăn nước hay khô">
+            <button type="button" class="chip" aria-pressed="true" data-g="loai" data-k="nuoc">Nước</button>
+            <button type="button" class="chip" aria-pressed="false" data-g="loai" data-k="kho">Khô</button>
+          </div>
+          <div class="chips" role="group" aria-label="Thêm vào tô">
+            <button type="button" class="chip" aria-pressed="false" data-k="gia">Nhiều giá</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="tep">Tóp mỡ</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="he">Hẹ</button>
+            <button type="button" class="chip" aria-pressed="false" data-k="tieu">Tiêu</button>
+          </div>
+          <button type="button" class="btn btn-bulb btn-sm" id="ht-call">Gọi món</button>
+          <p class="verdict" id="ht-verdict" role="status" aria-live="polite"></p>
+          <p class="kieu" id="ht-kieu" hidden></p>
+          <div class="ht-serve" id="ht-serve" hidden>
+            <svg class="ht-bowl" viewBox="0 0 220 112" role="img" aria-labelledby="bowl-label">
+              <title id="bowl-label">Tô hủ tiếu bưng tới tận cửa</title>
+              <g class="ht-steam" id="ht-steam"><path d="M66 34c-7-10 7-14 0-26M96 30c-7-10 7-14 0-26M126 34c-7-10 7-14 0-26"/></g>
+              <path class="bowl" d="M26 52h140c0 32-30 54-70 54S26 84 26 52z"/>
+              <ellipse class="soup" id="ht-soup" cx="96" cy="52" rx="70" ry="8"/>
+              <path class="noodle" id="ht-noodle" hidden d="M40 54c8-10 16 6 24-4s16 6 24-4 16 6 24-4 16 6 24-4 16 6 22-2M48 60c8-8 16 6 24-2s16 6 24-2 16 6 24-2 16 6 24-2"/>
+              <g id="ht-chen" hidden><path class="bowl" d="M170 84h44c0 12-10 22-22 22s-22-10-22-22z"/><ellipse class="soup" cx="192" cy="84" rx="22" ry="4"/></g>
+            </svg>
+            <p class="serve-cap" id="ht-serve-cap"></p>
+          </div>
+          <div class="fresh" id="ht-fresh" hidden>
+            <div class="fresh-head"><span class="fresh-name">Độ nóng</span><span class="fresh-state" data-state></span></div>
+            <div class="fresh-bar" aria-hidden="true"><i></i></div>
+            <button type="button" class="btn btn-bulb btn-sm" data-eat>Ăn liền</button>
+          </div>
+          <button type="button" class="btn-link" id="ht-reset">Gọi lại từ đầu</button>
+        </div>
+      </div>
+      <figure class="slot slot-square" data-src="assets/anh/hu-tieu-to.jpg" data-alt="Tô hủ tiếu bốc khói với giá, hẹ và tóp mỡ, ảnh nhóm chụp">
+        <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M36 60h128c0 30-28 48-64 48S36 90 36 60z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M80 48c0-10 10-10 10-22M110 48c0-10 10-10 10-22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <p class="slot-tag">Khung chờ ảnh · <code>anh/hu-tieu-to.jpg</code></p>
+          <p class="slot-brief">Cận từ trên xuống, khổ vuông. Tô hủ tiếu vừa chan nước, hơi nước bốc lên, thấy rõ tóp mỡ.</p></div>
+      </figure>
+      </div>
+    </div>
+    <figure class="slot slot-wide slot-short slot-band" data-src="assets/anh/hu-tieu-go.jpg" data-alt="Người bán hủ tiếu gõ đi trong hẻm đêm, ảnh nhóm chụp">
+        <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M30 100h140M60 100V60h80v40M52 60h96" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="70" cy="104" r="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="132" cy="104" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M84 44c0-8 8-8 8-16M104 44c0-8 8-8 8-16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <p class="slot-tag">Khung chờ ảnh · <code>anh/hu-tieu-go.jpg</code></p>
+          <p class="slot-brief">Toàn/trung, khổ ngang rộng 16:7. Người bán hoặc xe hủ tiếu trong hẻm, tay cầm thanh gõ, đèn hẻm phía sau. Xin phép trước khi chụp người.</p></div>
+      </figure>
+    <figure class="order-call order-call-wide"><blockquote>“Hủ tiếu ơi! Cho một tô, nhiều giá, thêm tóp mỡ nha!”</blockquote><figcaption>Gọi như người Sài Gòn</figcaption></figure>
+    <p class="dont"><b>Đừng</b> chần chừ khi nghe tiếng gõ. Gánh hủ tiếu đi nhanh, qua khỏi đầu hẻm là phải chờ tối mai.</p>
+  </section>
+
+  <div class="lane-link" style="--glow:rgba(216,50,42,.24)">
+    <svg class="ll-wire" aria-hidden="true"><path/></svg>
+    <div class="ll-bulbs" aria-hidden="true"></div>
+    <a class="hang hang-tin ll-sign" href="#com-tam" tabindex="-1" aria-hidden="true"><span class="hang-word">Cơm tấm</span><small>sườn · bì · chả</small></a>
+    <div class="ll-copy">
+      <p class="ll-step">Qua khúc quẹo</p>
+      <p class="ll-say">Tô hủ tiếu cạn rồi. Khói than bay ra từ dưới tấm tôn đỏ phía trước.</p>
+      <a class="btn btn-ghost btn-sm ll-go" href="#com-tam">Đi tiếp tới quán cơm tấm <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </div>
+
+  <!-- QUÁN 3: CƠM TẤM -->
+  <section class="stall stall-tin" id="com-tam" aria-labelledby="ct-title" data-sound="sizzle">
+    <div class="tin-banner">
+      <h2 class="sign sign-tin" id="ct-title">Cơm tấm</h2>
+      <p class="tin-sub">Sườn · Bì · Chả · Trứng</p>
+    </div>
+    <div class="stall-head stall-head-row">
+      <p class="stall-lead">Hạt gạo vỡ, khói than, chén nước mắm ngọt.</p>
+      <button class="hear" type="button" data-play="sizzle"><svg aria-hidden="true"><use href="#i-sound"/></svg>Nghe than xèo</button>
+    </div>
+    <div class="stall-grid stall-grid-flip">
+      <div class="stall-side">
+        <figure class="slot slot-wide" data-src="assets/anh/com-tam.jpg" data-alt="Dĩa cơm tấm sườn bì chả với trứng ốp la và mỡ hành, ảnh nhóm chụp">
+          <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="70" rx="80" ry="34" fill="none" stroke="currentColor" stroke-width="3"/><path d="M60 62c20-14 44-14 60 0" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="132" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="132" cy="72" r="4" fill="currentColor"/></svg>
+            <p class="slot-tag">Khung chờ ảnh · <code>anh/com-tam.jpg</code></p>
+            <p class="slot-brief">Trung, góc 45°, khổ ngang 3:2. Dĩa sườn bì chả, trứng ốp la, mỡ hành, đồ chua; chén nước mắm bên cạnh.</p></div>
+        </figure>
+        <figure class="slot slot-wide slot-short" data-src="assets/anh/com-tam-than.jpg" data-pos="50% 55%" data-alt="Sườn nướng trên bếp than hồng, ảnh nhóm chụp">
+          <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M30 80h140M40 70h120M50 90h100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M70 56c0-10 8-10 8-20M110 56c0-10 8-10 8-20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <p class="slot-tag">Khung chờ ảnh · <code>anh/com-tam-than.jpg</code></p>
+            <p class="slot-brief">Đặc tả, khổ ngang. Miếng sườn trên vỉ, than hồng bên dưới, khói bốc. Chụp tốc độ nhanh để giữ được khói.</p></div>
+        </figure>
+      </div>
+      <div class="stall-story">
+        <p class="body">Cơm tấm nấu từ hạt gạo vỡ, xưa kia là phần gạo rẻ nhất. Giờ nó thành món ăn của cả thành phố, từ sáng sớm tới khuya. Sườn ướp nướng trên than hồng, khói than là một phần của vị. Cái quyết định cả dĩa lại là chén nước mắm: pha ngọt dịu, hơi sánh, chan từ từ.</p>
+        <h3 class="mini">Chuẩn vị nằm ở</h3>
+        <ul class="ticks">
+          <li><b>Gạo tấm hấp tơi</b> hạt rời, không dính, không nhão.</li>
+          <li><b>Sườn nướng than</b> mép hơi cháy cạnh, thịt mềm, thấm vị ngọt.</li>
+          <li><b>Bì, chả, trứng</b> bì trộn thính, chả trứng hấp, trứng ốp la lòng đào.</li>
+          <li><b>Mỡ hành, đồ chua</b> rưới mỡ hành lên cơm, đồ chua để đỡ ngấy.</li>
+          <li><b>Nước mắm ngọt</b> chan dần, ăn bằng muỗng nĩa.</li>
+        </ul>
+        <div class="maker mixer" id="mixer">
+          <h3 class="mini">Pha thử chén nước mắm</h3>
+          <p class="maker-hint">Kéo từng thanh. Mặn chát hay ngọt như chè là sai thật; còn ngọt dịu, đậm đà hay chua thanh là gu của bạn. Cô sẽ gọi tên kiểu chén của bạn.</p>
+          <p class="greet" data-greet="comtam" hidden></p>
+          <div class="mix-bowl" aria-hidden="true"><div class="mix-liquid" id="mix-liquid"></div></div>
+          <label class="mix-row"><span>Đường</span><input type="range" min="0" max="10" value="3" id="mix-ngot"><output for="mix-ngot">3</output></label>
+          <label class="mix-row"><span>Nước mắm</span><input type="range" min="0" max="10" value="6" id="mix-man"><output for="mix-man">6</output></label>
+          <label class="mix-row"><span>Chanh / giấm</span><input type="range" min="0" max="10" value="1" id="mix-chua"><output for="mix-chua">1</output></label>
+          <label class="mix-row"><span>Tỏi ớt băm</span><input type="range" min="0" max="10" value="0" id="mix-toi"><output for="mix-toi">0</output></label>
+          <figure class="taste" aria-labelledby="taste-cap">
+            <figcaption id="taste-cap"><span class="taste-title">So với chén của cô</span><span class="taste-legend"><span class="lg lg-you">Chén của bạn</span><span class="lg lg-co">Chén của cô</span></span></figcaption>
+            <div class="taste-rows" id="taste-rows"></div>
+          </figure>
+          <p class="verdict" id="mix-verdict" role="status" aria-live="polite"></p>
+          <p class="kieu" id="mix-kieu" hidden></p>
+        </div>
+      </div>
+    </div>
+    <div class="ct-kitchen">
+      <div class="maker grill" id="grill">
+        <h3 class="mini">Nướng sườn trên than</h3>
+        <p class="maker-hint">Đặt sườn lên vỉ rồi lắng nghe. Tiếng xèo đổi sang lách tách là mỡ đã chảy, lật được rồi. Mép hơi cháy cạnh mới thơm, để quá là khét.</p>
+        <svg class="grill-art" viewBox="0 0 320 150" role="img" aria-labelledby="grill-label">
+          <title id="grill-label">Miếng sườn trên vỉ than hồng</title>
+          <g class="grill-smoke" id="grill-smoke"><path d="M110 50c-10-14 10-18 0-34M160 44c-10-14 10-18 0-34M210 50c-10-14 10-18 0-34"/></g>
+          <path class="grill-rib" id="grill-rib" d="M84 74c20-14 130-16 156-4 10 5 8 16-4 20-44 12-118 12-148 2-12-4-14-12-4-18z"/>
+          <path class="grill-bone" d="M226 72l26-6"/>
+          <path class="grill-grate" d="M40 96h240M40 104h240M60 90v22M100 90v22M140 90v22M180 90v22M220 90v22M260 90v22"/>
+          <path class="grill-box" d="M34 114h252l-12 30H46z"/>
+          <g class="grill-coals"><circle cx="70" cy="126" r="11"/><circle cx="102" cy="130" r="12"/><circle cx="136" cy="125" r="11"/><circle cx="170" cy="130" r="12"/><circle cx="204" cy="125" r="11"/><circle cx="238" cy="130" r="12"/></g>
+        </svg>
+        <div class="grill-sides">
+          <div class="grill-side"><span>Mặt thứ nhất</span><div class="oven-bar" aria-hidden="true"><span class="oven-zone" style="left:55%;width:45%"></span><i id="grill-bar-0"></i></div></div>
+          <div class="grill-side"><span>Mặt thứ hai</span><div class="oven-bar" aria-hidden="true"><span class="oven-zone" style="left:55%;width:45%"></span><i id="grill-bar-1"></i></div></div>
+        </div>
+        <p class="knock-count grill-status" id="grill-status" role="status" aria-live="polite">Than đã hồng.</p>
+        <div class="maker-foot"><button type="button" class="btn btn-bulb btn-sm" id="grill-go">Đặt sườn lên vỉ</button><button type="button" class="btn-link" id="grill-reset" hidden>Nướng miếng khác</button></div>
+        <p class="verdict" id="grill-verdict" role="status" aria-live="polite"></p>
+      </div>
+      <div class="maker plate-maker" id="plate">
+        <h3 class="mini">Dọn dĩa, chan nước mắm</h3>
+        <p class="maker-hint">Đủ bộ hay chỉ một miếng sườn, kiểu nào cũng có người mê. Chan nước mắm từng muỗng, đừng đổ hết một lần.</p>
+        <svg class="plate-art" viewBox="0 0 320 170" role="img" aria-labelledby="plate-label">
+          <title id="plate-label">Dĩa cơm tấm của bạn</title>
+          <ellipse class="plate" cx="160" cy="96" rx="146" ry="66"/>
+          <ellipse class="plate-rim" cx="160" cy="96" rx="124" ry="52"/>
+          <path class="rice" d="M70 104c-8-30 30-46 70-44s58 22 52 44c-4 16-36 24-62 22s-56-6-60-22z"/>
+          <g class="sauce" id="plate-sauce"></g>
+          <g class="pi" data-item="suon" hidden><path class="pi-suon" id="plate-suon" d="M150 66c16-10 82-12 98-2 7 4 5 12-3 14-28 8-70 8-90 1-8-3-10-9-5-13z"/></g>
+          <g class="pi" data-item="bi" hidden><path class="pi-bi" d="M86 74c6-6 22-6 30 2M82 82c8-6 26-6 34 2M88 90c6-5 20-5 26 1"/></g>
+          <g class="pi" data-item="cha" hidden><path class="pi-cha" d="M196 92h46l-6 26h-36z"/></g>
+          <g class="pi" data-item="trung" hidden><ellipse class="pi-trung" cx="132" cy="122" rx="26" ry="15"/><circle class="pi-long" cx="128" cy="120" r="8"/></g>
+          <g class="pi" data-item="mo" hidden><path class="pi-mo" d="M96 98l8-3M112 92l8-3M126 100l8-3M108 106l8-3M140 94l8-3"/></g>
+          <g class="pi" data-item="dochua" hidden><path class="pi-dochua" d="M250 104l16-6M254 112l16-6M248 120l16-6"/></g>
+        </svg>
+        <div class="chips" role="group" aria-label="Món trên dĩa">
+          <button type="button" class="chip" aria-pressed="false" data-k="suon">Sườn</button>
+          <button type="button" class="chip" aria-pressed="false" data-k="bi">Bì</button>
+          <button type="button" class="chip" aria-pressed="false" data-k="cha">Chả</button>
+          <button type="button" class="chip" aria-pressed="false" data-k="trung">Trứng ốp la</button>
+          <button type="button" class="chip" aria-pressed="false" data-k="mo">Mỡ hành</button>
+          <button type="button" class="chip" aria-pressed="false" data-k="dochua">Đồ chua</button>
+        </div>
+        <div class="maker-foot"><button type="button" class="btn btn-bulb btn-sm" id="plate-spoon">Chan một muỗng</button><button type="button" class="btn-link" id="plate-dump">Đổ hết chén</button></div>
+        <p class="verdict" id="plate-verdict" role="status" aria-live="polite"></p>
+        <p class="kieu" id="plate-kieu" hidden></p>
+        <button type="button" class="btn-link" id="plate-reset">Dọn dĩa mới</button>
+      </div>
+    </div>
+    <figure class="order-call order-call-wide"><blockquote>“Một dĩa sườn bì chả, thêm trứng, xin thêm mỡ hành nha!”</blockquote><figcaption>Gọi như người Sài Gòn</figcaption></figure>
+    <p class="dont"><b>Đừng</b> chan hết chén nước mắm một lần. Cơm sẽ nhão, và bạn mất phần ngon nhất ở muỗng cuối.</p>
+  </section>
+
+  <!-- từ hẻm tối ra tới tấm bạt xanh: nền đổi màu dần theo lúc cuộn -->
+  <div class="lane-link ll-tarp" style="--to:var(--tarp)">
+    <svg class="ll-wire" aria-hidden="true"><path/></svg>
+    <div class="ll-bulbs" aria-hidden="true"></div>
+    <a class="hang hang-tarp ll-sign" href="#ca-phe" tabindex="-1" aria-hidden="true"><span class="hang-word">Cà phê</span><small>sữa đá · ghế nhựa</small></a>
+    <div class="ll-copy">
+      <p class="ll-step">Gần cuối hẻm</p>
+      <p class="ll-say">No bụng thì kiếm chỗ ngồi. Cuối hẻm có hàng ghế nhựa dưới tấm bạt xanh, đá chạm ly leng keng.</p>
+      <a class="btn btn-ghost btn-sm ll-go" href="#ca-phe">Đi tiếp tới quán cà phê <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </div>
+
+  <!-- QUÁN 4: CÀ PHÊ -->
+  <section class="stall stall-tarp" id="ca-phe" aria-labelledby="cp-title" data-sound="ice">
+    <div class="stall-head">
+      <h2 class="sign sign-tarp" id="cp-title">Cà phê</h2>
+      <p class="stall-lead">Ngồi quay ra đường. Chờ phin nhỏ giọt.</p>
+      <button class="hear" type="button" data-play="ice"><svg aria-hidden="true"><use href="#i-sound"/></svg>Nghe đá chạm ly</button>
+    </div>
+    <div class="stall-grid">
+      <div class="stall-story">
+        <p class="body">Quán cà phê vỉa hè Sài Gòn có một luật ngầm: ghế nhựa thấp, xếp hàng ngang, quay mặt ra đường. Người ta ngồi nhìn phố đi qua, không cần nói chuyện. Cà phê rang đậm, pha phin, rót lên lớp sữa đặc, khuấy đều rồi mới đổ vào ly đá. Ly trà đá đi kèm, uống bao nhiêu cũng được.</p>
+        <h3 class="mini">Gọi cho đúng tên</h3>
+        <dl class="names">
+          <div><dt>Đen đá</dt><dd>cà phê đen, đường tùy ý, đổ đá</dd></div>
+          <div><dt>Sữa đá</dt><dd>cà phê với sữa đặc, đổ đá</dd></div>
+          <div><dt>Bạc xỉu</dt><dd>nhiều sữa, ít cà phê, cho người uống nhẹ</dd></div>
+        </dl>
+        <p class="aside-note">Ở Sài Gòn người ta gọi “sữa đá”. Gọi “nâu đá” thì người bán vẫn hiểu, nhưng biết ngay bạn từ Hà Nội vào.</p>
+      </div>
+      <div class="stall-side">
+        <div class="maker phin" id="phin">
+          <h3 class="mini">Gọi món, rồi tự pha</h3>
+          <p class="maker-hint">Gọi đúng tên món, chọn mấy muỗng. Ngọt đậm hay không đường đều là một kiểu. Còn phin thì cần thời gian, đừng vội.</p>
+          <p class="greet" data-greet="caphe" hidden></p>
+          <div class="chips" role="group" aria-label="Gọi món">
+            <button type="button" class="chip" aria-pressed="false" data-mon="den">Đen đá</button>
+            <button type="button" class="chip" aria-pressed="true" data-mon="sua">Sữa đá</button>
+            <button type="button" class="chip" aria-pressed="false" data-mon="bacxiu">Bạc xỉu</button>
+            <button type="button" class="chip" aria-pressed="false" data-mon="nau">Nâu đá</button>
+          </div>
+          <label class="mix-row cp-spoon"><span id="cp-spoon-name">Muỗng sữa</span><input type="range" min="1" max="4" value="2" id="cp-spoon"><output for="cp-spoon">2</output></label>
+          <svg class="phin-art" viewBox="0 0 200 230" role="img" aria-labelledby="phin-label">
+            <title id="phin-label">Phin cà phê đặt trên ly</title>
+            <path d="M52 120h96l-8 96H60z" fill="none" stroke="#f2efe8" stroke-width="3"/>
+            <rect class="phin-milk" x="58" y="196" width="84" height="16" fill="#f3e6c8"/>
+            <rect class="phin-coffee" x="58" y="212" width="84" height="0" fill="#3b2314"/>
+            <g class="phin-ice"><rect x="70" y="150" width="20" height="20" rx="3"/><rect x="100" y="160" width="22" height="20" rx="3"/><rect x="82" y="174" width="20" height="18" rx="3"/></g>
+            <path d="M60 64h80l-6 46H66z" fill="#c9d1d8" stroke="#f2efe8" stroke-width="3"/>
+            <path d="M44 112h112" stroke="#f2efe8" stroke-width="4" stroke-linecap="round"/>
+            <rect x="72" y="50" width="56" height="14" rx="3" fill="#c9d1d8"/>
+            <circle class="phin-drop" cx="100" cy="122" r="3.5" fill="#3b2314"/>
+          </svg>
+          <ol class="steps" id="phin-steps">
+            <li><button type="button" class="step" data-step="0">Rót nước sôi vào phin</button></li>
+            <li><button type="button" class="step" data-step="1" disabled>Chờ phin nhỏ giọt</button></li>
+            <li><button type="button" class="step" data-step="2" disabled>Khuấy với sữa đặc</button></li>
+            <li><button type="button" class="step" data-step="3" disabled>Đổ vào ly đá</button></li>
+          </ol>
+          <div class="drip-meter" aria-hidden="true"><span id="drip-bar"></span></div>
+          <p class="verdict" id="phin-verdict" role="status" aria-live="polite"></p>
+          <p class="kieu" id="cp-kieu" hidden></p>
+          <div class="maker-foot"><button type="button" class="btn btn-bulb btn-sm" id="cp-sit-btn" hidden>Kéo ghế ngồi</button><button type="button" class="btn-link" id="phin-reset">Pha ly khác</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="cp-sit" id="cp-sit" hidden>
+      <svg class="sit-art" viewBox="0 0 640 220" role="img" aria-labelledby="sit-label">
+        <title id="sit-label">Ngồi ghế nhựa vỉa hè, quay mặt ra đường, xe máy chạy ngang</title>
+        <path class="sit-far" d="M0 96V30h96v-10h92v16h120V14h104v22h96v-8h132v68z"/>
+        <g class="sit-win"><rect x="22" y="44" width="22" height="16"/><rect x="58" y="44" width="22" height="16"/><rect x="128" y="34" width="20" height="24"/><rect x="214" y="48" width="30" height="14"/><rect x="330" y="30" width="22" height="18"/><rect x="372" y="30" width="22" height="18"/><rect x="452" y="48" width="34" height="14"/><rect x="560" y="42" width="20" height="20"/><rect x="596" y="42" width="20" height="20"/></g>
+        <rect class="sit-road" x="0" y="96" width="640" height="70"/>
+        <path class="sit-lane" d="M0 131h640"/>
+        <g class="sit-moto m1"><ellipse cx="0" cy="138" rx="40" ry="10"/><circle cx="-24" cy="148" r="9"/><circle cx="24" cy="148" r="9"/><circle class="sit-light" cx="40" cy="132" r="5"/></g>
+        <g class="sit-moto m2"><ellipse cx="0" cy="112" rx="36" ry="9"/><circle cx="-22" cy="121" r="8"/><circle cx="22" cy="121" r="8"/><circle class="sit-light" cx="-36" cy="107" r="5"/></g>
+        <g class="sit-moto m3"><ellipse cx="0" cy="140" rx="40" ry="10"/><circle cx="-24" cy="150" r="9"/><circle cx="24" cy="150" r="9"/><circle class="sit-light" cx="40" cy="134" r="5"/></g>
+        <rect class="sit-curb" x="0" y="166" width="640" height="8"/>
+        <rect class="sit-walk" x="0" y="174" width="640" height="46"/>
+        <g class="sit-stool"><rect x="150" y="168" width="78" height="12" rx="6"/><path d="M158 180l-6 34M220 180l6 34"/></g>
+        <g class="sit-stool you"><rect x="270" y="168" width="78" height="12" rx="6"/><path d="M278 180l-6 34M340 180l6 34"/></g>
+        <g class="sit-stool"><rect x="390" y="168" width="78" height="12" rx="6"/><path d="M398 180l-6 34M460 180l6 34"/></g>
+        <g class="sit-glass"><path class="sit-cup" d="M294 132h22l-3 34h-16z"/><rect class="sit-coffee" id="sit-coffee" x="297" y="146" width="16" height="19"/></g>
+        <g class="sit-glass"><path class="sit-cup" d="M326 140h18l-2 26h-14z"/><rect class="sit-tea" id="sit-tea" x="329" y="148" width="12" height="17"/></g>
+      </svg>
+      <div class="sit-panel">
+        <p class="sit-clock">Ngồi được <b id="sit-time">0:00</b><span id="sit-tra-count"></span></p>
+        <div class="fresh" id="cp-fresh" hidden>
+          <div class="fresh-head"><span class="fresh-name">Đá trong ly</span><span class="fresh-state" data-state></span></div>
+          <div class="fresh-bar" aria-hidden="true"><i></i></div>
+          <button type="button" class="btn btn-bulb btn-sm" data-eat>Uống một ngụm</button>
+        </div>
+        <div class="maker-foot"><button type="button" class="btn btn-ghost btn-sm" id="sit-tea-btn">Rót thêm trà đá</button><button type="button" class="btn-link" id="sit-leave">Đứng dậy</button></div>
+        <p class="verdict" id="sit-verdict" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="pair pair-pw">
+      <figure class="slot slot-portrait" data-src="assets/anh/ca-phe-phin.jpg" data-alt="Phin cà phê đang nhỏ giọt trên ly sữa đặc, ảnh nhóm chụp">
+        <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M80 20h40l-4 30H84zM70 52h60M84 60l4 50h24l4-50" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="64" r="3" fill="currentColor"/></svg>
+          <p class="slot-tag">Khung chờ ảnh · <code>anh/ca-phe-phin.jpg</code></p>
+          <p class="slot-brief">Đặc tả, khổ dọc 4:5. Phin trên ly, bắt khoảnh khắc giọt cà phê rơi. Dùng đèn bàn chiếu ngược để giọt sáng lên.</p></div>
+      </figure>
+      <figure class="slot slot-wide" data-src="assets/anh/ca-phe-ghe.jpg" data-alt="Hàng ghế nhựa quán cà phê vỉa hè quay mặt ra đường, ảnh nhóm chụp">
+        <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M30 60h36v12H30zM34 72l-4 30M62 72l4 30M86 60h36v12H86zM90 72l-4 30M118 72l4 30M142 60h36v12h-36zM146 72l-4 30M174 72l4 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          <p class="slot-tag">Khung chờ ảnh · <code>anh/ca-phe-ghe.jpg</code></p>
+          <p class="slot-brief">Toàn, khổ ngang 3:2. Hàng ghế nhựa quay ra đường, xe máy chạy mờ phía trước (tốc độ chậm 1/15s).</p></div>
+      </figure>
+    </div>
+    <figure class="order-call order-call-wide"><blockquote>“Cho một sữa đá, ít ngọt, thêm ly trà đá nha anh!”</blockquote><figcaption>Gọi như người Sài Gòn</figcaption></figure>
+    <p class="dont"><b>Đừng</b> nhấc phin khi cà phê còn đang nhỏ giọt. Ly cà phê sẽ lạt mà phin thì rớt nước ra bàn.</p>
+  </section>
+
+  <div class="lane-link ll-end ll-tarp" style="--from:var(--tarp)">
+    <svg class="ll-wire" aria-hidden="true"><path/></svg>
+    <div class="ll-bulbs" aria-hidden="true"></div>
+    <a class="hang hang-glass ll-sign" href="#thuoc-phim" tabindex="-1" aria-hidden="true"><span class="hang-word">Một đêm</span><small>phim 90 giây</small></a>
+    <div class="ll-copy">
+      <p class="ll-step">Hết hẻm</p>
+      <p class="ll-say">Ly đá tan gần hết, quán cuối cùng bắt đầu dọn ghế. Ngồi lại xem cả đêm vừa rồi.</p>
+      <a class="btn btn-ghost btn-sm ll-go" href="#thuoc-phim">Xem lại cả đêm <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </div>
+
+  <!-- THƯỚC PHIM -->
+  <section class="film" id="thuoc-phim" aria-labelledby="film-title">
+    <div class="film-head">
+      <h2 id="film-title">Một đêm<br>theo đèn.</h2>
+      <p>Phim ngắn 90 giây, 10 cảnh, đi hết con hẻm từ lúc dây đèn bật sáng tới khi quán cuối cùng dọn ghế. Có phụ đề tiếng Việt và bản lời dẫn bên dưới.</p>
+    </div>
+    <div class="screen" id="screen">
+      <video id="film-video" controls playsinline preload="metadata" poster="assets/phim/anh-bia.jpg" hidden>
+        <source src="assets/phim/phim-chuan-vi.mp4" type="video/mp4">
+        <track kind="captions" src="assets/phim/phu-de.vtt" srclang="vi" label="Tiếng Việt" default>
+      </video>
+      <div class="animatic" id="animatic">
+        <div class="ani-frame" id="ani-frame">
+          <div class="ani-shot" id="ani-shot"></div>
+          <div class="ani-meta" aria-hidden="true"><span id="ani-no">Cảnh 01</span><span id="ani-size">Toàn cảnh</span><span id="ani-time">00:00</span></div>
+          <p class="ani-cap" id="ani-cap" aria-live="off"></p>
+        </div>
+        <div class="ani-bar">
+          <button type="button" class="ico-btn" id="ani-prev" aria-label="Cảnh trước"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button type="button" class="ico-btn ico-main" id="ani-play" aria-label="Phát animatic"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button type="button" class="ico-btn" id="ani-next" aria-label="Cảnh sau"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          <div class="ani-progress" id="ani-progress" role="slider" tabindex="0" aria-label="Vị trí trong phim" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" aria-valuetext="0 giây"><span id="ani-fill"></span><ol class="ani-ticks" id="ani-ticks" aria-hidden="true"></ol></div>
+          <button type="button" class="ico-btn" id="ani-cc" aria-pressed="true" aria-label="Phụ đề"><svg aria-hidden="true"><use href="#i-cc"/></svg></button>
+        </div>
+        <p class="ani-note">Đây là <b>animatic</b>, bản dựng nháp theo storyboard với âm thanh tổng hợp. Mỗi cảnh tự hiện ảnh nhóm chụp khi có. Khi nhóm có phim, đặt file <code>assets/phim/phim-chuan-vi.mp4</code> vào thư mục, trình phát sẽ tự chuyển sang phim thật.</p>
+      </div>
+    </div>
+    <details class="transcript">
+      <summary>Đọc lời dẫn trong phim</summary>
+      <ol id="transcript-list"></ol>
+    </details>
+  </section>
+
+  <!-- BẢNG HIỆU CỦA BẠN -->
+  <section class="mysign" id="bang-hieu" aria-labelledby="sign-title">
+    <div class="mysign-copy">
+      <h2 id="sign-title">Treo biển<br>quán của bạn.</h2>
+      <p>Đi hết hẻm rồi, đến lượt bạn mở quán. Đặt tên, chọn món, viết câu gọi món chuẩn vị của riêng mình, rồi tải tấm biển về làm kỷ niệm.</p>
+      <div class="ledger" id="ledger">
+        <h3 class="mini">Sổ gọi món của bạn</h3>
+        <ul class="ledger-list" id="ledger-list"></ul>
+        <p class="ledger-note">Ghé quán nào, sổ ghi quán đó. Câu gọi món trên biển được điền sẵn đúng như bạn đã gọi, muốn sửa cứ sửa.</p>
+        <button type="button" class="btn-link" id="ledger-clear">Xóa sổ, đi lại từ đầu</button>
+      </div>
+      <form class="sign-form" id="sign-form">
+        <label for="sf-name">Tên quán</label>
+        <input id="sf-name" maxlength="22" placeholder="Quán Cô Lan" autocomplete="off">
+        <fieldset>
+          <legend>Món của quán</legend>
+          <div class="seg">
+            <label><input type="radio" name="dish" value="Bánh mì" checked><span>Bánh mì</span></label>
+            <label><input type="radio" name="dish" value="Hủ tiếu gõ"><span>Hủ tiếu gõ</span></label>
+            <label><input type="radio" name="dish" value="Cơm tấm"><span>Cơm tấm</span></label>
+            <label><input type="radio" name="dish" value="Cà phê"><span>Cà phê</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Chất liệu biển</legend>
+          <div class="seg seg-swatch">
+            <label><input type="radio" name="mat" value="tin" checked><span class="sw sw-tin">Tôn đỏ</span></label>
+            <label><input type="radio" name="mat" value="tarp"><span class="sw sw-tarp">Bạt xanh</span></label>
+            <label><input type="radio" name="mat" value="carton"><span class="sw sw-carton">Bìa carton</span></label>
+            <label><input type="radio" name="mat" value="glass"><span class="sw sw-glass">Kính xe</span></label>
+          </div>
+        </fieldset>
+        <label for="sf-line">Câu gọi món chuẩn vị <span class="opt">(tối đa 48 ký tự)</span></label>
+        <input id="sf-line" maxlength="48" placeholder="Ổ thập cẩm, đủ hết, ít ớt nha!" autocomplete="off">
+        <button class="btn btn-bulb" type="submit">Tải tấm biển (PNG) <svg aria-hidden="true"><use href="#i-down"/></svg></button>
+        <p class="privacy">Tấm biển được vẽ ngay trên máy của bạn. Không có gì được gửi đi.</p>
+      </form>
+    </div>
+    <div class="mysign-preview">
+      <canvas id="sign-canvas" width="1080" height="1350" role="img" aria-label="Xem trước tấm biển quán của bạn">Trình duyệt cần hỗ trợ canvas để vẽ tấm biển.</canvas>
+    </div>
+  </section>
+
+  <!-- CUỐI HẺM -->
+  <section class="close" aria-labelledby="close-title">
+    <p id="close-title" class="close-line">Chuẩn vị không nằm trong công thức.<br><em>Nó nằm trong hẻm.</em></p>
+    <a class="btn btn-ghost" href="#dau-hem">Đi lại từ đầu hẻm <svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-down"/></svg></a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><svg class="brand-bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg><span>Sài Gòn <b>Chuẩn Vị</b></span></div>
+  <p>Project 1 · Sản xuất Đa phương tiện · 2026.<br>Nội dung là hiểu biết văn hóa chung, mỗi quán một kiểu; không đại diện cho cửa hàng cụ thể nào.</p>
+  <nav aria-label="Tài liệu dự án"><a href="ho-so.html">Hồ sơ sản xuất &amp; ghi công</a><a href="ho-so.html#danh-sach-canh">Danh sách cảnh cần chụp</a><a href="ho-so.html#storyboard">Storyboard phim</a></nav>
+</footer>
+
+<!-- SỔ ĐI HẺM: ghim góc màn hình suốt trang, dùng chung với Hẻm 360° và sổ gọi món cuối trang -->
+<aside class="so-ghim away" id="so-ghim" aria-label="Sổ đi hẻm" inert>
+  <div class="sg-panel" id="sg-panel" hidden>
+    <p class="sg-head"><span>Sổ đi hẻm</span><b id="sg-sum">Ghé 0/4 · Chuẩn 0/4</b></p>
+    <ol class="sg-list" id="sg-list"></ol>
+    <a class="btn btn-bulb btn-sm sg-next" id="sg-next" href="#banh-mi">Tới xe bánh mì</a>
+    <a class="btn-link sg-all" href="#bang-hieu">Xem cả sổ, treo biển quán</a>
+  </div>
+  <button type="button" class="sg-tab" id="sg-tab" aria-expanded="false" aria-controls="sg-panel">
+    <span class="sg-tab-t">Sổ</span>
+    <span class="sg-dots" aria-hidden="true"><i data-k="banhmi"></i><i data-k="hutieu"></i><i data-k="comtam"></i><i data-k="caphe"></i></span>
+    <span class="sg-tab-n"><b class="sg-n">0/4</b> chuẩn</span>
+  </button>
+</aside>
+
+<div class="bulb-spine" id="bulb-spine" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

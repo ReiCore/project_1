@@ -1,0 +1,9 @@
+# tệp nhị phân: không đổi xuống dòng
+*.glb binary
+*.hdr binary
+*.mp4 binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.woff2 binary
+*.zip binary

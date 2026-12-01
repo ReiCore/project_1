@@ -1,0 +1,6 @@
+# tệp rác của hệ điều hành và Python
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
+*.pyc

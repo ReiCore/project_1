@@ -1,0 +1,6 @@
+phim-chuan-vi.mp4 hiện là bản dựng từ 10 ảnh trong assets/anh (và ảnh tham khảo), có nhạc nền tổng hợp, 90 giây, 1920x1080.
+anh-bia.jpg là ảnh bìa hiện trước khi bấm phát.
+Muốn thay bằng phim nhóm quay: ghi đè cùng tên file phim-chuan-vi.mp4
+  1920x1080, H.264 + AAC, khoảng 90 giây, dưới 40 MB.
+Sửa mốc thời gian trong phu-de.vtt cho khớp bản dựng thật.
+Xóa phim-chuan-vi.mp4 thì website tự quay về animatic.

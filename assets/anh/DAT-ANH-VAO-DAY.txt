@@ -1,0 +1,27 @@
+Đặt ảnh nhóm tự chụp vào thư mục này, ĐÚNG TÊN FILE bên dưới. Website tự hiện ảnh, không cần sửa code.
+Trong lúc chưa có ảnh, website hiện ảnh tham khảo (giấy phép mở, có ghi công) từ ../anh-tham-khao/.
+Ảnh đặt ở đây luôn được ưu tiên hơn ảnh tham khảo.
+Định dạng JPG, cạnh dài 1600–2400 px, dung lượng mỗi ảnh nên dưới 600 KB.
+
+Trên trang:
+  banh-mi.jpg        Đặc tả, dọc 4:5. Ổ bánh cắt chéo, thấy đủ lớp nhân.
+  hu-tieu-go.jpg     Toàn/trung, ngang 3:2. Người bán gõ thanh tre trong hẻm (xin phép trước).
+  hu-tieu-to.jpg     Cận từ trên xuống, vuông 1:1. Tô hủ tiếu bốc khói, có tóp mỡ.
+  com-tam.jpg        Trung, góc 45°, ngang 3:2. Dĩa sườn bì chả, trứng, mỡ hành, chén nước mắm.
+  com-tam-than.jpg   Đặc tả, ngang 16:7. Sườn trên vỉ than hồng, khói bốc.
+  ca-phe-phin.jpg    Đặc tả, dọc 4:5. Giọt cà phê rơi từ phin.
+  ca-phe-ghe.jpg     Toàn, ngang 3:2. Hàng ghế nhựa quay ra đường, xe chạy mờ.
+
+Chỉ dùng trong animatic (khung 16:9, có thể là ảnh tách từ clip):
+  hem-dem.jpg        Toàn cảnh đầu hẻm chập tối, dây đèn sáng.
+  banh-mi-xe.jpg     Trung cảnh xe bánh mì kính, tay nướng lại ổ bánh.
+  hem-khuya.jpg      Toàn cảnh hẻm khuya, quán dọn ghế.
+
+Ảnh toàn cảnh 360° cho phần "Đứng giữa hẻm" (ngang tầm mắt, dây đèn đã sáng):
+  hem-360-1.jpg      Đứng ở đầu hẻm, thấy xe bánh mì phía trước.
+  hem-360-2.jpg      Đứng giữa hẻm, thấy biển cơm tấm và bếp than.
+  hem-360-3.jpg      Đứng gần quán cà phê, thấy hàng ghế nhựa, tấm bạt xanh.
+  Ảnh 2:1 của máy 360°, hoặc ảnh Toàn cảnh (Panorama) chụp bằng điện thoại, cạnh dài tối đa 8192 px.
+  Đặt ảnh xong, mở trang với ?chinh-360 để gắn biển quán vào đúng chỗ, rồi chép cấu hình vào hem-360.js.
+
+Chi tiết từng cảnh xem ho-so.html, mục "Danh sách cảnh cần chụp/quay".

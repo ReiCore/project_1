@@ -20,11 +20,12 @@ Cần Python 3. Không cần mạng, không cần cài thêm thư viện. Mở t
 | `nguoi3d.js` | Người trong hai cảnh 3D: tải mô hình có khung xương, sửa vật liệu, chỉnh cỡ, mượn hoạt ảnh giữa các kiểu khung xương (Mixamo, Renderpeople), đặt người ngồi lên ghế, nón lá, quạt nan, IK tay |
 | `hem3d.js` | Hẻm thu nhỏ 3D ở đầu trang (Three.js), như mô hình thu nhỏ chụp bằng máy ảnh: món ăn quét 3D, nhòe kiểu ống kính có đốm sáng tròn (`canh3d.js` · BOKEH), bệ gỗ trưng bày có biển đồng, thành phố xa sau mưa, cảnh mở màn máy quay hạ từ trên cao, bóng mềm dưới chân, xe hủ tiếu, bếp than, quán cà phê dựng chi tiết, mưa phùn, vũng nước soi đèn. Bấm món để xem, cuộn thì máy quay lao vào hẻm. Máy yếu hoặc thêm `?no3d` vào địa chỉ thì tự quay về dây đèn SVG |
 | `canh3d.js` | Đồ nghề 3D dùng chung: tải và sửa mô hình quét, vật liệu ảnh thật, ánh sáng HDRI, hậu kỳ (bloom, tilt-shift, tông phim, hạt nhiễu) |
-| `assets/3d/` | `models/` mô hình quét (.glb, CC BY, ghi công ở hồ sơ mục 11), `models/nguoi/` 9 người có khung xương (7 người trong quán, ông cụ đi bộ, người chạy xe máy), `models/meo.glb` hai con mèo ngủ trên ghế băng (ảnh quét); `di-bo.glb`, `ngoi-noi.glb`, `ngoi-cho.glb` chỉ có khung xương và chuyển động (dáng đi, dáng ngồi) để mượn, `tex/` ảnh vật liệu, `env/dem.hdr` ảnh môi trường đêm (Poly Haven, CC0) |
+| `assets/3d/` | `models/` mô hình quét (.glb, CC BY, ghi công ở `ghi-cong.html`), `models/nguoi/` 9 người có khung xương (7 người trong quán, ông cụ đi bộ, người chạy xe máy), `models/meo.glb` hai con mèo ngủ trên ghế băng (ảnh quét); `di-bo.glb`, `ngoi-noi.glb`, `ngoi-cho.glb` chỉ có khung xương và chuyển động (dáng đi, dáng ngồi) để mượn, `tex/` ảnh vật liệu, `env/dem.hdr` ảnh môi trường đêm (Poly Haven, CC0) |
 | `assets/vendor/` | Thư viện Three.js r147 và các phần mở rộng của nó (tải mô hình, HDRI, hậu kỳ, gộp hình) trong `three-ex/`, giấy phép MIT (xem `three-LICENSE.txt`), lưu sẵn để chạy không cần mạng; `postfx.min.js` là gói hậu kỳ pmndrs postprocessing (Zlib) + N8AO (CC0), cách đóng gói lại ghi trong `postfx-src/` |
-| `ho-so.html` | Hồ sơ sản xuất: ý tưởng, storyboard, danh sách cảnh, quy trình, phân công, kiểm thử, ghi công |
+| `ghi-cong.html` | Trang **Nguồn & ghi công** công khai (dẫn từ chân trang): tác giả, giấy phép của ảnh, mô hình 3D, vật liệu, thư viện, tư liệu. Sửa ghi công thì sửa cả ở đây lẫn mục 11 của hồ sơ |
+| `ho-so.html` | Hồ sơ sản xuất (ý tưởng, storyboard, danh sách cảnh, quy trình, phân công, kiểm thử, ghi công). **Chỉ để trên máy** để in nộp kèm báo cáo; không đưa lên web (có trong `.gitignore`) |
 | `assets/anh/` | **Nơi đặt ảnh nhóm tự chụp** (xem `DAT-ANH-VAO-DAY.txt`) |
-| `assets/anh-tham-khao/` | Ảnh tham khảo tạm từ Pexels và Wikimedia Commons (cho phép dùng, ghi công trong `nguon.js` và mục 11 của `ho-so.html`, không in lên ảnh). Chỉ hiện khi `assets/anh/` chưa có ảnh cùng tên |
+| `assets/anh-tham-khao/` | Ảnh tham khảo tạm từ Pexels và Wikimedia Commons (cho phép dùng, ghi công trong `nguon.js` và `ghi-cong.html`, không in lên ảnh). Chỉ hiện khi `assets/anh/` chưa có ảnh cùng tên |
 | `assets/phim/` | Phim `phim-chuan-vi.mp4` (clip tư liệu 15 giây, có nhạc riêng), ảnh bìa `anh-bia.jpg`, phụ đề `phu-de.vtt` (cho bản phim theo storyboard; clip hiện tại không dùng) |
 | `assets/fonts/` | Phông chữ tự lưu trữ (SIL OFL 1.1) |
 
@@ -32,7 +33,7 @@ Cần Python 3. Không cần mạng, không cần cài thêm thư viện. Mở t
 
 1. Chụp 10 ảnh theo `ho-so.html#danh-sach-canh`, đặt vào `assets/anh/` **đúng tên file**. Website tự dùng ảnh nhóm thay cho ảnh tham khảo. Khi đã chụp đủ, có thể xóa `assets/anh-tham-khao/`.
 2. Chụp 3 ảnh toàn cảnh 360° (đầu, giữa, cuối hẻm), đặt vào `assets/anh/hem-360-1.jpg`, `-2.jpg`, `-3.jpg`. Mở trang với `?chinh-360` để gắn biển quán vào đúng chỗ trong ảnh, chép cấu hình vào `assets/anh/hem-360.js`.
-3. Phim hiện là một clip tư liệu 15 giây (nguồn ghi ở `ho-so.html` mục 11). Nếu nhóm quay clip thật, dựng lại theo storyboard và ghi đè `assets/phim/phim-chuan-vi.mp4`; nếu có lời dẫn thì chỉnh mốc trong `phu-de.vtt` và gắn lại thẻ `<track>` trong `index.html`.
+3. Phim hiện là một clip tư liệu 15 giây (nguồn ghi ở `ghi-cong.html`). Nếu nhóm quay clip thật, dựng lại theo storyboard và ghi đè `assets/phim/phim-chuan-vi.mp4`; nếu có lời dẫn thì chỉnh mốc trong `phu-de.vtt` và gắn lại thẻ `<track>` trong `index.html`.
 4. Điền bảng phân công (mục 8 trong `ho-so.html`) với tên, MSSV, đóng góp thật.
 5. Đối chiếu quy định dùng AI của học phần; phần ghi công đã ghi rõ mã nguồn và lời văn có hỗ trợ AI.
 6. Chạy checklist kiểm thử (mục 9) trên đúng máy sẽ trình chiếu.

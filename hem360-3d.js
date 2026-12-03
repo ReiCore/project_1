@@ -1151,7 +1151,7 @@ float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); ret
     // xe chạy ngoài đường lớn: thân Cub thật thay cho khối hộp khi tải xong
     loads.push(C3.get('xecub', 1.86, 'x', false).then(src => bikes.forEach(b => { const m = src.clone(true); m.rotation.y = BIKE_Y; b.g.add(m); b.body.visible = false; })).catch(() => {}));
 
-    /* ---------- người trong hẻm (nguoi3d.js lo tải, sửa vật liệu, chỉnh cỡ, mượn hoạt ảnh; CC BY, ghi công ở hồ sơ mục 11) ----------
+    /* ---------- người trong hẻm (nguoi3d.js lo tải, sửa vật liệu, chỉnh cỡ, mượn hoạt ảnh; CC BY, ghi công ở ghi-cong.html) ----------
        Chú bán hủ tiếu đẩy gánh dọc hẻm: dáng đi mượn của mô hình khác (di-bo.glb), hai tay nắm thanh đẩy bằng IK; tới cuối hẻm
        thì quay đầu xe, chú đi vòng theo; gánh dừng thì chú quay sang người xem. Mỗi quán có người bán; khách ngồi ghế nhựa dùng
        hoạt ảnh ngồi mượn từ tệp khác (ngoi-noi.glb, ngoi-cho.glb chỉ còn khung xương và chuyển động). */
@@ -1304,7 +1304,7 @@ float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); ret
         }).catch(e => console.warn('hem360-3d: không tải được xe máy vào hẻm', e && e.message)));
       }
     }
-    /* ---------- mèo đi dạo trong hẻm: mèo mướp có khung xương và dáng đi ("cat Walk", syaharanichan, CC BY, ghi công ở hồ sơ mục 11) ----------
+    /* ---------- mèo đi dạo trong hẻm: mèo mướp có khung xương và dáng đi ("cat Walk", syaharanichan, CC BY, ghi công ở ghi-cong.html) ----------
        Mỗi con đi tuần một đoạn sát chân tường chỗ trống (không có xe đậu, không có quán), tới đầu đoạn thì quay đầu đi lại theo
        làn trong. Người xem, gánh hủ tiếu, ông cụ đi bộ hay xe máy tới gần thì đứng lại chờ. Cùng một mô hình, đổi màu lông bằng shader
        (vàng, xám, nâu sẫm). Điện thoại, máy bảng chỉ có một con cho nhẹ. */

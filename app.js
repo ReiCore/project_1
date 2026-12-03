@@ -148,7 +148,7 @@
     for (const b of spineBulbs) b.classList.toggle('on', +b.dataset.y < line);
   }
 
-  /* ---------- ảnh: ưu tiên ảnh nhóm chụp, chưa có thì dùng ảnh tham khảo (nguồn ghi ở nguon.js và mục 11 hồ sơ), không có nữa thì giữ khung chờ ---------- */
+  /* ---------- ảnh: ưu tiên ảnh nhóm chụp, chưa có thì dùng ảnh tham khảo (nguồn ghi ở nguon.js và ghi-cong.html), không có nữa thì giữ khung chờ ---------- */
   const REF = window.ANH_THAM_KHAO || {};
   function loadPhoto(src, done) {
     const key = src.split('/').pop().replace(/\.jpg$/, '');

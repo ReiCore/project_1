@@ -1,6 +1,6 @@
 /* Ảnh tham khảo tạm thời (Pexels và Wikimedia Commons, có ghi công).
    Website chỉ dùng ảnh ở đây khi assets/anh/ chưa có ảnh nhóm tự chụp cùng tên.
-   Trang web không in ghi công lên ảnh; tác giả, giấy phép, nguồn ghi ở đây và ở mục 11 của ho-so.html. Khi nhóm đã chụp đủ, có thể xóa cả thư mục này. */
+   Trang web không in ghi công lên ảnh; tác giả, giấy phép, nguồn ghi ở đây và ở trang ghi-cong.html. Khi nhóm đã chụp đủ, có thể xóa cả thư mục này. */
 window.ANH_THAM_KHAO = {
  "banh-mi": {
   "alt": "Ổ bánh mì vỏ vàng giòn kẹp chả, thịt nguội, ớt, dưa leo, ngò, đặt trên tờ báo",

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#cfe6da">
+  <meta name="description" content="Nguồn và ghi công của website Sài Gòn Chuẩn Vị: tác giả, giấy phép của ảnh, mô hình 3D, vật liệu, thư viện và tư liệu.">
+  <title>Nguồn &amp; ghi công · Sài Gòn Chuẩn Vị</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=20261203e">
+  <style>
+    .doc{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,110px) var(--gutter) 80px}
+    .doc-hero h1{margin:0;font-family:var(--f-brush);font-weight:400;font-size:clamp(3rem,7vw,5.4rem);line-height:.98}
+    .doc-hero h1 em{font-style:normal;color:var(--bulb)}
+    .doc-hero p{max-width:60ch;color:var(--steam-dim);font-size:18px;margin:22px 0 0}
+    .toc{margin:44px 0 0;padding:22px 26px;background:var(--night-2);border:1px solid var(--line);border-radius:4px;columns:2;column-gap:40px}
+    .toc a{display:block;padding:5px 0;text-decoration:none;color:var(--steam);font-weight:600;font-size:15px;break-inside:avoid}
+    .toc a:hover{color:var(--bulb)}
+    .toc a span{display:inline-block;min-width:30px;color:var(--bulb);font-variant-numeric:tabular-nums}
+    .doc section{padding-top:clamp(64px,8vw,96px)}
+    .doc h2{margin:0 0 20px;font-family:var(--f-sign);font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:.015em;text-transform:uppercase;color:var(--bulb)}
+    .doc h3{margin:32px 0 10px;font-size:19px;font-weight:800}
+    .doc p,.doc li{max-width:72ch;color:var(--steam)}
+    .doc ul,.doc ol{padding-left:22px}
+    .doc li{margin:6px 0}
+    .lede{font-family:var(--f-brush);font-size:clamp(24px,2.6vw,32px);line-height:1.25;color:var(--steam);max-width:30ch;margin:0 0 18px}
+    .tbl{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:4px}
+    table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+    th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}
+    th{background:var(--night-2);color:var(--bulb);font-weight:700;white-space:nowrap;position:sticky;top:0}
+    td{color:var(--steam)}
+    tr:last-child td{border-bottom:0}
+    td.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--steam)}
+    td code{white-space:nowrap}
+    .fill td{height:44px}
+    .note{padding:16px 20px;background:var(--night-2);border:1px dashed var(--line-2);border-radius:4px;color:var(--steam-dim);font-size:15px;max-width:none}
+    .note b{color:var(--steam)}
+    .check{list-style:none;padding:0}
+    .check li{position:relative;padding-left:32px}
+    .check li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:1.5px solid var(--bulb);border-radius:3px}
+    .back{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--bulb);margin-bottom:28px}
+    .back svg{width:18px;height:18px;transform:rotate(180deg)}
+    @media (max-width:700px){.toc{columns:1}}
+    @media print{:root{--night:#fff;--night-2:#f2f2f2;--steam:#111;--steam-dim:#333;--bulb:#7a3b00}body{background:#fff;color:var(--steam)}.topbar,.foot,.back{display:none}.doc p,.doc li,td{color:var(--steam)}}
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M5 16.5a7 7 0 0 1 14 0z" style="fill:var(--sun,#ffc53d)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2.5 16.5h19M12 3.6v2.8M5.1 8.9l1.9 1.9M18.9 8.9l-1.9 1.9M2.4 12.6l2.4.8M21.6 12.6l-2.4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 20h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Sài Gòn Chuẩn Vị, về trang chủ">
+    <svg class="brand-bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg>
+    <span class="brand-name">Sài Gòn <b>Chuẩn Vị</b></span>
+  </a>
+  <nav class="topnav" aria-label="Liên kết">
+    <a href="index.html">Về con hẻm</a><a href="index.html#thuoc-phim">Phim</a><a href="index.html#bang-hieu">Treo biển quán</a>
+  </nav>
+</header>
+
+<main class="doc" id="noi-dung">
+  <a class="back" href="index.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Về con hẻm</a>
+  <div class="doc-hero">
+    <h1>Nguồn &amp;<br><em>ghi công.</em></h1>
+    <p>Tác giả, giấy phép và nguồn của mọi ảnh, mô hình 3D, vật liệu, thư viện và tư liệu dùng trên website. Website không dùng ảnh hay video tạo bằng AI.</p>
+  </div>
+  <section id="ghi-cong" aria-labelledby="h-ghi-cong">
+    <h2 id="h-ghi-cong" class="sr-only">Nguồn &amp; ghi công</h2>
+    <ul>
+      <li><b>Hình ảnh và phim:</b> ảnh và phim của nhóm đặt trong <code>assets/anh/</code> và <code>assets/phim/</code> sẽ được ưu tiên dùng. Phim hiện tại là một clip tư liệu sưu tầm (mục “Clip phim” bên dưới). Website không dùng ảnh tạo bằng AI. Minh họa (biển hiệu, dây đèn, ghế) và hình tương tác ở bốn quán (ổ bánh mì kẹp từng lớp nhân, tô hủ tiếu đổi theo món gọi, bếp than với miếng sườn chín dần, dĩa cơm tấm, phin và ly đá) vẽ bằng SVG trong mã nguồn; khối, bóng đổ và chất liệu (vỏ bánh, sứ, nhôm, thủy tinh, thớ thịt) làm bằng dải màu và bộ lọc nhiễu, không dùng ảnh. Con hẻm ba chiều trong phần “Đứng giữa hẻm” và hẻm thu nhỏ ở đầu trang được dựng bằng Three.js từ vật liệu ảnh thật và mô hình quét 3D có giấy phép mở (ghi ở mục “Mô hình 3D” bên dưới), không phải ảnh chụp hay ảnh AI (khung hình 360° không gắn nhãn trên màn hình, điều này ghi ở đây).</li>
+      <li><b>Ảnh tham khảo tạm thời</b> (thư mục <code>assets/anh-tham-khao/</code>): ảnh từ Pexels (giấy phép Pexels: dùng miễn phí, được chỉnh sửa, không bắt buộc ghi công; nhóm vẫn ghi tên tác giả) và ảnh có giấy phép mở trên Wikimedia Commons, là ảnh tạm thời, không in chữ ghi công đè lên ảnh; tác giả, giấy phép và nguồn của từng ảnh ghi ở danh sách dưới đây. Ảnh đã được thu nhỏ, giữ nguyên nội dung. Ảnh minh họa không khớp hoàn toàn với từng cảnh trong kịch bản (ví dụ ảnh xe hủ tiếu gõ chụp ban ngày, ảnh ghế nhựa vỉa hè chụp từ năm 1994; ba ảnh “Hẻm 40 Bùi Viện”, “người bán bánh mì ở bến Bình Đông”, “ngã tư Sài Gòn về đêm” chỉ hiện trong animatic, khi không có file phim).
+        <ul class="ref-list">
+          <li><code>banh-mi.jpg</code>: Ổ bánh mì vỏ vàng giòn kẹp chả, thịt nguội, ớt, dưa leo, ngò, đặt trên tờ báo. Hậu Mai, <a href="https://www.pexels.com/vi-vn/license/">Giấy phép Pexels</a>, <a href="https://www.pexels.com/photo/32961654/">Pexels</a>.</li>
+          <li><code>hu-tieu-go.jpg</code>: Xe hủ tiếu gõ bên vỉa hè Sài Gòn, chị bán hàng đứng sau nồi nước lèo, ghế nhựa xanh xếp cạnh (chụp ban ngày). Trần Phan Phạm Lê, <a href="https://www.pexels.com/vi-vn/license/">Giấy phép Pexels</a>, <a href="https://www.pexels.com/photo/36696103/">Pexels</a>.</li>
+          <li><code>hu-tieu-to.jpg</code>: Tô hủ tiếu Nam Vang nhìn từ trên xuống: tôm, nước dùng trong, hành lá. Phương Huy, Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%A7_t%C3%ADu_Nam_Vang_(h%E1%BB%A7_t%C3%ADu_t%C3%B4m),_qu%C3%A1n_C%E1%BA%A7u_Tr%E1%BA%AFng,_K%C3%AAnh_n%C6%B0%E1%BB%9Bc_%C4%91en_(3).jpg">Wikimedia Commons</a>.</li>
+          <li><code>com-tam.jpg</code>: Dĩa cơm tấm sườn nướng, trứng ốp la, chả trứng, đồ chua và dưa leo. Phương Huy, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.vi">CC0</a>, <a href="https://commons.wikimedia.org/wiki/File:C%C6%A1m_t%E1%BA%A5m_SG_%E1%BB%9F_ch%E1%BB%A3_BL_ng8th4n2023_(d%C4%A9a_c%C6%A1m_s%C6%B0%E1%BB%9Dn_tr%E1%BB%A9ng_ch%E1%BA%A3)_(3).jpg">Wikimedia Commons</a>.</li>
+          <li><code>com-tam-than.jpg</code>: Thịt nướng trên vỉ, lửa than bùng lên, tay cầm kẹp gắp. Min An, <a href="https://www.pexels.com/vi-vn/license/">Giấy phép Pexels</a>, <a href="https://www.pexels.com/photo/1482803/">Pexels</a>.</li>
+          <li><code>ca-phe-phin.jpg</code>: Phin cà phê inox đặt trên ly thủy tinh, hũ cà phê phía sau. Mikhail Nilov, <a href="https://www.pexels.com/vi-vn/license/">Giấy phép Pexels</a>, <a href="https://www.pexels.com/photo/6932521/">Pexels</a>.</li>
+          <li><code>ca-phe-ghe.jpg</code>: Góc phố Sài Gòn nhìn từ cửa sổ khách sạn năm 1994: khách ngồi ghế nhựa thấp quanh bàn nhỏ ngay bên đường. Alan Turkus from Hopewell, New Jersey, USA, <a href="https://creativecommons.org/licenses/by/2.0/deed.vi">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Saigon_Street_Corner_Dining_(at_noon).jpg">Wikimedia Commons</a>.</li>
+          <li><code>hem-dem.jpg</code>: Hẻm 40 Bùi Viện ban đêm, dãy xe máy và bảng hiệu sáng đèn. Kevin Decherf from France, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.vi">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Alley_40_Bui_Vien,_Saigon_(27305914518).jpg">Wikimedia Commons</a>.</li>
+          <li><code>banh-mi-xe.jpg</code>: Ảnh đen trắng: người bán bánh mì bò lá lốt ở bến Bình Đông, một cậu bé đứng chờ. Tri Nguyen from San Jose, United States, <a href="https://creativecommons.org/licenses/by/2.0/deed.vi">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_%2B_b%C3%B2_l%C3%A1_l%E1%BB%91t_b%C3%A1n_%E1%BB%9F_b%E1%BA%BFn_B%C3%ACnh_%C4%90%C3%B4ng_(6736086345).jpg">Wikimedia Commons</a>.</li>
+          <li><code>hem-khuya.jpg</code>: Ngã tư Sài Gòn về đêm, bảng hiệu neon và xe máy chạy ngang. Ryan Milani, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.vi">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Saigon_at_Night_(16878559621).jpg">Wikimedia Commons</a>.</li>
+        </ul></li>
+      <li><b>Clip phim</b> (<code>assets/phim/phim-chuan-vi.mp4</code>, 15 giây, có nhạc đi kèm): tư liệu sưu tầm, dùng cho mục đích học tập, không thương mại. Nguồn hình và nhạc (tên tác giả, đường dẫn gốc): đang bổ sung.</li>
+      <li><b>Âm thanh và nhạc nền:</b> tổng hợp bằng Web Audio API trong <code>audio.js</code> (tiếng hẻm, nhạc nền và animatic); không dùng bản ghi âm. Nhạc trong clip phim là nhạc đi kèm clip (mục “Clip phim”).</li>
+      <li><b>Thư viện hậu kỳ:</b> postprocessing 6.34.3 (© 2015–2024 Raoul van Rüschen, pmndrs, giấy phép Zlib) cho quầng sáng và khử răng cưa SMAA; N8AO 1.9.4 (N8python, giấy phép CC0) cho bóng tiếp xúc (ambient occlusion). Đóng gói chung một tệp <code>assets/vendor/postfx.min.js</code>, dùng chung Three.js r147 bên dưới; thêm <code>?pp=0</code> vào địa chỉ để xem lại bản hậu kỳ tự viết.</li>
+      <li><b>Thư viện 3D:</b> Three.js r147 và các phần mở rộng đi kèm (tải mô hình GLTF, ảnh HDR, hậu kỳ, gộp hình) (© 2010–2022 three.js authors, giấy phép MIT), lưu trong <code>assets/vendor/</code>, dùng cho hẻm thu nhỏ ở đầu trang và hẻm 360°. Nhà ống, biển hiệu, ly cà phê sữa đá, gánh hủ tiếu, nón lá dựng bằng code; người bán và khách là mô hình có giấy phép mở, ghi ngay bên dưới.</li>
+      <li><b>Mô hình 3D quét từ đồ thật</b> (thư mục <code>assets/3d/models/</code>, lấy qua kho Objaverse, bản gốc trên Sketchfab): đã thu nhỏ lưới và ảnh để chạy nhẹ, một số mô hình cắt bỏ phần nền quét dính theo; giữ nguyên hình dạng và màu.
+        <ul class="ref-list">
+          <li>Ổ bánh mì (đầu trang): “Petit parisien Gainsbourg Sandwich”, alban, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/068c936a5343457eb9d4907234ea655f">Sketchfab</a>.</li>
+          <li>Tô hủ tiếu (đầu trang, gánh hủ tiếu): “Spicy Ramen Noodle”, JChing0319, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/101c08b5c8534944b43959b142a140b1">Sketchfab</a>.</li>
+          <li>Dĩa cơm tấm sườn (đầu trang, bàn quán cơm), đã cắt bỏ mặt bàn: “Metascan 20211111-1758 Broken Rice Pork Chop”, jimmygunawan, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/80182e56282c44baabaaef82d7c18067">Sketchfab</a>.</li>
+          <li>Xe Honda Super Cub (đậu trong hẻm, chạy ngoài đường lớn, đậu trên hẻm thu nhỏ đầu trang), đã dựng đứng lại và giảm lưới: “Super Cub 125”, harishmokariya58, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/e7e3055585874a0bb87b45870df2801f">Sketchfab</a>.</li>
+          <li>Xe Vespa đỏ đậu trong hẻm, quét từ xe thật, đã thêm pháp tuyến và đổi sang vật liệu nhận ánh sáng: “Vespa px125”, alban, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/d8d0022e70d048b4a87f7248655f73bf">Sketchfab</a>.</li>
+          <li>Cô bán bánh mì (đứng nói chuyện) ở hẻm thu nhỏ đầu trang và trong hẻm 360°, có khung xương và hoạt ảnh (dáng đứng nói chuyện này cũng được chuyển sang cho cô bán cà phê), đã nén ảnh vật liệu: “Free 018 Kana Talk”, endonoriko, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/0cb49eca498e4ce1b44d271a98d07148">Sketchfab</a>.</li>
+          <li>Cô bán cà phê (mặc đồ bộ áo len hồng, đứng nói chuyện với khách) ở hẻm thu nhỏ đầu trang và trong hẻm 360°, có khung xương (Ready Player Me), dáng đứng mượn của cô bán bánh mì chuyển khung xương bằng code, đã nén ảnh vật liệu: “TikTok girl”, VladislavKolesnikov, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/3e1a298caa3c471382f60f189b3a3342">Sketchfab</a>.</li>
+          <li>Ông cụ đi bộ vào hẻm về nhà rồi lại đi ra (bản đêm mặc áo mưa nilon trong dựng bằng code), trong hẻm 360°, có khung xương (Ready Player Me), dáng đi mượn của “Kana Walk”, dáng đứng chờ mượn của chú bán hủ tiếu, chuyển khung xương bằng code, đã nén ảnh vật liệu: “Old Man”, VladislavKolesnikov, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/08337cb73f6b4ee1a9bea99254a414e6">Sketchfab</a>.</li>
+          <li>Người chạy xe máy vào hẻm (mũ bảo hiểm nửa đầu có lưỡi trai và quai dựng bằng code, bản đêm thêm áo mưa cánh dơi; xe là mô hình Cub có sẵn), trong hẻm 360°, có khung xương (Ready Player Me), dáng ngồi mượn rồi chỉnh bằng code: người đổ về trước, đầu ngẩng nhìn đường, hai tay nắm tay lái và hai chân đặt gác chân bằng IK, dừng xe thì chống chân trái, xe nghiêng theo khúc quẹo, đã nén ảnh vật liệu: “Dave (Business)”, VladislavKolesnikov, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/10a5b9852fc7492e9bbd9e6d7f288e47">Sketchfab</a>.</li>
+          <li>Hai con mèo ngủ trên ghế băng cuối quán cà phê trong hẻm 360° (ảnh quét mèo thật; đã cắt bỏ mảng nền gạch dính theo, bớt tam giác, nén ảnh vật liệu; thở phập phồng bằng code): “Cats (Gaju&amp;Annie)”, FFT_kedar, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/1646599e9b2845c7b2eddadc897edf37">Sketchfab</a>.</li>
+          <li>Ba con mèo đi dạo dọc chân tường trong hẻm 360° (<code>assets/3d/models/meo-di.glb</code>; một mô hình mèo mướp có khung xương và dáng đi, nhân ba, đổi màu lông vàng, xám, nâu bằng code): “cat Walk”, syaharanichan, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/fc6e597a81ce4dc291dcca6a9e6888ba">Sketchfab</a>.</li>
+          <li>Chú bán hủ tiếu (đã đội thêm nón lá dựng bằng code) ở hẻm thu nhỏ đầu trang và trong hẻm 360°, có khung xương và hoạt ảnh, đã nén ảnh vật liệu: “Animated older man with beard wearing shorts”, 360SMS, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/92a3eff136824eb2ab6882dbf2215151">Sketchfab</a>.</li>
+          <li>Dáng đi của chú bán hủ tiếu đẩy gánh trong hẻm 360° (chỉ lấy khung xương và chuyển động, bỏ lưới và ảnh vật liệu, chuyển sang khung xương của chú bằng code): “Free 018 Kana Walk”, endonoriko, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/f465652729944a66aed790cd88fa0b0f">Sketchfab</a>.</li>
+          <li>Ông cụ ngồi uống cà phê ở hẻm thu nhỏ đầu trang và trong hẻm 360°, có khung xương, đã nén ảnh vật liệu, dáng ngồi mượn từ mô hình khác: “Old Man Idle”, jamie.piggott, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/8ec8f8a2022d491fa0d74279c4f07304">Sketchfab</a>.</li>
+          <li>Dáng ngồi của anh khách quán cơm (chỉ lấy khung xương và chuyển động, chuyển sang khung xương của mô hình Eric bằng code): “Woman Sitting Talking_Kinstyuri”, yuriannoue, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/9651e9fa81724d06b2d5c8527755715a">Sketchfab</a>.</li>
+          <li>Chị khách đội mũ ngồi ghế nhựa ngắm phố ở quán cà phê, hẻm thu nhỏ đầu trang và hẻm 360°, có khung xương, đã nén ảnh vật liệu, sửa vật liệu trong suốt thành vật liệu đặc, dáng ngồi mượn từ mô hình khác: “Fedora Woman - Sitting Relaxed”, nonny, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/dda6856830884a5599c322245ab5e0c9">Sketchfab</a>.</li>
+          <li>Dáng ngồi nói chuyện của chị khách đội mũ và ông cụ ở quán cà phê (chỉ lấy khung xương và chuyển động, chuyển sang khung xương của hai người bằng code): “Sitting Talking”, katymadier, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/5f81c38ad9f24b07aa02d171855ebe9c">Sketchfab</a>.</li>
+          <li>Cô bán cơm tấm (cầm thêm quạt nan dựng bằng code) ở hẻm thu nhỏ đầu trang và trong hẻm 360°, người quét bằng ảnh, có khung xương và hoạt ảnh đứng quay từ người thật, đã nén ảnh vật liệu và bớt khung hình hoạt ảnh: “Sophia Animated 003 - Idling”, Renderpeople (bản tải lại của nickflatt), <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/dc448c3be0e74f96a55fb475a13433cf">Sketchfab (Renderpeople)</a>, <a href="https://sketchfab.com/3d-models/191e2dcc0c82437a9bf283c003ea604d">bản đã dùng</a>.</li>
+          <li>Anh khách dân văn phòng ngồi chờ cơm tấm ở hẻm thu nhỏ đầu trang và trong hẻm 360°, người quét bằng ảnh, có khung xương, đã nén ảnh vật liệu: “Eric Rigged 001”, Renderpeople (bản tải lại của vladimir252), <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/a46bc9f67aaa415bb4f3241eef900e7f">Sketchfab (Renderpeople)</a>, <a href="https://sketchfab.com/3d-models/106dc89ad15d4a0a8fbfb39fbdb886f4">bản đã dùng</a>.</li>
+          <li>Xe bánh mì kính: “Low poly bánh mì cart”, ericdavis, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/e451f91d7d10403c98205cfa1abd3f71">Sketchfab</a>.</li>
+          <li>Hộp điện kế trên tường: “Back Alley Electric Boxes - Urban Tbilisi”, nikska, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/c6bf065ea05c40a393a4e3b7aa4e1258">Sketchfab</a>.</li>
+          <li>Máy lạnh cũ: “Old Air Conditioner”, ixMkc1, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, <a href="https://sketchfab.com/3d-models/dd16906812c243efb345fb9953cd084b">Sketchfab</a>.</li>
+        </ul></li>
+      <li><b>Vật liệu và ánh sáng môi trường:</b> ảnh vật liệu nhựa đường, vữa, tôn, sắt gỉ, gạch bông, ván gỗ (asphalt_02, grey_plaster_02, blue_plaster_weathered, damaged_plaster, corrugated_iron_02, green_metal_rust, floor_tiles_06, distressed_painted_planks) và ảnh môi trường buổi sáng “German Town Street” (Alexander Scholten; bản đêm dùng “Shanghai Bund”) từ <a href="https://polyhaven.com">Poly Haven</a>, giấy phép <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.vi">CC0</a>, lưu trong <code>assets/3d/tex/</code> và <code>assets/3d/env/</code>.</li>
+      <li><b>Phông chữ</b> (SIL Open Font License 1.1, lưu trong <code>assets/fonts/</code>): Be Vietnam Pro (Lâm Bảo, Tony Le, ViệtAnh Nguyễn); Anton (Vernon Adams); Protest Revolution (Octavio Pardo); Sriracha (Cadson Demak).</li>
+      <li><b>Mã nguồn, bố cục và lời văn:</b> xây dựng với sự hỗ trợ của công cụ AI (Claude, Anthropic). Nhóm kiểm tra, chỉnh sửa nội dung và chịu trách nhiệm về sản phẩm cuối. Nhóm cần đối chiếu quy định sử dụng AI của học phần và mô tả trung thực phần tự thực hiện.</li>
+      <li><b>Nội dung:</b> hiểu biết văn hóa chung về ăn uống Sài Gòn. Mỗi quán một kiểu, nên các “chuẩn” trên trang là cách ăn phổ biến, không phải công thức duy nhất. Không có số liệu khảo sát, lời chứng thực hay thông tin quán cụ thể.</li>
+    </ul>
+    <h3>Quyền riêng tư &amp; khả năng tiếp cận</h3>
+    <ul>
+      <li>Không thu thập dữ liệu. Tấm biển quán được vẽ ngay trên máy người xem. Sổ gọi món và các biển quán đã sáng đèn trong phần 360° chỉ lưu tạm trong tab đang mở (sessionStorage), đóng tab là mất, không gửi đi đâu.</li>
+      <li>Âm thanh không tự phát. Clip phim chỉ có nhạc, không có lời dẫn; animatic có phụ đề và bản lời dẫn dạng chữ.</li>
+      <li>Dùng được bằng bàn phím, có liên kết bỏ qua phần mở đầu, tôn trọng tùy chọn giảm chuyển động của hệ điều hành.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><svg class="brand-bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg><span>Sài Gòn <b>Chuẩn Vị</b></span></div>
+  <p>Project 1 · Sản xuất Đa phương tiện · 2026.<br>Nội dung là hiểu biết văn hóa chung, mỗi quán một kiểu; không đại diện cho cửa hàng cụ thể nào.</p>
+  <nav aria-label="Liên kết"><a href="index.html">Về con hẻm</a><a href="index.html#thuoc-phim">Xem phim</a><a href="index.html#bang-hieu">Treo biển quán</a></nav>
+</footer>
+</body>
+</html>

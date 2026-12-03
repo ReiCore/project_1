@@ -4,3 +4,6 @@ desktop.ini
 .DS_Store
 __pycache__/
 *.pyc
+
+# hồ sơ sản xuất chỉ để trên máy (in nộp kèm báo cáo), không đưa lên web; ghi công công khai ở ghi-cong.html
+ho-so.html

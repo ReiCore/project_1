@@ -804,7 +804,7 @@
     [[-5.6, -2.7], [-1.6, -2.85], [5.3, -2.75]].forEach(([x, z]) => { cyl(.22, .17, .36, mat(0x8a4a30), island, x, .3, z, 12); sph(.34, mat(0x3f7a3a, { roughness: .9 }), island, x, .75, z, 12); });
   }
 
-  /* ---------- người thật: mô hình có khung xương và hoạt ảnh (nguoi3d.js; CC BY, ghi công ở hồ sơ mục 11) ----------
+  /* ---------- người thật: mô hình có khung xương và hoạt ảnh (nguoi3d.js; CC BY, ghi công ở ghi-cong.html) ----------
      Người dựng bằng khối ở trên là chỗ đứng chờ sẵn. Tải xong mô hình thì đặt người thật vào đúng chỗ, đúng hướng, chạy hoạt ảnh,
      rồi ẩn người dựng bằng khối; không tải được thì vẫn còn người cũ. Khách ngồi dùng hoạt ảnh ngồi mượn từ tệp khác
      (chuyển khung xương), hông đặt đúng trên mặt ghế nhựa. */

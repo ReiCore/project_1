@@ -1163,7 +1163,7 @@ void main() { vec2 uv = vP * 0.5 + 0.5; vec3 c = texture2D(uT, uv).rgb;
     stored[k] = 1; try { sessionStorage.setItem('sgcv.hem-den', JSON.stringify(stored)); } catch (e) {}
     if (!quiet) {
       if (sp) sp.once('switchOn', anchorOf(byK[k]));
-      say(`Biển ${byK[k].ten} đã sáng đèn.`);
+      say(`Biển ${byK[k].ten} đã sáng lên.`);
     }
   }
   STALLS.forEach(s => { if (stored[s.k] || visited(s.k)) { litTarget[s.k] = 1; lit[s.k] = 1; } });
@@ -1503,7 +1503,9 @@ void main() { vec2 uv = vP * 0.5 + 0.5; vec3 c = texture2D(uT, uv).rgb;
     [-1.76, -1.24, 3.04, 3.56], [1.24, 1.76, 9.84, 10.36], [-1.76, -1.24, 15.14, 15.66], [1.26, 1.78, 21.64, 22.16],
     [-1.64, -.79, 24.29, 26.51], [-1.6, -1.06, 27.7, 28.24],
     // người trong quán (bản Three.js): cô bán bánh mì sau xe, ông nướng sườn + bàn + khách ngồi, cô bán cà phê, khách ngồi ghế
-    [-1.4, -.8, 6.3, 6.9], [1.0, 1.6, 16.4, 18.4], [-1.7, -1.15, 23.7, 24.2], [-1.3, -.7, 26.95, 27.7]
+    [-1.4, -.8, 6.3, 6.9], [1.0, 1.6, 16.4, 18.4], [-1.7, -1.15, 23.7, 24.2], [-1.3, -.7, 26.95, 27.7],
+    // ghế băng có hai con mèo ngủ cuối quán cà phê
+    [-1.78, -1.24, 28.32, 29.4]
   ];
   // chỗ đứng trước mỗi quán để ghé
   const DOOR = { banhmi: [-1.0, 5.05], comtam: [1.05, 14.55], caphe: [-.6, 24.0] };
@@ -1515,7 +1517,12 @@ void main() { vec2 uv = vP * 0.5 + 0.5; vec3 c = texture2D(uT, uv).rgb;
     for (const b of BLOCKS) if (x > b[0] - r && x < b[1] + r && z > b[2] - r && z < b[3] + r) return true;
     // gánh và chú bán hủ tiếu đi phía sau xe (sau theo chiều đang đi)
     const gz = GANH.z, back = 1.2;
-    return x > .26 - r && x < .84 + r && z > gz - .46 - (GANH.dir > 0 ? back : 0) - r && z < gz + .46 + (GANH.dir < 0 ? back : 0) + r;
+    if (x > .26 - r && x < .84 + r && z > gz - .46 - (GANH.dir > 0 ? back : 0) - r && z < gz + .46 + (GANH.dir < 0 ? back : 0) + r) return true;
+    // xe máy chạy vào hẻm (hai vòng tròn trước, sau), ông cụ đi bộ
+    const dy = alley && alley.dyn ? alley.dyn() : null;
+    if (dy && dy.bike) { const b = dy.bike, fx = Math.sin(b.h) * .5, fz = Math.cos(b.h) * .5; if (Math.hypot(x - b.x - fx, z - b.z - fz) < .42 + r || Math.hypot(x - b.x + fx, z - b.z + fz) < .42 + r) return true; }
+    if (dy && dy.walker && Math.hypot(x - dy.walker.x, z - dy.walker.z) < .28 + r) return true;
+    return false;
   }
   const W_ALLEY = 1.8;
   function stampCount() { return STALLS.filter(s => game.stamps[s.k]).length; }
@@ -1608,7 +1615,7 @@ void main() { vec2 uv = vP * 0.5 + 0.5; vec3 c = texture2D(uT, uv).rgb;
     else turnTo(0, -.04, 0);
     setImmersive(true);
     root.focus({ preventScroll: true });
-    say('Bắt đầu đi trong hẻm. Tìm đủ bốn quán theo dây đèn.');
+    say('Bắt đầu đi trong hẻm. Tìm đủ bốn quán trong hẻm buổi sáng.');
   }
   // bấm phím hay chạm màn hình thì bỏ qua cảnh mở màn
   function endIntro() { if (game.intro) game.intro.t = game.intro.dur; }
@@ -1734,13 +1741,14 @@ void main() { vec2 uv = vP * 0.5 + 0.5; vec3 c = texture2D(uT, uv).rgb;
   }
 
   /* ---------- âm thanh không gian ---------- */
-  let sp = null, emit = {}, audioT = 0;
+  let sp = null, emit = {}, audioT = 0, xeHonk = null;
   function startAudio() {
     if (sp || !A || !A.on || !visible || !ready) return;
     sp = A.space && A.space();
     if (!sp) return;
     STALLS.forEach(s => { emit[s.k] = sp.stall(s.k, s.k === 'hutieu' ? ganhPos() : stallSrc(s)); });
     emit.pho = sp.stall('pho', [0, 1.4, -8]);
+    emit.xe = sp.stall('xe', [0, .8, -30]); xeHonk = null;
     A.duck(true);
     pushListener();
     renderSoundBtn();
@@ -1762,6 +1770,12 @@ void main() { vec2 uv = vP * 0.5 + 0.5; vec3 c = texture2D(uT, uv).rgb;
     if (!sp) return;
     sp.listener(eye(), F);
     if (emit.hutieu) emit.hutieu.move(ganhPos());
+    // tiếng máy xe đi theo chiếc Cub trong hẻm, ga to nhỏ theo tốc độ; mỗi lần xe bóp còi thì phát tiếng còi ngay chỗ xe
+    if (emit.xe && alley && alley.dyn) {
+      const b = alley.dyn().bike;
+      if (b) { emit.xe.move([b.x, .8, b.z]); if (emit.xe.engine) emit.xe.engine(b.v); if (xeHonk != null && b.honk !== xeHonk) sp.once('coi', [b.x, 1, b.z]); xeHonk = b.honk; }
+      else { if (emit.xe.engine) emit.xe.engine(-1); xeHonk = null; }
+    }
   }
   // một nút tiếng cho cả trang: bản trong khung chỉ hiện lúc phủ kín màn hình, mang đúng nhãn của nút trên thanh đầu trang
   const startEar = q('#ps-ear'), goSound = startEl && startEl.querySelector('[data-go="sound"]'), goQuiet = startEl && startEl.querySelector('[data-go="quiet"]');
@@ -1782,7 +1796,9 @@ void main() { vec2 uv = vP * 0.5 + 0.5; vec3 c = texture2D(uT, uv).rgb;
   // trời mưa hay tạnh: một nút cho cả trang. Hẻm này, hẻm 3D đầu trang và tiếng mưa (audio.js) cùng nghe sự kiện 'hemrain';
   // tạnh thì hạt mưa thưa dần rồi dứt, mặt đường vẫn ướt và còn in bóng đèn
   const rainBtn = q('[data-pano-rain]');
-  let rainOn = true, rainK = 1;
+  // buổi sáng (mặc định) trời vừa tạnh: không mưa, đường còn ướt; bản đêm (?dem) thì đang mưa
+  const SANG = !/[?&]dem(&|=|$)/.test(location.search);
+  let rainOn = !SANG, rainK = SANG ? 0 : 1;
   function setRain(v) {
     rainOn = !!v;
     if (rainBtn) {
@@ -1792,6 +1808,7 @@ void main() { vec2 uv = vP * 0.5 + 0.5; vec3 c = texture2D(uT, uv).rgb;
     try { window.dispatchEvent(new CustomEvent('hemrain', { detail: { on: rainOn } })); } catch (e) {}
   }
   if (rainBtn) rainBtn.addEventListener('click', () => { setRain(!rainOn); say(rainOn ? 'Trời đổ mưa.' : 'Trời tạnh mưa, mặt đường còn ướt.'); });
+  if (!SANG) setRain(true);
 
   /* ---------- lời đọc cho trình đọc màn hình (chỉ báo việc quan trọng) ---------- */
   let sayT = 0;

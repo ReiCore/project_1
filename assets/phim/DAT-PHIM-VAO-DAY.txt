@@ -1,6 +1,11 @@
-phim-chuan-vi.mp4 hiện là bản dựng từ 10 ảnh trong assets/anh (và ảnh tham khảo), có nhạc nền tổng hợp, 90 giây, 1920x1080.
-anh-bia.jpg là ảnh bìa hiện trước khi bấm phát.
-Muốn thay bằng phim nhóm quay: ghi đè cùng tên file phim-chuan-vi.mp4
-  1920x1080, H.264 + AAC, khoảng 90 giây, dưới 40 MB.
-Sửa mốc thời gian trong phu-de.vtt cho khớp bản dựng thật.
+phim-chuan-vi.mp4 hiện là clip 15 giây (đổi ngày 02/12/2026, lấy từ video_hay.mp4): 1280x720, 60 hình/giây, H.264 + AAC, khoảng 8 MB, có nhạc riêng.
+Nguồn clip (tác giả, đường dẫn gốc, nhạc): đang bổ sung. Có rồi thì ghi vào ho-so.html mục 11, phần "Clip phim".
+anh-bia.jpg là ảnh bìa hiện trước khi bấm phát (khung hình đầu clip: con hẻm).
+Bản phim 90 giây cũ (dựng từ ảnh Pexels và Wikimedia Commons) cùng ghi công của nó cất ở thư mục _phim-cu/ ngoài thư mục web.
+
+Muốn thay bằng phim khác: ghi đè cùng tên file phim-chuan-vi.mp4
+  H.264 + AAC, dưới 40 MB, xuất kiểu "fast start" để phát được ngay khi còn đang tải.
+  Đổi số ?v=... sau tên file phim và ảnh bìa trong index.html để trình duyệt không giữ bản cũ.
+phu-de.vtt là phụ đề cho phim 90 giây theo storyboard; clip hiện tại không dùng.
+  Nếu dựng phim có lời dẫn: sửa mốc trong phu-de.vtt rồi gắn lại dòng <track> trong index.html.
 Xóa phim-chuan-vi.mp4 thì website tự quay về animatic.

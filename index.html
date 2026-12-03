@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0d0f12">
-  <meta name="description" content="Sài Gòn Chuẩn Vị: theo dây bóng đèn qua một con hẻm đêm, gọi món và ăn cho đúng điệu ở bốn quán quen: bánh mì, hủ tiếu gõ, cơm tấm, cà phê sữa đá.">
-  <title>Sài Gòn Chuẩn Vị · Theo đèn tìm vị chuẩn</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#cfe6da">
+  <meta name="description" content="Sài Gòn Chuẩn Vị: theo nắng sớm vào một con hẻm Sài Gòn, gọi món và ăn cho đúng điệu ở bốn quán quen buổi sáng: bánh mì, hủ tiếu gõ, cơm tấm, cà phê sữa đá.">
+  <title>Sài Gòn Chuẩn Vị · Theo nắng sớm tìm vị chuẩn</title>
+  <link rel="icon" href="assets/favicon.svg?v=20261203a" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/protest-revolution-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/anton-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/fonts.css?v=20261130c">
-  <link rel="stylesheet" href="styles.css?v=20261130c">
-  <script src="audio.js?v=20261130c" defer></script>
-  <script src="assets/anh-tham-khao/nguon.js?v=20261130c" defer></script>
-  <script src="app.js?v=20261130c" defer></script>
-  <script src="assets/anh/hem-360.js?v=20261130c" defer></script>
+  <link rel="stylesheet" href="assets/fonts.css?v=20261201d">
+  <link rel="stylesheet" href="styles.css?v=20261203e">
+  <script src="audio.js?v=20261203b" defer></script>
+  <script src="assets/anh-tham-khao/nguon.js?v=20261202c" defer></script>
+  <script src="app.js?v=20261203b" defer></script>
+  <script src="assets/anh/hem-360.js?v=20261201d" defer></script>
   <script src="assets/vendor/three.min.js" defer></script>
   <script src="assets/vendor/three-ex/CopyShader.js" defer></script>
   <script src="assets/vendor/three-ex/LuminosityHighPassShader.js" defer></script>
@@ -27,12 +27,12 @@
   <script src="assets/vendor/three-ex/BufferGeometryUtils.js" defer></script>
   <script src="assets/vendor/three-ex/SkeletonUtils.js" defer></script>
   <!-- hậu kỳ bằng thư viện: pmndrs postprocessing (Zlib) + N8AO (CC0), đóng gói dùng chung Three.js ở trên -->
-  <script src="assets/vendor/postfx.min.js?v=20261130c" defer></script>
-  <script src="canh3d.js?v=20261130c" defer></script>
-  <script src="nguoi3d.js?v=20261130c" defer></script>
-  <script src="hem360-3d.js?v=20261130c" defer></script>
-  <script src="hem360.js?v=20261130c" defer></script>
-  <script src="hem3d.js?v=20261130c" defer></script>
+  <script src="assets/vendor/postfx.min.js?v=20261201d" defer></script>
+  <script src="canh3d.js?v=20261203a" defer></script>
+  <script src="nguoi3d.js?v=20261201d" defer></script>
+  <script src="hem360-3d.js?v=20261203c" defer></script>
+  <script src="hem360.js?v=20261203b" defer></script>
+  <script src="hem3d.js?v=20261203d" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -52,7 +52,7 @@
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L3.6 15a1.6 1.6 0 0 1 2.4-2.1L9 15.5V11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 7.5h3M18.5 3.5l2-2M21.5 7.5h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7.5 14a3.5 3.5 0 0 1-.4-7 5 5 0 0 1 9.6 1.1 3 3 0 0 1 .3 5.9z" fill="currentColor"/><path d="M8.6 16.6l-1 2.6M12.6 16.6l-1 2.6M16.6 16.6l-1 2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 16a3.5 3.5 0 0 1-.4-7 5 5 0 0 1 9.6 1.1 3 3 0 0 1 .3 5.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.4 10.9c.6.5.9 1.1.9 1.8V17h5v-1.3c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3z" fill="currentColor"/><path d="M9.5 19h5M10.3 21h3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M5 16.5a7 7 0 0 1 14 0z" style="fill:var(--sun,#ffc53d)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2.5 16.5h19M12 3.6v2.8M5.1 8.9l1.9 1.9M18.9 8.9l-1.9 1.9M2.4 12.6l2.4.8M21.6 12.6l-2.4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 20h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></symbol>
 </svg>
 
 <a class="skip-link" href="#pano">Bỏ qua phần mở đầu, vào nội dung chính</a>
@@ -74,8 +74,8 @@
   <!-- ĐẦU HẺM -->
   <section class="hero" id="dau-hem" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title"><span>Theo đèn</span> <span>tìm <em>vị chuẩn.</em></span></h1>
-      <p class="hero-lead">Một con hẻm, một dây bóng đèn, bốn quán quen. Ở Sài Gòn, ăn cho chuẩn không nằm trong công thức. Nó nằm ở cách gọi, cách nêm và lúc nào thì ăn.</p>
+      <h1 id="hero-title"><span>Nắng lên,</span> <span>tìm <em>vị chuẩn.</em></span></h1>
+      <p class="hero-lead">Một con hẻm vừa có nắng, bốn quán quen vừa mở hàng. Ở Sài Gòn, ăn cho chuẩn không nằm trong công thức. Nó nằm ở cách gọi, cách nêm và lúc nào thì ăn.</p>
       <div class="hero-actions">
         <a class="btn btn-bulb" href="#pano">Đi vào hẻm <svg aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
@@ -91,7 +91,7 @@
       <a class="hang hang-tin" href="#com-tam" style="--x:44%;--y:57%;--r:-2deg"><span class="hang-word">Cơm tấm<svg aria-hidden="true"><use href="#i-arrow"/></svg></span><small>sườn · bì · chả</small></a>
       <a class="hang hang-tarp" href="#ca-phe" style="--x:14%;--y:79%;--r:3deg"><span class="hang-word">Cà phê<svg aria-hidden="true"><use href="#i-down"/></svg></span><small>sữa đá · ghế nhựa</small></a>
     </div>
-    <!-- hẻm thu nhỏ 3D: chỉ hiện khi máy đủ sức (hem3d.js), không thì giữ dây đèn và bốn biển treo ở trên -->
+    <!-- hẻm thu nhỏ 3D buổi sáng: chỉ hiện khi máy đủ sức (hem3d.js), không thì giữ dây đèn và bốn biển treo ở trên -->
     <div class="hero-3d" id="hero-3d" hidden>
       <canvas class="h3-canvas" aria-hidden="true"></canvas>
       <div class="h3-pins" role="group" aria-label="Bốn món trong hẻm thu nhỏ"></div>
@@ -121,9 +121,8 @@
       <canvas class="pano-canvas" id="pano-canvas" aria-hidden="true"></canvas>
       <div class="pano-spots" id="pano-spots"></div>
       <div class="pano-top">
-        <p class="pano-tag" id="pano-tag">Hẻm dựng bằng code · chờ ảnh 360° nhóm chụp</p>
         <div class="pano-tbtn">
-          <button type="button" class="pano-rain" data-pano-rain><svg aria-hidden="true"><use href="#i-rain"/></svg><span>Tắt mưa</span></button>
+          <button type="button" class="pano-rain" data-pano-rain><svg aria-hidden="true"><use href="#i-cloud"/></svg><span>Bật mưa</span></button>
           <button type="button" class="pano-sound" data-pano-sound aria-pressed="false"><svg aria-hidden="true"><use href="#i-mute"/></svg><span>Bật tiếng hẻm</span></button>
         </div>
       </div>
@@ -163,9 +162,9 @@
       <div class="pano-joy" id="pano-joy" hidden aria-hidden="true"><i></i></div>
       <div class="pano-start" id="pano-start" hidden>
         <div class="ps-card">
-          <p class="ps-kicker">Màn chơi giữa hẻm đêm</p>
+          <p class="ps-kicker">Màn chơi giữa hẻm buổi sáng</p>
           <h3 class="ps-title">Đứng giữa hẻm.</h3>
-          <p class="ps-lead">Tự đi lại, theo dây đèn ghé đủ bốn quán.</p>
+          <p class="ps-lead">Tự đi lại, theo nắng sớm ghé đủ bốn quán.</p>
           <p class="ps-quest">Gánh hủ tiếu đang đi trong hẻm. Nghe tiếng gõ, quay về phía nó rồi gọi.</p>
           <ul class="ps-keys ps-keys-desk">
             <li><span class="ps-k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>đi lại, giữ <kbd>Shift</kbd> để đi nhanh</li>
@@ -192,7 +191,7 @@
           <button type="button" class="btn btn-ghost" data-win="stay">Đi tiếp trong hẻm</button>
         </div>
       </div>
-      <p class="pano-load" id="pano-load" aria-hidden="true">Đang lên đèn…</p>
+      <p class="pano-load" id="pano-load" aria-hidden="true">Nắng đang lên…</p>
       <div class="pano-nogl" id="pano-nogl" hidden>
         <p>Máy này chưa chạy được WebGL nên chưa đứng giữa hẻm được.</p>
         <p>Bốn quán vẫn ở ngay bên dưới, cứ đi tiếp nha.</p>
@@ -200,36 +199,8 @@
       </div>
       <p class="sr-only" id="pano-say" aria-live="polite"></p>
     </div>
-    <div class="alley-foot">
-      <div class="alley-list">
-        <h3 class="mini">Trong hẻm có gì</h3>
-        <ul class="where-list" id="pano-list"></ul>
-      </div>
-      <div class="alley-docs">
-        <p class="alley-keys" id="pano-keys">Bàn phím: Enter để vào hẻm. W A S D hoặc mũi tên lên xuống để đi, mũi tên trái phải để quay, Page Up và Page Down để ngước hay cúi, giữ Shift để đi nhanh, phím E để ghé quán khi đứng gần. Phím 1, 2, 3 tự đi tới đầu, giữa, cuối hẻm; phím + và − để phóng to. Phím Tab đi qua từng biển quán.</p>
-        <details class="more">
-          <summary>Chụp ảnh 360° cho phần này</summary>
-          <ol>
-            <li>Ba ảnh toàn cảnh, đứng ở đầu hẻm, giữa hẻm, cuối hẻm, máy ngang tầm mắt (khoảng 1,5 m).</li>
-            <li>Điện thoại: chế độ Toàn cảnh (Panorama), xoay một vòng thật chậm. Có máy 360° thì xuất ảnh khổ 2:1.</li>
-            <li>Chụp lúc dây đèn đã sáng. Tựa máy vào cột hoặc dùng chân máy cho khỏi rung. Tránh quay rõ mặt người lạ.</li>
-            <li>Đặt file vào <code>assets/anh/hem-360-1.jpg</code>, <code>-2.jpg</code>, <code>-3.jpg</code>. Trình xem tự chuyển từ hẻm dựng bằng code sang ảnh thật.</li>
-            <li>Mở trang với <code>?chinh-360</code> ở cuối địa chỉ để gắn biển quán và mũi tên đi tiếp vào đúng chỗ trong ảnh, rồi chép cấu hình vào <code>assets/anh/hem-360.js</code>.</li>
-          </ol>
-        </details>
-        <details class="more">
-          <summary>Phần kỹ thuật</summary>
-          <ul>
-            <li><b>Hình.</b> Trình xem viết tay bằng WebGL, không dùng thư viện. Mỗi điểm ảnh bắn một tia vào con hẻm dựng bằng toán: tường nhà, dây điện, dây đèn, bốn quán. Tia chạm mặt đường ướt thì bắn thêm một tia phản chiếu, nên bóng đèn in xuống vũng nước.</li>
-            <li><b>Tiếng.</b> Mỗi quán là một nguồn âm đặt trong không gian ba chiều, qua bộ lọc HRTF của Web Audio. Quay đầu thì tiếng đổi tai. Đi lại gần thì tiếng to và sáng hơn; ở xa thì tiếng tối lại vì không khí nuốt bớt âm cao.</li>
-            <li><b>Tiếng vang.</b> Hai bức tường song song cách 3,6 m dội tiếng qua lại khoảng 21 mili giây một lần. Tiếng vang của hẻm được tổng hợp đúng theo khoảng cách đó.</li>
-            <li><b>Màn chơi.</b> Vòng lặp khung hình tự viết: đọc phím và cần gạt, tính vận tốc có quán tính, va chạm với tường, xe, ghế, gánh hàng bằng các hộp chữ nhật trên mặt đất. Mỗi bước chân là một tiếng tổng hợp, đầu nhún theo nhịp bước.</li>
-            <li><b>Hậu kỳ.</b> Cảnh được vẽ vào một ảnh trung gian, lọc lấy vùng sáng rồi làm nhòe ở hai độ phân giải để đèn tỏa quầng (bloom). Mưa là ba lớp hạt rơi trên ba mặt trụ quanh người chơi; hạt rơi xuống vũng nước tạo vòng gợn làm méo bóng đèn phản chiếu.</li>
-            <li><b>Ảnh thật.</b> Có ảnh nhóm chụp thì cùng trình xem chiếu ảnh lên mặt cầu (ảnh 2:1) hoặc mặt trụ (ảnh toàn cảnh điện thoại).</li>
-          </ul>
-        </details>
-      </div>
-    </div>
+    <!-- hướng dẫn phím cho trình đọc màn hình (khung 360° trỏ tới bằng aria-describedby); trên màn hình đã có tấm carton mở đầu chỉ cách chơi -->
+    <p class="sr-only" id="pano-keys">Bàn phím: Enter để vào hẻm. W A S D hoặc mũi tên lên xuống để đi, mũi tên trái phải để quay, Page Up và Page Down để ngước hay cúi, giữ Shift để đi nhanh, phím E để ghé quán khi đứng gần. Phím 1, 2, 3 tự đi tới đầu, giữa, cuối hẻm; phím + và − để phóng to. Phím Tab đi qua từng biển quán.</p>
   </section>
 
   <!-- LUẬT CỦA HẺM -->
@@ -254,7 +225,7 @@
     </div>
     <div class="stall-grid">
       <div class="stall-story">
-        <p class="body">Xe bánh mì kính đứng ở đầu hẻm từ sáng tới khuya. Ổ bánh được nướng lại trên lò nhỏ trước khi kẹp, nên vỏ mỏng, giòn, còn ruột thì xốp nhẹ. Vị chuẩn là sự cân bằng: béo của pate và bơ, mặn của thịt, chua giòn của đồ chua, thơm của ngò, và một chút cay.</p>
+        <p class="body">Xe bánh mì kính mở hàng ở đầu hẻm từ lúc trời còn tờ mờ, đúng giờ người ta đi làm, đi học. Ổ bánh được nướng lại trên lò nhỏ trước khi kẹp, nên vỏ mỏng, giòn, còn ruột thì xốp nhẹ. Vị chuẩn là sự cân bằng: béo của pate và bơ, mặn của thịt, chua giòn của đồ chua, thơm của ngò, và một chút cay.</p>
         <h3 class="mini">Chuẩn vị nằm ở</h3>
         <ul class="ticks">
           <li><b>Ổ bánh nướng lại</b> vỏ mỏng, giòn; ruột xốp, không dai.</li>
@@ -270,7 +241,7 @@
         <figure class="slot slot-portrait" data-src="assets/anh/banh-mi.jpg" data-alt="Ổ bánh mì cắt đôi thấy rõ các lớp nhân, ảnh nhóm chụp">
           <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M18 70c10-30 150-46 168-18 6 12-6 28-26 30L48 92c-22 2-36-8-30-22z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 74c40-6 90-14 140-20" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><path d="M60 58l6 8M92 52l5 8M124 48l5 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
             <p class="slot-tag">Khung chờ ảnh · <code>anh/banh-mi.jpg</code></p>
-            <p class="slot-brief">Đặc tả, khổ dọc 4:5. Ổ bánh cắt chéo, thấy đủ lớp: pate, thịt, đồ chua, ngò. Đèn vàng chiếu từ trái, nền tối.</p></div>
+            <p class="slot-brief">Đặc tả, khổ dọc 4:5. Ổ bánh cắt chéo, thấy đủ lớp: pate, thịt, đồ chua, ngò. Nắng sớm chiếu xiên từ trái, nền tường sáng.</p></div>
         </figure>
         <div class="maker maker-glass" id="maker-bm">
           <h3 class="mini">Thử kẹp một ổ</h3>
@@ -284,10 +255,23 @@
           </div>
           <svg class="loaf" viewBox="0 0 320 150" role="img" aria-labelledby="loaf-label">
             <title id="loaf-label">Ổ bánh mì đang kẹp</title>
-            <path class="loaf-bot" d="M18 86c4 26 36 40 70 40h150c34 0 62-12 66-34z"/>
+            <defs>
+              <linearGradient id="bm-g-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="bm-hi"/><stop offset=".55" class="bm-mid"/><stop offset="1" class="bm-lo"/></linearGradient>
+              <linearGradient id="bm-g-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="bm-mid"/><stop offset=".65" class="bm-lo"/><stop offset="1" class="bm-dk"/></linearGradient>
+              <linearGradient id="bm-g-crumb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ead9b4"/></linearGradient>
+              <radialGradient id="bm-g-shadow"><stop offset="0" stop-color="#2a1a0c" stop-opacity=".34"/><stop offset="1" stop-color="#2a1a0c" stop-opacity="0"/></radialGradient>
+              <filter id="bm-f-crust" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .32  0 0 0 0 .17  0 0 0 0 .05  0 0 0 .7 -.22" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in" result="dd"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dd"/></feMerge></filter>
+            </defs>
+            <ellipse cx="162" cy="133" rx="152" ry="9" fill="url(#bm-g-shadow)"/>
+            <path class="loaf-bot" d="M14 88C18 110 50 124 96 126H230C272 124 302 110 308 88C250 94 80 94 14 88Z"/>
+            <path class="loaf-crumb" d="M17 89C80 95 250 95 305 89C250 84 80 83 17 89Z"/>
             <g class="loaf-fill" id="loaf-fill"></g>
-            <path class="loaf-top" d="M14 84C20 40 92 20 168 20s134 22 140 64c-90 6-200 8-294 0z"/>
-            <path d="M70 48l10 10M120 36l10 11M172 32l10 11M224 38l9 11" stroke="#8c4f1c" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+            <g class="loaf-top">
+              <path class="loaf-crumb" d="M14 86C80 91 250 91 308 85C250 81 80 80 14 86Z"/>
+              <path class="loaf-top-crust" d="M10 86C22 50 76 28 162 25C248 22 298 46 312 84C252 90 76 90 10 86Z"/>
+              <path class="loaf-sheen" d="M56 48C108 33 214 29 268 45"/>
+              <g class="loaf-scores"><path transform="translate(70 52) rotate(-30)" d="M-19 3C-9-6 9-8 19-4C9 4-8 7-19 3Z"/><path transform="translate(118 38) rotate(-21)" d="M-19 3C-9-6 9-8 19-4C9 4-8 7-19 3Z"/><path transform="translate(166 32) rotate(-13)" d="M-19 3C-9-6 9-8 19-4C9 4-8 7-19 3Z"/><path transform="translate(214 34) rotate(-6)" d="M-19 3C-9-6 9-8 19-4C9 4-8 7-19 3Z"/><path transform="translate(260 46) rotate(6)" d="M-19 3C-9-6 9-8 19-4C9 4-8 7-19 3Z"/></g>
+            </g>
           </svg>
           <div class="chips" role="group" aria-label="Các món để kẹp">
             <button type="button" class="chip" aria-pressed="false" data-k="pate" data-c="#8a4b2a">Pate</button>
@@ -313,8 +297,8 @@
     </div>
   </section>
 
-  <!-- ĐOẠN HẺM NỐI: dây đèn rẽ ra từ dây chính, biển quán sau đung đưa; tiếng quán cũ nhỏ dần, quán mới rõ dần -->
-  <div class="lane-link" style="--glow:rgba(201,164,110,.2)">
+  <!-- ĐOẠN HẺM NỐI: dây đèn (đã tắt, có chim sẻ đậu) rẽ ra từ dây chính, biển quán sau đung đưa; tiếng quán cũ nhỏ dần, quán mới rõ dần -->
+  <div class="lane-link" style="--from:var(--w-vang);--to:var(--w-troi)">
     <svg class="ll-wire" aria-hidden="true"><path/></svg>
     <div class="ll-bulbs" aria-hidden="true"></div>
     <a class="hang hang-carton ll-sign" href="#hu-tieu-go" tabindex="-1" aria-hidden="true"><span class="hang-word">hủ tiếu gõ</span><small>nghe gõ là gọi</small></a>
@@ -333,7 +317,7 @@
     </div>
     <div class="knock-stage">
       <div class="knock-copy">
-        <p class="body">Gánh hủ tiếu không đứng yên một chỗ. Người bán đi dọc hẻm, gõ hai thanh tre vào nhau thành nhịp “cóc, cóc cóc”. Nghe tiếng là biết món tới. Khách gọi vọng ra từ cửa, nhà trên lầu thì thả rổ xuống. Tô nhỏ, nước lèo hầm xương trong và ngọt, ăn nhanh cho ấm bụng lúc khuya.</p>
+        <p class="body">Gánh hủ tiếu không đứng yên một chỗ. Người bán đi dọc hẻm, gõ hai thanh tre vào nhau thành nhịp “cóc, cóc cóc”. Nghe tiếng là biết món tới. Khách gọi vọng ra từ cửa, nhà trên lầu thì thả rổ xuống. Tô nhỏ, nước lèo hầm xương trong và ngọt, ăn nhanh cho ấm bụng trước giờ đi làm.</p>
         <h3 class="mini">Chuẩn vị nằm ở</h3>
         <ul class="ticks">
           <li><b>Nước lèo trong</b> ngọt từ xương hầm lâu, không đục.</li>
@@ -388,13 +372,46 @@
           <p class="verdict" id="ht-verdict" role="status" aria-live="polite"></p>
           <p class="kieu" id="ht-kieu" hidden></p>
           <div class="ht-serve" id="ht-serve" hidden>
-            <svg class="ht-bowl" viewBox="0 0 220 112" role="img" aria-labelledby="bowl-label">
+            <svg class="ht-bowl" viewBox="0 0 220 120" role="img" aria-labelledby="bowl-label">
               <title id="bowl-label">Tô hủ tiếu bưng tới tận cửa</title>
-              <g class="ht-steam" id="ht-steam"><path d="M66 34c-7-10 7-14 0-26M96 30c-7-10 7-14 0-26M126 34c-7-10 7-14 0-26"/></g>
-              <path class="bowl" d="M26 52h140c0 32-30 54-70 54S26 84 26 52z"/>
-              <ellipse class="soup" id="ht-soup" cx="96" cy="52" rx="70" ry="8"/>
-              <path class="noodle" id="ht-noodle" hidden d="M40 54c8-10 16 6 24-4s16 6 24-4 16 6 24-4 16 6 24-4 16 6 22-2M48 60c8-8 16 6 24-2s16 6 24-2 16 6 24-2 16 6 24-2"/>
-              <g id="ht-chen" hidden><path class="bowl" d="M170 84h44c0 12-10 22-22 22s-22-10-22-22z"/><ellipse class="soup" cx="192" cy="84" rx="22" ry="4"/></g>
+              <defs>
+                <linearGradient id="ht-g-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc9bb"/><stop offset=".3" stop-color="#fbf9f3"/><stop offset=".62" stop-color="#f2eee4"/><stop offset="1" stop-color="#bdb6a7"/></linearGradient>
+                <radialGradient id="ht-g-in" cx=".5" cy=".7" r=".75"><stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#d9d3c5"/></radialGradient>
+                <radialGradient id="ht-g-broth" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f3d08a"/><stop offset=".65" stop-color="#dba552"/><stop offset="1" stop-color="#b8782e"/></radialGradient>
+                <radialGradient id="ht-g-shadow"><stop offset="0" stop-color="#2b1d0e" stop-opacity=".38"/><stop offset="1" stop-color="#2b1d0e" stop-opacity="0"/></radialGradient>
+                <filter id="ht-f-steam" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="1.8"/></filter>
+                <clipPath id="ht-c-open"><ellipse cx="96" cy="51" rx="66" ry="12"/></clipPath>
+              </defs>
+              <ellipse cx="98" cy="111" rx="74" ry="7" fill="url(#ht-g-shadow)"/>
+              <ellipse cx="96" cy="106" rx="23" ry="4" fill="#c4bdad"/>
+              <path class="bowl" d="M22 50C24 84 58 105 96 105S168 84 170 50Z"/>
+              <path d="M30 66C50 82 142 82 162 66" fill="none" stroke="#2c5ea8" stroke-width="3"/>
+              <path d="M34 72C54 87 138 87 158 72" fill="none" stroke="#2c5ea8" stroke-width="1" opacity=".8"/>
+              <path d="M46 60c10 22 30 36 50 40" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="96" cy="50" rx="74" ry="15" fill="#fbf9f3" stroke="#c9c3b6" stroke-width="1"/>
+              <ellipse cx="96" cy="50.6" rx="68.5" ry="12.6" fill="url(#ht-g-in)"/>
+              <ellipse class="soup" id="ht-soup" cx="96" cy="52" rx="64.5" ry="10.6"/>
+              <g clip-path="url(#ht-c-open)">
+                <g class="noodle" id="ht-noodle" hidden><ellipse cx="96" cy="52.5" rx="58" ry="9.6" fill="#d8a45a"/><path d="M66.8 47.1c5.5 -4.8 12 3.6 21.8 0M41.5 50.9c6 -4.6 13.2 2.7 23.9 0M91.2 50.6c6.4 -4.9 14.1 4.6 25.7 0M66.4 47c3.9 -4.1 8.5 4.4 15.4 0M52 53.1c5.4 -3.9 11.9 3.6 21.7 0M55.9 54.5c4.8 -4.1 10.5 3.8 19.1 0M79.4 49.2c5.9 -2.9 12.9 2.7 23.5 0M91.5 52.4c6.1 -2.8 13.5 2.9 24.5 0M79.6 55.6c4 -3.5 8.7 2.1 15.8 0M103.1 55.7c5.2 -2.4 11.5 2.9 20.9 0M105.8 53.3c5.2 -3.6 11.5 4.5 21 0M104 54.1c6.5 -2.5 14.3 2.9 25.9 0M77 54.4c3.6 -3.6 7.8 2.5 14.3 0M57.5 50.5c6.1 -4.8 13.5 3.3 24.5 0M89.2 57.4c6 -2.4 13.1 2.8 23.8 0M74.9 50c6.2 -2.1 13.5 2.5 24.6 0" fill="none" stroke="#f1d79a" stroke-width="2.6" stroke-linecap="round"/><path d="M66.8 47.1c5.5 -4.8 12 3.6 21.8 0M41.5 50.9c6 -4.6 13.2 2.7 23.9 0M91.2 50.6c6.4 -4.9 14.1 4.6 25.7 0M66.4 47c3.9 -4.1 8.5 4.4 15.4 0M52 53.1c5.4 -3.9 11.9 3.6 21.7 0M55.9 54.5c4.8 -4.1 10.5 3.8 19.1 0M79.4 49.2c5.9 -2.9 12.9 2.7 23.5 0M91.5 52.4c6.1 -2.8 13.5 2.9 24.5 0" fill="none" stroke="#c99042" stroke-width=".8" stroke-linecap="round" transform="translate(0 1.2)" opacity=".7"/></g>
+                <g id="ht-soi-trang"><path d="M59.3 52.3q6.4 -0.2 12.8 0.4M67.7 50q7.5 -1.3 15 0.3M135.4 56.9q8.1 1.2 16.2 0.7M47.3 59q9.7 3.7 19.4 1.2M80.5 54q5.6 1.3 11.2 -1.8M48.6 52.1q6 -1.6 11.9 -1.8M42 51.5q5.6 -1.4 11.2 -1.9" fill="none" stroke="#f7f0de" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/></g>
+                <g id="ht-soi-vang" hidden><path d="M126.4 55.1q5.9 -2.5 11.8 -0.6M79.5 50.2q10.1 4.9 20.2 -0.1M90.5 49.9q5.6 -1.6 11.2 -0.9M122.3 50.6q5.1 4.5 10.3 0.1M59.5 54.4q5.2 0.3 10.3 1.9M125.4 56q6.6 -1.3 13.1 -1.3M117 54.3q9.7 -1.7 19.3 -1.1" fill="none" stroke="#f1c84c" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/></g>
+                <g id="ht-t-gia" hidden><g transform="translate(131.7 55.8) rotate(1.2)"><path d="M0 0q5.2 -3 10.4 0" fill="none" stroke="#fbf6e4" stroke-width="2" stroke-linecap="round"/><ellipse cx="10.4" cy="0" rx="1.8" ry="1.3" fill="#e5d27a"/></g><g transform="translate(69 55.1) rotate(-3.7)"><path d="M0 0q7.4 -3 14.7 0" fill="none" stroke="#fbf6e4" stroke-width="2" stroke-linecap="round"/><ellipse cx="14.7" cy="0" rx="1.8" ry="1.3" fill="#e5d27a"/></g><g transform="translate(64.7 47.6) rotate(-20.7)"><path d="M0 0q5.1 -3 10.2 0" fill="none" stroke="#fbf6e4" stroke-width="2" stroke-linecap="round"/><ellipse cx="10.2" cy="0" rx="1.8" ry="1.3" fill="#e5d27a"/></g><g transform="translate(109.9 58.4) rotate(-1.4)"><path d="M0 0q7 -3 14 0" fill="none" stroke="#fbf6e4" stroke-width="2" stroke-linecap="round"/><ellipse cx="14" cy="0" rx="1.8" ry="1.3" fill="#e5d27a"/></g><g transform="translate(113.1 56.8) rotate(11.2)"><path d="M0 0q4.8 -3 9.5 0" fill="none" stroke="#fbf6e4" stroke-width="2" stroke-linecap="round"/><ellipse cx="9.5" cy="0" rx="1.8" ry="1.3" fill="#e5d27a"/></g><g transform="translate(124 51.6) rotate(20.2)"><path d="M0 0q5 -3 10.1 0" fill="none" stroke="#fbf6e4" stroke-width="2" stroke-linecap="round"/><ellipse cx="10.1" cy="0" rx="1.8" ry="1.3" fill="#e5d27a"/></g><g transform="translate(77.2 56.8) rotate(-7.3)"><path d="M0 0q7.4 -3 14.8 0" fill="none" stroke="#fbf6e4" stroke-width="2" stroke-linecap="round"/><ellipse cx="14.8" cy="0" rx="1.8" ry="1.3" fill="#e5d27a"/></g><g transform="translate(121.2 46.7) rotate(-24.4)"><path d="M0 0q4.9 -3 9.8 0" fill="none" stroke="#fbf6e4" stroke-width="2" stroke-linecap="round"/><ellipse cx="9.8" cy="0" rx="1.8" ry="1.3" fill="#e5d27a"/></g><g transform="translate(79.2 52.8) rotate(-34)"><path d="M0 0q4.9 -3 9.8 0" fill="none" stroke="#fbf6e4" stroke-width="2" stroke-linecap="round"/><ellipse cx="9.8" cy="0" rx="1.8" ry="1.3" fill="#e5d27a"/></g></g>
+                <g class="ht-top"><g transform="translate(68 50) rotate(-10) scale(1.15)"><path d="M-8 0C-8-7 6-9 9-2C10 2 6 4 3 2C5-2 0-4-3-2C-5 0-4 3-1 4C-5 5-8 3-8 0Z" fill="#f08a5d" stroke="#c95a33" stroke-width=".6"/><path d="M-6-1q2-3 5-4M-2 1q2-3 6-3M2 2q2-1 4-2" stroke="#fde0cc" stroke-width=".9" fill="none" stroke-linecap="round"/></g><g transform="translate(120 53) rotate(20) scale(1.15)"><path d="M-8 0C-8-7 6-9 9-2C10 2 6 4 3 2C5-2 0-4-3-2C-5 0-4 3-1 4C-5 5-8 3-8 0Z" fill="#f08a5d" stroke="#c95a33" stroke-width=".6"/><path d="M-6-1q2-3 5-4M-2 1q2-3 6-3M2 2q2-1 4-2" stroke="#fde0cc" stroke-width=".9" fill="none" stroke-linecap="round"/></g><g transform="translate(93 47) rotate(-6)"><path d="M-10-3C-4-6 8-5 11-1C12 2 6 4-1 4C-7 4-12 1-10-3Z" fill="#e2b59a" stroke="#b98366" stroke-width=".7"/><path d="M-7-1q8-3 15 0" stroke="#f3d3bd" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><g transform="translate(106 56) rotate(8)"><path d="M-10-3C-4-6 8-5 11-1C12 2 6 4-1 4C-7 4-12 1-10-3Z" fill="#e2b59a" stroke="#b98366" stroke-width=".7"/><path d="M-7-1q8-3 15 0" stroke="#f3d3bd" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><g transform="translate(136 48)"><ellipse rx="6.4" ry="4.4" fill="#fbf8f0" stroke="#e3dccb" stroke-width=".6"/><circle cx=".6" cy="-.2" r="2.5" fill="#f2b43a"/><circle cx="-.2" cy="-1" r=".8" fill="#ffe7a6"/></g><circle cx="88.1" cy="59.1" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="66.2" cy="48.1" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="64.9" cy="53.6" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="67.1" cy="50.5" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="78.5" cy="51.2" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="106" cy="59.7" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="86.5" cy="59.9" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="96.2" cy="52.6" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="88.8" cy="46" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="56.7" cy="51.5" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><circle cx="123" cy="53.1" r="1.7" fill="#c6e79a" stroke="#4d9e34" stroke-width="1"/><path d="M75.1 52.3l2.3 0.6l-0.8 1.4z" fill="#a8652b"/><path d="M103.2 47.2l1.9 0.5l0 1.4z" fill="#a8652b"/><path d="M103.4 56.9l2.9 -0.1l0.2 1.4z" fill="#a8652b"/><path d="M96.7 52.2l2.5 -0.1l0.1 1.4z" fill="#a8652b"/><path d="M119.9 59.2l2.9 -0.5l0.1 1.4z" fill="#a8652b"/><path d="M116.3 57.4l2.8 -0.7l0.4 1.4z" fill="#a8652b"/><path d="M115.2 45.2l2.8 0.9l-0.6 1.4z" fill="#a8652b"/><path d="M87.8 52.3l2 -0.6l-0.4 1.4z" fill="#a8652b"/><path d="M102.5 50.9l1.5 -0.3l0.2 1.4z" fill="#a8652b"/><path d="M129.5 47.6l1.7 -0.2l0.8 1.4z" fill="#a8652b"/><path d="M134.3 47.4l1.7 0.8l0.1 1.4z" fill="#a8652b"/><path d="M139.5 51.1l2 0.1l0.9 1.4z" fill="#a8652b"/><path d="M99.2 47l1.7 -0.7l-0.9 1.4z" fill="#a8652b"/><path d="M60.2 48.4l2 0.5l-0.4 1.4z" fill="#a8652b"/></g>
+                <g id="ht-t-tep" hidden><g transform="translate(96 47.2) rotate(-9.2)"><rect x="-3" y="-2.4" width="6" height="4.8" rx="1.2" fill="#dc9a35" stroke="#a8661e" stroke-width=".5"/><rect x="-2.2" y="-1.9" width="3" height="1.4" rx=".7" fill="#f8d98a"/></g><g transform="translate(101.5 47.3) rotate(-1.5)"><rect x="-3" y="-2.4" width="6" height="4.8" rx="1.2" fill="#dc9a35" stroke="#a8661e" stroke-width=".5"/><rect x="-2.2" y="-1.9" width="3" height="1.4" rx=".7" fill="#f8d98a"/></g><g transform="translate(130.4 51) rotate(-0.3)"><rect x="-3" y="-2.4" width="6" height="4.8" rx="1.2" fill="#dc9a35" stroke="#a8661e" stroke-width=".5"/><rect x="-2.2" y="-1.9" width="3" height="1.4" rx=".7" fill="#f8d98a"/></g><g transform="translate(132.1 50.4) rotate(0.4)"><rect x="-3" y="-2.4" width="6" height="4.8" rx="1.2" fill="#dc9a35" stroke="#a8661e" stroke-width=".5"/><rect x="-2.2" y="-1.9" width="3" height="1.4" rx=".7" fill="#f8d98a"/></g><g transform="translate(79 57) rotate(12.4)"><rect x="-3" y="-2.4" width="6" height="4.8" rx="1.2" fill="#dc9a35" stroke="#a8661e" stroke-width=".5"/><rect x="-2.2" y="-1.9" width="3" height="1.4" rx=".7" fill="#f8d98a"/></g><g transform="translate(110.7 50.6) rotate(-9.1)"><rect x="-3" y="-2.4" width="6" height="4.8" rx="1.2" fill="#dc9a35" stroke="#a8661e" stroke-width=".5"/><rect x="-2.2" y="-1.9" width="3" height="1.4" rx=".7" fill="#f8d98a"/></g><g transform="translate(69.6 46.9) rotate(-24.9)"><rect x="-3" y="-2.4" width="6" height="4.8" rx="1.2" fill="#dc9a35" stroke="#a8661e" stroke-width=".5"/><rect x="-2.2" y="-1.9" width="3" height="1.4" rx=".7" fill="#f8d98a"/></g></g>
+                <g id="ht-t-he" hidden><path d="M115.1 48.5l0.2 1.9" stroke="#2f7d32" stroke-width="2.2" stroke-linecap="round"/><path d="M91.5 46.5l-4.5 0.6" stroke="#2f7d32" stroke-width="2.2" stroke-linecap="round"/><path d="M101.3 47.9l4.8 -0.4" stroke="#2f7d32" stroke-width="2.2" stroke-linecap="round"/><path d="M82.7 51.6l-4.6 -0" stroke="#2f7d32" stroke-width="2.2" stroke-linecap="round"/><path d="M66.1 53.4l-6.1 -0.5" stroke="#2f7d32" stroke-width="2.2" stroke-linecap="round"/><path d="M113.6 55.5l3.7 -1.4" stroke="#2f7d32" stroke-width="2.2" stroke-linecap="round"/><path d="M56.7 55.6l-2.6 -1.3" stroke="#2f7d32" stroke-width="2.2" stroke-linecap="round"/><path d="M110.3 55.7l1.7 -1.6" stroke="#2f7d32" stroke-width="2.2" stroke-linecap="round"/><path d="M98.7 52.1l3.2 -2.2" stroke="#2f7d32" stroke-width="2.2" stroke-linecap="round"/></g>
+                <g id="ht-t-tieu" hidden><circle cx="135.2" cy="53.6" r=".75" fill="#24180f"/><circle cx="119.2" cy="46.9" r=".75" fill="#24180f"/><circle cx="79.3" cy="44.5" r=".75" fill="#24180f"/><circle cx="136.3" cy="53.1" r=".75" fill="#24180f"/><circle cx="111.3" cy="54.4" r=".75" fill="#24180f"/><circle cx="117.7" cy="51.8" r=".75" fill="#24180f"/><circle cx="125.8" cy="52.1" r=".75" fill="#24180f"/><circle cx="100.2" cy="55" r=".75" fill="#24180f"/><circle cx="67.9" cy="56.4" r=".75" fill="#24180f"/><circle cx="60.6" cy="56.6" r=".75" fill="#24180f"/><circle cx="81.9" cy="51.6" r=".75" fill="#24180f"/><circle cx="118" cy="57.1" r=".75" fill="#24180f"/><circle cx="110" cy="54.7" r=".75" fill="#24180f"/><circle cx="66.5" cy="56.6" r=".75" fill="#24180f"/><circle cx="72.5" cy="53.3" r=".75" fill="#24180f"/><circle cx="68.3" cy="55.3" r=".75" fill="#24180f"/><circle cx="119.1" cy="55.3" r=".75" fill="#24180f"/><circle cx="70.9" cy="52.3" r=".75" fill="#24180f"/><circle cx="91.8" cy="51.4" r=".75" fill="#24180f"/><circle cx="91.1" cy="58.1" r=".75" fill="#24180f"/><circle cx="68.2" cy="46.5" r=".75" fill="#24180f"/><circle cx="105.8" cy="45.2" r=".75" fill="#24180f"/><circle cx="97" cy="59.4" r=".75" fill="#24180f"/><circle cx="120.4" cy="46.9" r=".75" fill="#24180f"/><circle cx="143.7" cy="51.7" r=".75" fill="#24180f"/><circle cx="95" cy="51.1" r=".75" fill="#24180f"/></g>
+                <circle cx="75.4" cy="47.7" r="1.1" fill="#fff2c4" opacity="0.7"/><circle cx="79.8" cy="49.8" r="1.1" fill="#fff2c4" opacity="0.7"/><circle cx="131.4" cy="46" r="1.1" fill="#fff2c4" opacity="0.7"/><circle cx="122.1" cy="56.1" r="1.1" fill="#fff2c4" opacity="0.7"/><circle cx="56.5" cy="57.1" r="1.1" fill="#fff2c4" opacity="0.7"/><circle cx="118.2" cy="56.8" r="1.1" fill="#fff2c4" opacity="0.7"/><circle cx="74.1" cy="50.5" r="1.1" fill="#fff2c4" opacity="0.7"/><circle cx="84.9" cy="58" r="1.1" fill="#fff2c4" opacity="0.7"/><circle cx="105.3" cy="50.3" r="1.1" fill="#fff2c4" opacity="0.7"/><circle cx="88.5" cy="49.3" r="1.1" fill="#fff2c4" opacity="0.7"/>
+              </g>
+              <path d="M30 46c16-8 48-11 66-11" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" stroke-linecap="round"/>
+              <g id="ht-chen" hidden>
+                <ellipse cx="193" cy="107" rx="16" ry="3" fill="#c4bdad"/>
+                <path class="bowl" d="M172 88C173 100 182 106 193 106S213 100 214 88Z"/>
+                <path d="M175 94c8 6 28 6 36 0" fill="none" stroke="#2c5ea8" stroke-width="1.6"/>
+                <ellipse cx="193" cy="88" rx="21" ry="5.2" fill="#fbf9f3" stroke="#c9c3b6" stroke-width=".8"/>
+                <ellipse class="soup" cx="193" cy="88.6" rx="18" ry="4"/>
+                <circle cx="182.2" cy="87" r="1.2" fill="#c6e79a" stroke="#4d9e34" stroke-width=".7"/><circle cx="201" cy="87.7" r="1.2" fill="#c6e79a" stroke="#4d9e34" stroke-width=".7"/><circle cx="203.5" cy="87.6" r="1.2" fill="#c6e79a" stroke="#4d9e34" stroke-width=".7"/><circle cx="187.4" cy="88.6" r="1.2" fill="#c6e79a" stroke="#4d9e34" stroke-width=".7"/><circle cx="185.6" cy="88.1" r="1.2" fill="#c6e79a" stroke="#4d9e34" stroke-width=".7"/>
+              </g>
+              <g class="ht-steam" id="ht-steam" filter="url(#ht-f-steam)"><path d="M70 40c-7-10 7-14 0-26M96 36c-7-10 7-14 0-26M122 40c-7-10 7-14 0-26"/></g>
             </svg>
             <p class="serve-cap" id="ht-serve-cap"></p>
           </div>
@@ -413,16 +430,16 @@
       </figure>
       </div>
     </div>
-    <figure class="slot slot-wide slot-short slot-band" data-src="assets/anh/hu-tieu-go.jpg" data-alt="Người bán hủ tiếu gõ đi trong hẻm đêm, ảnh nhóm chụp">
+    <figure class="slot slot-wide slot-short slot-band" data-src="assets/anh/hu-tieu-go.jpg" data-alt="Người bán hủ tiếu gõ đi trong hẻm buổi sáng, ảnh nhóm chụp">
         <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M30 100h140M60 100V60h80v40M52 60h96" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="70" cy="104" r="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="132" cy="104" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M84 44c0-8 8-8 8-16M104 44c0-8 8-8 8-16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
           <p class="slot-tag">Khung chờ ảnh · <code>anh/hu-tieu-go.jpg</code></p>
-          <p class="slot-brief">Toàn/trung, khổ ngang rộng 16:7. Người bán hoặc xe hủ tiếu trong hẻm, tay cầm thanh gõ, đèn hẻm phía sau. Xin phép trước khi chụp người.</p></div>
+          <p class="slot-brief">Toàn/trung, khổ ngang rộng 16:7. Người bán hoặc xe hủ tiếu trong hẻm, tay cầm thanh gõ, nắng sớm phía sau, hơi nước bốc lên từ nồi. Xin phép trước khi chụp người.</p></div>
       </figure>
     <figure class="order-call order-call-wide"><blockquote>“Hủ tiếu ơi! Cho một tô, nhiều giá, thêm tóp mỡ nha!”</blockquote><figcaption>Gọi như người Sài Gòn</figcaption></figure>
-    <p class="dont"><b>Đừng</b> chần chừ khi nghe tiếng gõ. Gánh hủ tiếu đi nhanh, qua khỏi đầu hẻm là phải chờ tối mai.</p>
+    <p class="dont"><b>Đừng</b> chần chừ khi nghe tiếng gõ. Gánh hủ tiếu đi nhanh, qua khỏi đầu hẻm là phải chờ sáng mai.</p>
   </section>
 
-  <div class="lane-link" style="--glow:rgba(216,50,42,.24)">
+  <div class="lane-link" style="--from:var(--w-troi);--to:var(--w-mint)">
     <svg class="ll-wire" aria-hidden="true"><path/></svg>
     <div class="ll-bulbs" aria-hidden="true"></div>
     <a class="hang hang-tin ll-sign" href="#com-tam" tabindex="-1" aria-hidden="true"><span class="hang-word">Cơm tấm</span><small>sườn · bì · chả</small></a>
@@ -457,7 +474,7 @@
         </figure>
       </div>
       <div class="stall-story">
-        <p class="body">Cơm tấm nấu từ hạt gạo vỡ, xưa kia là phần gạo rẻ nhất. Giờ nó thành món ăn của cả thành phố, từ sáng sớm tới khuya. Sườn ướp nướng trên than hồng, khói than là một phần của vị. Cái quyết định cả dĩa lại là chén nước mắm: pha ngọt dịu, hơi sánh, chan từ từ.</p>
+        <p class="body">Cơm tấm nấu từ hạt gạo vỡ, xưa kia là phần gạo rẻ nhất. Giờ nó thành món ăn của cả thành phố, quen nhất là dĩa cơm tấm buổi sáng. Sườn ướp nướng trên than hồng, khói than là một phần của vị. Cái quyết định cả dĩa lại là chén nước mắm: pha ngọt dịu, hơi sánh, chan từ từ.</p>
         <h3 class="mini">Chuẩn vị nằm ở</h3>
         <ul class="ticks">
           <li><b>Gạo tấm hấp tơi</b> hạt rời, không dính, không nhão.</li>
@@ -490,12 +507,43 @@
         <p class="maker-hint">Đặt sườn lên vỉ rồi lắng nghe. Tiếng xèo đổi sang lách tách là mỡ đã chảy, lật được rồi. Mép hơi cháy cạnh mới thơm, để quá là khét.</p>
         <svg class="grill-art" viewBox="0 0 320 150" role="img" aria-labelledby="grill-label">
           <title id="grill-label">Miếng sườn trên vỉ than hồng</title>
-          <g class="grill-smoke" id="grill-smoke"><path d="M110 50c-10-14 10-18 0-34M160 44c-10-14 10-18 0-34M210 50c-10-14 10-18 0-34"/></g>
-          <path class="grill-rib" id="grill-rib" d="M84 74c20-14 130-16 156-4 10 5 8 16-4 20-44 12-118 12-148 2-12-4-14-12-4-18z"/>
-          <path class="grill-bone" d="M226 72l26-6"/>
-          <path class="grill-grate" d="M40 96h240M40 104h240M60 90v22M100 90v22M140 90v22M180 90v22M220 90v22M260 90v22"/>
-          <path class="grill-box" d="M34 114h252l-12 30H46z"/>
-          <g class="grill-coals"><circle cx="70" cy="126" r="11"/><circle cx="102" cy="130" r="12"/><circle cx="136" cy="125" r="11"/><circle cx="170" cy="130" r="12"/><circle cx="204" cy="125" r="11"/><circle cx="238" cy="130" r="12"/></g>
+          <defs>
+            <linearGradient id="ct-g-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4638"/><stop offset=".35" stop-color="#3a2c24"/><stop offset="1" stop-color="#16100c"/></linearGradient>
+            <radialGradient id="ct-g-coal" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#6a5a52"/><stop offset=".6" stop-color="#2e2522"/><stop offset="1" stop-color="#141010"/></radialGradient>
+            <radialGradient id="ct-g-ember" cx=".45" cy=".55" r=".65"><stop offset="0" stop-color="#ffe08a"/><stop offset=".35" stop-color="#ff8a2a"/><stop offset=".75" stop-color="#c2310f"/><stop offset="1" stop-color="#3a0e06"/></radialGradient>
+            <radialGradient id="ct-g-glow"><stop offset="0" stop-color="#ff8a32" stop-opacity=".85"/><stop offset=".55" stop-color="#d1401a" stop-opacity=".35"/><stop offset="1" stop-color="#d1401a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="ct-g-meat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+            <clipPath id="ct-c-rib"><path d="M84 84C78 72 88 58 112 54C128 51 142 56 158 53C184 48 214 50 234 56C252 62 260 74 254 84C249 92 236 95 218 96C198 98 184 95 168 98C142 102 114 100 98 96C90 94 86 90 84 84Z"/></clipPath>
+            <filter id="ct-f-blur" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="ct-f-meat" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035 .55" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .3  0 0 0 0 .08  0 0 0 0 .05  0 0 0 .55 -.16" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in" result="dd"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dd"/></feMerge></filter>
+            <filter id="ct-f-smoke" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter>
+          </defs>
+          <ellipse cx="160" cy="144" rx="140" ry="6" fill="#000" opacity=".35"/>
+          <path class="grill-box" d="M30 102H290L276 141H44Z"/>
+          <path d="M30 102H290" stroke="#7a6556" stroke-width="2"/>
+          <g fill="#7f6b5b"><circle cx="52" cy="112" r="2"/><circle cx="268" cy="112" r="2"/><circle cx="58" cy="132" r="2"/><circle cx="262" cy="132" r="2"/></g>
+          <rect x="134" y="116" width="52" height="14" rx="4" fill="#0d0806"/>
+          <rect class="grill-vent" x="138" y="119" width="44" height="8" rx="3" fill="url(#ct-g-ember)"/>
+          <path d="M44 86H276L290 102H30Z" fill="#120b08" stroke="#6d5a4c" stroke-width="1.5"/>
+          <g class="grill-coals"><circle cx="60.7" cy="92.2" r="9.4"/><circle cx="78.8" cy="92.2" r="9.8"/><circle cx="98.3" cy="91.7" r="7.5"/><circle cx="119.4" cy="90.9" r="9.3"/><circle cx="138.9" cy="90.4" r="7.5"/><circle cx="160.6" cy="89.9" r="8.6"/><circle cx="177.1" cy="90.4" r="9.2"/><circle cx="200.9" cy="90.3" r="9"/><circle cx="216.8" cy="91.2" r="8.4"/><circle cx="236" cy="90" r="7.9"/><circle cx="260.4" cy="91" r="7.9"/><circle cx="58.9" cy="99.5" r="9.9"/><circle cx="75.3" cy="97.1" r="8.9"/><circle cx="97.6" cy="96.8" r="9.3"/><circle cx="118.1" cy="98.2" r="11.2"/><circle cx="142" cy="97.7" r="9.8"/><circle cx="161.6" cy="97.6" r="9.6"/><circle cx="179.9" cy="97.3" r="11.5"/><circle cx="201.3" cy="98" r="10.5"/><circle cx="226.7" cy="97.1" r="9.4"/><circle cx="244" cy="97.7" r="9.9"/><circle cx="269.2" cy="99" r="11.2"/></g>
+          <ellipse class="grill-glow" cx="160" cy="94" rx="118" ry="12" fill="url(#ct-g-glow)" filter="url(#ct-f-blur)"/>
+          <g class="grill-grate">
+            <path d="M40 89H280M36 95H284M32 101H288"/>
+            <path d="M64 86L58 102M96 86L92 102M128 86L126 102M160 86V102M192 86L194 102M224 86L228 102M256 86L262 102" stroke-width="1.8"/>
+            <path d="M40 88.2H280M36 94.2H284" stroke="#eef1f3" stroke-width=".8" opacity=".7"/>
+          </g>
+          <ellipse cx="164" cy="101" rx="92" ry="5" fill="#000" opacity=".35"/>
+          <path class="grill-rib" id="grill-rib" filter="url(#ct-f-meat)" d="M84 84C78 72 88 58 112 54C128 51 142 56 158 53C184 48 214 50 234 56C252 62 260 74 254 84C249 92 236 95 218 96C198 98 184 95 168 98C142 102 114 100 98 96C90 94 86 90 84 84Z"/>
+          <g clip-path="url(#ct-c-rib)">
+            <rect x="70" y="88" width="200" height="14" fill="#2a0e04" opacity=".4"/>
+            <rect x="70" y="52" width="200" height="16" fill="#fff" opacity=".1"/>
+            <path d="M88 76C92 62 108 56 124 54C136 53 146 57 158 54" fill="none" stroke="#f8e6cf" stroke-width="6.5" opacity=".72" stroke-linecap="round"/>
+            <path d="M110 70q20-6 40 0t42 2M124 82q26 5 52-2t40 0M186 64q16-4 34 2M146 90q18 3 36 0" fill="none" stroke="#fff6ee" stroke-width="1.6" opacity=".45" stroke-linecap="round"/>
+            <g id="grill-marks" opacity="0" stroke="#2a1208" stroke-width="4.5" stroke-linecap="round"><path d="M112 56l-10 38M138 54l-10 42M164 52l-10 44M190 51l-10 44M216 53l-10 42M240 58l-8 32"/></g>
+          </g>
+          <path d="M236 70l28-8" stroke="#bfb4a0" stroke-width="9" stroke-linecap="round"/><path class="grill-bone" d="M236 69l28-8"/>
+          <circle cx="266" cy="60.5" r="5.2" fill="#ece3d2" stroke="#bfb4a0" stroke-width="1"/>
+          <g class="grill-smoke" id="grill-smoke" filter="url(#ct-f-smoke)"><path d="M110 50c-10-14 10-18 0-34M160 44c-10-14 10-18 0-34M210 50c-10-14 10-18 0-34"/></g>
         </svg>
         <div class="grill-sides">
           <div class="grill-side"><span>Mặt thứ nhất</span><div class="oven-bar" aria-hidden="true"><span class="oven-zone" style="left:55%;width:45%"></span><i id="grill-bar-0"></i></div></div>
@@ -510,16 +558,50 @@
         <p class="maker-hint">Đủ bộ hay chỉ một miếng sườn, kiểu nào cũng có người mê. Chan nước mắm từng muỗng, đừng đổ hết một lần.</p>
         <svg class="plate-art" viewBox="0 0 320 170" role="img" aria-labelledby="plate-label">
           <title id="plate-label">Dĩa cơm tấm của bạn</title>
+          <defs>
+            <radialGradient id="ct-g-plate" cx=".42" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".72" stop-color="#f1eee6"/><stop offset="1" stop-color="#d3cdbf"/></radialGradient>
+            <radialGradient id="ct-g-well" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#fdfcf8"/><stop offset="1" stop-color="#e7e2d5"/></radialGradient>
+            <radialGradient id="ct-g-pshadow"><stop offset="0" stop-color="#1b2a24" stop-opacity=".32"/><stop offset="1" stop-color="#1b2a24" stop-opacity="0"/></radialGradient>
+            <radialGradient id="ct-g-rice" cx=".45" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf7"/><stop offset=".7" stop-color="#f2e8d3"/><stop offset="1" stop-color="#dccdac"/></radialGradient>
+            <pattern id="ct-p-grain" width="9" height="7" patternUnits="userSpaceOnUse"><ellipse cx="2.5" cy="2" rx="2.1" ry="1" fill="#fff" opacity=".95"/><ellipse cx="7" cy="5" rx="1.8" ry=".9" fill="#cdbd9a" opacity=".55" transform="rotate(30 7 5)"/><ellipse cx="6.5" cy="1.5" rx="1.4" ry=".8" fill="#fff" opacity=".75" transform="rotate(-25 6.5 1.5)"/><ellipse cx="3" cy="5.6" rx="1.3" ry=".7" fill="#e6d9bb" opacity=".7" transform="rotate(15 3 5.6)"/></pattern>
+            <linearGradient id="ct-g-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+            <radialGradient id="ct-g-yolk" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffe27c"/><stop offset=".55" stop-color="#f5a623"/><stop offset="1" stop-color="#d9800c"/></radialGradient>
+            <clipPath id="ct-c-suon"><path d="M140 70C142 58 176 52 212 54C238 55 260 60 262 70C264 80 250 86 226 88C196 91 160 90 146 84C139 81 138 75 140 70Z"/></clipPath>
+          </defs>
+          <ellipse cx="165" cy="152" rx="150" ry="13" fill="url(#ct-g-pshadow)"/>
           <ellipse class="plate" cx="160" cy="96" rx="146" ry="66"/>
-          <ellipse class="plate-rim" cx="160" cy="96" rx="124" ry="52"/>
+          <ellipse cx="160" cy="96" rx="138" ry="61" fill="none" stroke="#2f5fa5" stroke-width="1.1" opacity=".5"/>
+          <ellipse class="plate-rim" cx="160" cy="98" rx="124" ry="52"/>
+          <g class="garnish"><g transform="translate(46 96) rotate(-12)"><ellipse rx="11" ry="6.4" fill="#4f8f3c"/><ellipse rx="9.4" ry="5.2" fill="#dff1c2"/><ellipse rx="4.4" ry="2.4" fill="#c4e2a0"/></g><g transform="translate(40 108) rotate(-8)"><ellipse rx="11" ry="6.4" fill="#4f8f3c"/><ellipse rx="9.4" ry="5.2" fill="#e4f4c9"/><ellipse rx="4.4" ry="2.4" fill="#c4e2a0"/></g><g transform="translate(54 120) rotate(10)"><ellipse rx="12" ry="7" fill="#d63a24"/><ellipse rx="10" ry="5.6" fill="#ef6b4e"/><path d="M-6 0h12M0-3.6v7.2" stroke="#f7a48f" stroke-width="1.4"/><circle cx="-3.4" cy="-1.6" r="1" fill="#f8e3a0"/><circle cx="3.4" cy="1.6" r="1" fill="#f8e3a0"/></g></g>
           <path class="rice" d="M70 104c-8-30 30-46 70-44s58 22 52 44c-4 16-36 24-62 22s-56-6-60-22z"/>
+          <path d="M70 104c-8-30 30-46 70-44s58 22 52 44c-4 16-36 24-62 22s-56-6-60-22z" fill="url(#ct-p-grain)" opacity=".85"/>
           <g class="sauce" id="plate-sauce"></g>
-          <g class="pi" data-item="suon" hidden><path class="pi-suon" id="plate-suon" d="M150 66c16-10 82-12 98-2 7 4 5 12-3 14-28 8-70 8-90 1-8-3-10-9-5-13z"/></g>
-          <g class="pi" data-item="bi" hidden><path class="pi-bi" d="M86 74c6-6 22-6 30 2M82 82c8-6 26-6 34 2M88 90c6-5 20-5 26 1"/></g>
-          <g class="pi" data-item="cha" hidden><path class="pi-cha" d="M196 92h46l-6 26h-36z"/></g>
-          <g class="pi" data-item="trung" hidden><ellipse class="pi-trung" cx="132" cy="122" rx="26" ry="15"/><circle class="pi-long" cx="128" cy="120" r="8"/></g>
-          <g class="pi" data-item="mo" hidden><path class="pi-mo" d="M96 98l8-3M112 92l8-3M126 100l8-3M108 106l8-3M140 94l8-3"/></g>
-          <g class="pi" data-item="dochua" hidden><path class="pi-dochua" d="M250 104l16-6M254 112l16-6M248 120l16-6"/></g>
+          <g class="pi" data-item="mo" hidden><path d="M85.8 84.9l4.9 1.7" stroke="#3f8a2a" stroke-width="2.6" stroke-linecap="round"/><path d="M165.3 97.7l4.1 -3.4" stroke="#7cc24f" stroke-width="2.6" stroke-linecap="round"/><path d="M155.9 111.2l3 -1.3" stroke="#5aa83a" stroke-width="2.6" stroke-linecap="round"/><path d="M96.8 111.2l4.1 -3" stroke="#7cc24f" stroke-width="2.6" stroke-linecap="round"/><path d="M138.4 105.4l4.4 -0.3" stroke="#5aa83a" stroke-width="2.6" stroke-linecap="round"/><path d="M84.1 87.5l3.1 0.3" stroke="#7cc24f" stroke-width="2.6" stroke-linecap="round"/><path d="M109.5 87.6l4.2 -1.8" stroke="#7cc24f" stroke-width="2.6" stroke-linecap="round"/><path d="M148.2 86.8l5.1 -1.7" stroke="#5aa83a" stroke-width="2.6" stroke-linecap="round"/><path d="M116.6 90.3l3 0.5" stroke="#3f8a2a" stroke-width="2.6" stroke-linecap="round"/><path d="M167.7 91.8l4.9 -1.5" stroke="#5aa83a" stroke-width="2.6" stroke-linecap="round"/><path d="M123.9 90.6l5 -2.1" stroke="#7cc24f" stroke-width="2.6" stroke-linecap="round"/><path d="M138.6 85.5l4.6 -2.5" stroke="#7cc24f" stroke-width="2.6" stroke-linecap="round"/><path d="M119.3 91.2l5.1 1.4" stroke="#5aa83a" stroke-width="2.6" stroke-linecap="round"/><path d="M125.4 103.5l3.7 1.3" stroke="#3f8a2a" stroke-width="2.6" stroke-linecap="round"/><path d="M100.6 106.3l4 1.6" stroke="#5aa83a" stroke-width="2.6" stroke-linecap="round"/><path d="M125.6 89.6l3.2 1.4" stroke="#3f8a2a" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="105.3" cy="105.8" rx="4.9" ry="2.5" fill="#ffe27a" opacity=".3"/><ellipse cx="126.7" cy="90.9" rx="4.7" ry="2" fill="#ffe27a" opacity=".3"/><ellipse cx="139.9" cy="110.7" rx="4.4" ry="1.9" fill="#ffe27a" opacity=".3"/><ellipse cx="104.6" cy="111.3" rx="4.4" ry="1.6" fill="#ffe27a" opacity=".3"/><ellipse cx="92.7" cy="96.2" rx="6.7" ry="2.5" fill="#ffe27a" opacity=".3"/><ellipse cx="145.2" cy="111.9" rx="6.8" ry="1.9" fill="#ffe27a" opacity=".3"/></g>
+          <g class="pi" data-item="bi" hidden><path d="M87.4 94.2q4.1 -4.6 8.2 -5.2M106.6 78.6q3.9 -2.8 7.7 -1.6M86.8 68.1q3.6 -2.7 7.3 -1.3M118.2 71.5q5.1 -3.9 10.2 -3.7M94.3 91q5 -2.4 10.1 -0.8M82 81.3q3.4 -0.1 6.9 3.8M87.7 78.2q4.4 -4.8 8.9 -5.6M96.4 90.7q4.2 -4.6 8.4 -5.1M81.4 69.8q5.1 -3.5 10.2 -3M109.9 93.2q3.7 -3 7.4 -2.1M118.3 85.3q3.5 -1.1 7.1 1.9M92.7 75.7q2.9 -1.1 5.7 1.8M116.7 85.8q4.5 -4.9 9 -5.8M89.4 81.3q4.6 0.8 9.2 5.6M95.5 75q4.1 -2 8.1 -0.1M117.1 73.1q4.8 -0.6 9.6 2.8M112.9 89.6q4.4 -2.9 8.8 -1.9M92.8 78.1q4.3 -4.4 8.7 -4.8M87.9 89.1q3.1 -3.8 6.3 -3.6M81.4 83.5q3.2 0.1 6.4 4.2M115.3 95.7q3.2 -3.8 6.4 -3.5M83.9 82q4.8 -2.3 9.5 -0.6" fill="none" stroke="#efe1b6" stroke-width="1.6" stroke-linecap="round"/><path d="M89.4 79.7q4.5 -1.1 8.9 1.9M109.9 91.7q4.2 -4 8.4 -4.1M113.6 76.2q4.4 -2.7 8.7 -1.3M109.5 73.6q3.5 -3.1 6.9 -2.2M86.1 92.8q4.3 -2.9 8.7 -1.8M95.8 95.8q4 -3.4 8.1 -2.7M112.3 86.3q4.9 -4.5 9.7 -5M99 90.9q4.5 0.4 9 4.9M81.6 76.2q3.1 -3.2 6.1 -2.4M118.9 84.3q5.3 -2.8 10.5 -1.6M114.6 80.6q3.4 -0.8 6.9 2.4M117.8 71q4.4 -1.4 8.9 1.3M88.7 78.3q3.1 -3.2 6.3 -2.3M90.2 84.8q4.3 -3.6 8.7 -3.2" fill="none" stroke="#cdb27a" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="100" cy="88" rx="16" ry="4" fill="#d9c28c" opacity=".35"/></g>
+          <g class="pi" data-item="suon" hidden>
+            <path d="M144 86C162 92 200 93 228 90" stroke="#000" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path class="pi-suon" id="plate-suon" d="M140 70C142 58 176 52 212 54C238 55 260 60 262 70C264 80 250 86 226 88C196 91 160 90 146 84C139 81 138 75 140 70Z"/>
+            <g clip-path="url(#ct-c-suon)">
+              <rect x="136" y="50" width="132" height="44" fill="url(#ct-g-gloss)"/>
+              <path d="M158 58l-7 28M176 55l-7 32M194 54l-7 34M212 54l-7 34M230 56l-7 32M248 60l-6 24" stroke="#2b1006" stroke-width="3.2" opacity=".45" stroke-linecap="round"/>
+              <path d="M146 66C162 58 196 56 222 57C240 58 254 62 258 68" fill="none" stroke="#f0c48a" stroke-width="2.6" opacity=".5"/>
+            </g>
+            <path d="M257 67l19-6" stroke="#efe5d2" stroke-width="6" stroke-linecap="round"/><circle cx="277" cy="60.5" r="4.2" fill="#e8dcc6"/>
+          </g>
+          <g class="pi" data-item="cha" hidden>
+            <path d="M200 121L240 119L238 124L201 126Z" fill="#a8743c"/>
+            <path d="M194 97L244 95L240 121L200 123Z" fill="#d6a05e"/>
+            <path d="M194 97L244 95L243 101L195 103Z" fill="#f3c13f"/>
+            <path d="M197 98.5L240 96.8" stroke="#ffe7a0" stroke-width="1.2" opacity=".8"/>
+            <circle cx="200.4" cy="109.6" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="225.8" cy="107.6" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="211.9" cy="107.8" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="230.2" cy="112.7" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="202.4" cy="106.4" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="215" cy="112.7" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="224.3" cy="106.3" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="206.2" cy="114.7" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="215.6" cy="109" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="211.7" cy="118.3" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="211.9" cy="112.9" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="213.6" cy="110.8" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="232.8" cy="119" r="0.9" fill="#5a3a22" opacity="0.85"/><circle cx="213.8" cy="107.8" r="0.9" fill="#5a3a22" opacity="0.85"/>
+          </g>
+          <g class="pi" data-item="trung" hidden>
+            <path d="M106 124C104 114 120 108 134 110C150 110 162 116 160 126C158 136 142 140 128 138C114 137 107 132 106 124Z" fill="#fffdf7" stroke="#e2b85e" stroke-width="2.4"/>
+            <path d="M112 128C118 134 134 136 146 133" fill="none" stroke="#d9c7a0" stroke-width="1.2" opacity=".6"/>
+            <circle cx="133" cy="121" r="9" fill="url(#ct-g-yolk)"/>
+            <ellipse cx="130" cy="118" rx="3" ry="1.8" fill="#fff6cf" opacity=".9"/>
+          </g>
+          <g class="pi" data-item="dochua" hidden><path d="M262.8 103.3l13.4 -11.2" stroke="#c9661a" stroke-width="4.6" stroke-linecap="round"/><path d="M262.8 103.3l13.4 -11.2" stroke="#f08a2e" stroke-width="3.2" stroke-linecap="round"/><path d="M252.4 119.3l16.1 -6.3" stroke="#d8ccb2" stroke-width="4.6" stroke-linecap="round"/><path d="M252.4 119.3l16.1 -6.3" stroke="#f6efdf" stroke-width="3.2" stroke-linecap="round"/><path d="M253.7 102.2l11.8 -9.7" stroke="#c9661a" stroke-width="4.6" stroke-linecap="round"/><path d="M253.7 102.2l11.8 -9.7" stroke="#f08a2e" stroke-width="3.2" stroke-linecap="round"/><path d="M259.8 121.7l12.7 -9.3" stroke="#d8ccb2" stroke-width="4.6" stroke-linecap="round"/><path d="M259.8 121.7l12.7 -9.3" stroke="#f6efdf" stroke-width="3.2" stroke-linecap="round"/><path d="M250.6 111.1l11.4 -7.5" stroke="#c9661a" stroke-width="4.6" stroke-linecap="round"/><path d="M250.6 111.1l11.4 -7.5" stroke="#f08a2e" stroke-width="3.2" stroke-linecap="round"/><path d="M255.7 122.1l12.2 -8.6" stroke="#d8ccb2" stroke-width="4.6" stroke-linecap="round"/><path d="M255.7 122.1l12.2 -8.6" stroke="#f6efdf" stroke-width="3.2" stroke-linecap="round"/><path d="M265.4 123.1l10.9 -6.6" stroke="#c9661a" stroke-width="4.6" stroke-linecap="round"/><path d="M265.4 123.1l10.9 -6.6" stroke="#f08a2e" stroke-width="3.2" stroke-linecap="round"/><path d="M270.1 123.4l11.7 -3.8" stroke="#d8ccb2" stroke-width="4.6" stroke-linecap="round"/><path d="M270.1 123.4l11.7 -3.8" stroke="#f6efdf" stroke-width="3.2" stroke-linecap="round"/><path d="M269.5 108.1l15.7 0.4" stroke="#c9661a" stroke-width="4.6" stroke-linecap="round"/><path d="M269.5 108.1l15.7 0.4" stroke="#f08a2e" stroke-width="3.2" stroke-linecap="round"/></g>
         </svg>
         <div class="chips" role="group" aria-label="Món trên dĩa">
           <button type="button" class="chip" aria-pressed="false" data-k="suon">Sườn</button>
@@ -539,8 +621,8 @@
     <p class="dont"><b>Đừng</b> chan hết chén nước mắm một lần. Cơm sẽ nhão, và bạn mất phần ngon nhất ở muỗng cuối.</p>
   </section>
 
-  <!-- từ hẻm tối ra tới tấm bạt xanh: nền đổi màu dần theo lúc cuộn -->
-  <div class="lane-link ll-tarp" style="--to:var(--tarp)">
+  <!-- từ hẻm nắng vào dưới tấm bạt xanh: nền đổi màu dần theo lúc cuộn -->
+  <div class="lane-link ll-tarp" style="--from:var(--w-mint);--to:var(--tarp)">
     <svg class="ll-wire" aria-hidden="true"><path/></svg>
     <div class="ll-bulbs" aria-hidden="true"></div>
     <a class="hang hang-tarp ll-sign" href="#ca-phe" tabindex="-1" aria-hidden="true"><span class="hang-word">Cà phê</span><small>sữa đá · ghế nhựa</small></a>
@@ -560,7 +642,7 @@
     </div>
     <div class="stall-grid">
       <div class="stall-story">
-        <p class="body">Quán cà phê vỉa hè Sài Gòn có một luật ngầm: ghế nhựa thấp, xếp hàng ngang, quay mặt ra đường. Người ta ngồi nhìn phố đi qua, không cần nói chuyện. Cà phê rang đậm, pha phin, rót lên lớp sữa đặc, khuấy đều rồi mới đổ vào ly đá. Ly trà đá đi kèm, uống bao nhiêu cũng được.</p>
+        <p class="body">Quán cà phê vỉa hè Sài Gòn có một luật ngầm: ghế nhựa thấp, xếp hàng ngang, quay mặt ra đường. Sáng sớm là lúc quán đông nhất: người ta ngồi nhìn phố đi làm, không cần nói chuyện. Cà phê rang đậm, pha phin, rót lên lớp sữa đặc, khuấy đều rồi mới đổ vào ly đá. Ly trà đá đi kèm, uống bao nhiêu cũng được.</p>
         <h3 class="mini">Gọi cho đúng tên</h3>
         <dl class="names">
           <div><dt>Đen đá</dt><dd>cà phê đen, đường tùy ý, đổ đá</dd></div>
@@ -583,14 +665,37 @@
           <label class="mix-row cp-spoon"><span id="cp-spoon-name">Muỗng sữa</span><input type="range" min="1" max="4" value="2" id="cp-spoon"><output for="cp-spoon">2</output></label>
           <svg class="phin-art" viewBox="0 0 200 230" role="img" aria-labelledby="phin-label">
             <title id="phin-label">Phin cà phê đặt trên ly</title>
-            <path d="M52 120h96l-8 96H60z" fill="none" stroke="#f2efe8" stroke-width="3"/>
-            <rect class="phin-milk" x="58" y="196" width="84" height="16" fill="#f3e6c8"/>
-            <rect class="phin-coffee" x="58" y="212" width="84" height="0" fill="#3b2314"/>
-            <g class="phin-ice"><rect x="70" y="150" width="20" height="20" rx="3"/><rect x="100" y="160" width="22" height="20" rx="3"/><rect x="82" y="174" width="20" height="18" rx="3"/></g>
-            <path d="M60 64h80l-6 46H66z" fill="#c9d1d8" stroke="#f2efe8" stroke-width="3"/>
-            <path d="M44 112h112" stroke="#f2efe8" stroke-width="4" stroke-linecap="round"/>
-            <rect x="72" y="50" width="56" height="14" rx="3" fill="#c9d1d8"/>
-            <circle class="phin-drop" cx="100" cy="122" r="3.5" fill="#3b2314"/>
+            <defs>
+              <clipPath id="cp-c-glass"><path d="M54.5 121.5H145.5L139.4 211H60.6Z"/></clipPath>
+              <linearGradient id="cp-g-alu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f888f"/><stop offset=".16" stop-color="#f2f4f5"/><stop offset=".42" stop-color="#b6bec4"/><stop offset=".72" stop-color="#e3e7ea"/><stop offset="1" stop-color="#737c83"/></linearGradient>
+              <linearGradient id="cp-g-alu2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset="1" stop-color="#9aa3aa"/></linearGradient>
+              <linearGradient id="cp-g-vol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".14" stop-color="#fff" stop-opacity=".2"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+              <linearGradient id="cp-g-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#e6f3f8" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+              <radialGradient id="cp-g-shadow"><stop offset="0" stop-color="#3a0c08" stop-opacity=".45"/><stop offset="1" stop-color="#3a0c08" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="102" cy="219" rx="56" ry="7" fill="url(#cp-g-shadow)"/>
+            <path d="M52 120H148L140 216H60Z" fill="#fff" fill-opacity=".1"/>
+            <g clip-path="url(#cp-c-glass)">
+              <rect class="phin-milk" x="50" y="196" width="100" height="16" fill="#f3e6c8"/>
+              <rect class="phin-coffee" x="50" y="212" width="100" height="0" fill="#3b2314"/>
+              <g class="phin-ice"><rect x="66" y="150" width="22" height="21" rx="4" transform="rotate(-8 77 160)"/><rect x="98" y="158" width="24" height="22" rx="4" transform="rotate(12 110 169)"/><rect x="78" y="174" width="22" height="19" rx="4" transform="rotate(5 89 183)"/><rect x="112" y="134" width="20" height="19" rx="4" transform="rotate(-14 122 143)"/></g>
+              <rect x="50" y="116" width="100" height="100" fill="url(#cp-g-vol)"/>
+            </g>
+            <path d="M61 209.5H139L138.3 216H61.7Z" fill="#fff" fill-opacity=".38"/>
+            <path d="M52 120H148L140 216H60Z" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M60.5 127L65.6 204" stroke="#fff" stroke-opacity=".6" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M137 130L133 200" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M44 114v3.2a56 5.6 0 0 0 112 0V114" fill="#8d969c"/>
+            <ellipse cx="100" cy="114" rx="56" ry="5.6" fill="url(#cp-g-alu2)"/>
+            <ellipse cx="100" cy="114" rx="40" ry="3.6" fill="#a4adb3"/>
+            <path d="M62 66H138L132 111H68Z" fill="url(#cp-g-alu)"/>
+            <path d="M64.5 80C88 83 112 83 135.5 80M66.4 96C88 99 112 99 133.6 96" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.2"/>
+            <path d="M74 70L78 106" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="100" cy="66" rx="38.5" ry="4.8" fill="#dfe4e7" stroke="#8f989e" stroke-width=".8"/>
+            <path d="M68 62C72 52 128 52 132 62Z" fill="url(#cp-g-alu)"/>
+            <ellipse cx="100" cy="62" rx="32" ry="3.4" fill="#c9d0d4"/>
+            <rect x="93" y="46" width="14" height="7" rx="3" fill="url(#cp-g-alu)" stroke="#8f989e" stroke-width=".6"/>
+            <g class="phin-drop"><path d="M100 117.5c2.6 3.7 4 5.7 4 7.3a4 4 0 0 1-8 0c0-1.6 1.4-3.6 4-7.3z" fill="#3b2314"/><circle cx="98.6" cy="124.4" r="1" fill="#fff" opacity=".6"/></g>
           </svg>
           <ol class="steps" id="phin-steps">
             <li><button type="button" class="step" data-step="0">Rót nước sôi vào phin</button></li>
@@ -638,7 +743,7 @@
       <figure class="slot slot-portrait" data-src="assets/anh/ca-phe-phin.jpg" data-alt="Phin cà phê đang nhỏ giọt trên ly sữa đặc, ảnh nhóm chụp">
         <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M80 20h40l-4 30H84zM70 52h60M84 60l4 50h24l4-50" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="64" r="3" fill="currentColor"/></svg>
           <p class="slot-tag">Khung chờ ảnh · <code>anh/ca-phe-phin.jpg</code></p>
-          <p class="slot-brief">Đặc tả, khổ dọc 4:5. Phin trên ly, bắt khoảnh khắc giọt cà phê rơi. Dùng đèn bàn chiếu ngược để giọt sáng lên.</p></div>
+          <p class="slot-brief">Đặc tả, khổ dọc 4:5. Phin trên ly, bắt khoảnh khắc giọt cà phê rơi. Đặt phin ngược nắng sớm để giọt cà phê sáng lên.</p></div>
       </figure>
       <figure class="slot slot-wide" data-src="assets/anh/ca-phe-ghe.jpg" data-alt="Hàng ghế nhựa quán cà phê vỉa hè quay mặt ra đường, ảnh nhóm chụp">
         <div class="slot-ph"><svg class="slot-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M30 60h36v12H30zM34 72l-4 30M62 72l4 30M86 60h36v12H86zM90 72l-4 30M118 72l4 30M142 60h36v12h-36zM146 72l-4 30M174 72l4 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
@@ -650,27 +755,26 @@
     <p class="dont"><b>Đừng</b> nhấc phin khi cà phê còn đang nhỏ giọt. Ly cà phê sẽ lạt mà phin thì rớt nước ra bàn.</p>
   </section>
 
-  <div class="lane-link ll-end ll-tarp" style="--from:var(--tarp)">
+  <div class="lane-link ll-end ll-tarp" style="--from:var(--tarp);--to:var(--w-hong)">
     <svg class="ll-wire" aria-hidden="true"><path/></svg>
     <div class="ll-bulbs" aria-hidden="true"></div>
-    <a class="hang hang-glass ll-sign" href="#thuoc-phim" tabindex="-1" aria-hidden="true"><span class="hang-word">Một đêm</span><small>phim 90 giây</small></a>
+    <a class="hang hang-glass ll-sign" href="#thuoc-phim" tabindex="-1" aria-hidden="true"><span class="hang-word">Một sáng</span><small>phim 15 giây</small></a>
     <div class="ll-copy">
       <p class="ll-step">Hết hẻm</p>
-      <p class="ll-say">Ly đá tan gần hết, quán cuối cùng bắt đầu dọn ghế. Ngồi lại xem cả đêm vừa rồi.</p>
-      <a class="btn btn-ghost btn-sm ll-go" href="#thuoc-phim">Xem lại cả đêm <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      <p class="ll-say">Ly đá tan gần hết, nắng đã lên cao qua mái tôn. Ngồi lại xem cả buổi sáng vừa rồi.</p>
+      <a class="btn btn-ghost btn-sm ll-go" href="#thuoc-phim">Xem lại cả buổi sáng <svg aria-hidden="true"><use href="#i-down"/></svg></a>
     </div>
   </div>
 
   <!-- THƯỚC PHIM -->
   <section class="film" id="thuoc-phim" aria-labelledby="film-title">
     <div class="film-head">
-      <h2 id="film-title">Một đêm<br>theo đèn.</h2>
-      <p>Phim ngắn 90 giây, 10 cảnh, đi hết con hẻm từ lúc dây đèn bật sáng tới khi quán cuối cùng dọn ghế. Có phụ đề tiếng Việt và bản lời dẫn bên dưới.</p>
+      <h2 id="film-title">Một sáng<br>trong hẻm.</h2>
+      <p>Clip 15 giây ghé các hàng quán trong hẻm Sài Gòn: vỉ nướng, ổ bánh mì, ly nước đá, hàng ghế nhựa kê sát tường. Phim có nhạc riêng, nhạc nền của hẻm tự tắt khi phim chạy.</p>
     </div>
     <div class="screen" id="screen">
-      <video id="film-video" controls playsinline preload="metadata" poster="assets/phim/anh-bia.jpg" hidden>
-        <source src="assets/phim/phim-chuan-vi.mp4" type="video/mp4">
-        <track kind="captions" src="assets/phim/phu-de.vtt" srclang="vi" label="Tiếng Việt" default>
+      <video id="film-video" controls playsinline preload="metadata" poster="assets/phim/anh-bia.jpg?v=20261202d" hidden>
+        <source src="assets/phim/phim-chuan-vi.mp4?v=20261202d" type="video/mp4">
       </video>
       <div class="animatic" id="animatic">
         <div class="ani-frame" id="ani-frame">

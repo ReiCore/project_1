@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   let ctx = null, master = null, noiseBuf = null, brownBuf = null, verbBuf = null;
-  let ambient = null, motoTimer = null, on = false, music = null, out = null;
+  let ambient = null, motoTimer = null, birdTimer = null, on = false, music = null, out = null;
+  // buổi sáng (mặc định): chim sẻ ríu rít, xe máy đi làm qua lại dày hơn, trời vừa tạnh mưa; ?dem để nghe lại bản đêm
+  const SANG = !/[?&]dem(&|=|$)/.test(location.search);
   // OUT: nơi các tiếng đổ vào khi phát từ một nguồn âm trong không gian (Hẻm 360°); null thì ra loa chung
   let OUT = null;
 
@@ -156,6 +158,18 @@
       for (let i = 0; i < 6; i++) { tone(t + i * .17, 3100 + (i % 2) * 260, .08, .1, 'sine'); }
       return 1.1;
     },
+    // còi xe máy "tin tin": hai nốt lệch nhau của còi điện, kêu hai tiếng ngắn
+    coi() {
+      const t = ctx.currentTime + .02;
+      [0, .27].forEach(d0 => [415, 520].forEach(f => {
+        const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = f;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 950; bp.Q.value = 1.1;
+        const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t + d0); g.gain.exponentialRampToValueAtTime(.13, t + d0 + .012);
+        g.gain.setValueAtTime(.13, t + d0 + .16); g.gain.exponentialRampToValueAtTime(.0001, t + d0 + .21);
+        o.connect(bp).connect(g).connect(OUT || master); o.start(t + d0); o.stop(t + d0 + .25);
+      }));
+      return .6;
+    },
     // xe máy chạy ngang
     moto(gain) {
       const t = ctx.currentTime + .02, dur = 3.6, peak = gain || .14;
@@ -203,6 +217,22 @@
       for (let i = 0; i < 5; i++) noise(t + i * .15 + Math.random() * .03, .08, 'bandpass', 600 + Math.random() * 400, 1.3, .09, .02);
       return .8;
     },
+    // chim sẻ ríu rít buổi sáng: vài tiếng "chíp" ngắn, cao, lướt xuống; lệch trái phải ngẫu nhiên
+    chim(gain) {
+      const t0 = ctx.currentTime + .02, n = 2 + Math.floor(Math.random() * 4), peak = gain || .05;
+      let dest = OUT || master;
+      if (!OUT && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.random() * 1.6 - .8; p.connect(master); dest = p; }
+      let t = t0;
+      for (let i = 0; i < n; i++) {
+        const o = ctx.createOscillator(); o.type = 'sine';
+        const f0 = 4200 + Math.random() * 1800, d = .05 + Math.random() * .03;
+        o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * (.55 + Math.random() * .2), t + d);
+        const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d + .01);
+        o.connect(g).connect(dest); o.start(t); o.stop(t + d + .03);
+        t += d + .04 + Math.random() * .12;
+      }
+      return t - t0 + .1;
+    },
     // bật dây đèn
     switchOn() {
       const t = ctx.currentTime + .02;
@@ -211,7 +241,7 @@
     }
   };
 
-  /* ---------- nhạc nền “Sài Gòn đêm”: lo-fi 86 BPM, 32 nhịp (khoảng 89 giây) rồi lặp ----------
+  /* ---------- nhạc nền “Sài Gòn sáng” (bản đêm gọi “Sài Gòn đêm”): lo-fi 86 BPM, 32 nhịp (khoảng 89 giây) rồi lặp ----------
      Phím đàn điện + bass + trống nhẹ, câu nhạc ngũ cung giọng La thứ chơi kiểu luyến đàn bầu. */
   const BPM = 86, BEAT = 60 / BPM, SIX = BEAT / 4, BARS = 32;
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -375,13 +405,14 @@
     src.connect(f).connect(g).connect(master); src.start();
     ambient = { src, g };
     music = makeMusic(master, true); music.start(ctx.currentTime + .3, LV.music); lastMusic = LV.music;
-    const loop = () => { if (!on) return; S.moto(.03 + Math.random() * .04); motoTimer = setTimeout(loop, 9000 + Math.random() * 12000); };
+    const loop = () => { if (!on) return; S.moto(.03 + Math.random() * .04); motoTimer = setTimeout(loop, SANG ? 6000 + Math.random() * 8000 : 9000 + Math.random() * 12000); };
     motoTimer = setTimeout(loop, 5000);
+    if (SANG) { const birds = () => { if (!on) return; S.chim(.012 + Math.random() * .022); birdTimer = setTimeout(birds, 2200 + Math.random() * 5500); }; birdTimer = setTimeout(birds, 1200); }
     try { scape = makeScape(); } catch (e) { scape = null; }
     clearInterval(mixTimer); mixTimer = setInterval(mix, 250); mix();
   }
   function stopAmbient() {
-    clearTimeout(motoTimer); clearInterval(mixTimer); mixTimer = null;
+    clearTimeout(motoTimer); clearTimeout(birdTimer); clearInterval(mixTimer); mixTimer = null;
     if (scape) { scape.stop(); scape = null; }
     if (music) { music.stop(); music = null; }
     if (!ambient) return;
@@ -516,7 +547,7 @@
       s.loop = () => { clearTimeout(timer); g.gain.setTargetAtTime(.0001, ctx.currentTime, .15); try { src.stop(ctx.currentTime + .8); } catch (e) {} };
     }
     const KIND = {
-      banhmi: { gain: .9 }, hutieu: { gain: 1, ref: 2 }, comtam: { gain: 1 }, caphe: { gain: .9 },
+      banhmi: { gain: .9 }, hutieu: { gain: 1, ref: 2 }, comtam: { gain: 1 }, caphe: { gain: .9 }, xe: { gain: 1, ref: 2.2, roll: 1.1 },
       pho: { gain: 1, ref: 4, roll: .7, wet: .4 }
     };
     return {
@@ -536,8 +567,24 @@
         if (kind === 'banhmi') { s.every('crunch', 3.4, 6.5, 1.2); s.every('knife', 2.4, 5.5, 2.6); }
         else if (kind === 'hutieu') s.every('knockPattern', 2.4, 3.2, .4);
         else if (kind === 'comtam') { bed(s, 'than'); s.every('fan', 5, 9, 3); }
-        else if (kind === 'caphe') { s.every('ice', 3.5, 7, 2); s.every('stir', 9, 15, 6); s.every('drip', 1.2, 2.6, 1.5); }
-        else if (kind === 'pho') { bed(s, 'pho'); s.every('moto', 5, 11, 1.5); }
+        else if (kind === 'caphe') { s.every('ice', 3.5, 7, 2); s.every('stir', 9, 15, 6); s.every('drip', 1.2, 2.6, 1.5); if (SANG) s.every('chim', 2.5, 6, 1); } // sáng: lồng chim treo cạnh bàn cà phê
+        else if (kind === 'pho') { bed(s, 'pho'); s.every('moto', SANG ? 3.5 : 5, SANG ? 8 : 11, 1.5); if (SANG) s.every('chim', 4, 9, 2); }
+        else if (kind === 'xe') {
+          // máy xe số bốn thì: tiếng nổ trầm phành phạch theo nhịp, ga lên thì nhịp nhanh, tiếng cao hơn; engine(-1) là tắt máy
+          const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(); o1.type = 'sawtooth'; o2.type = 'square';
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 1.4;
+          const am = ctx.createGain(), lfo = ctx.createOscillator(), dep = ctx.createGain(), g = ctx.createGain();
+          am.gain.value = .6; dep.gain.value = .4; lfo.type = 'square'; lfo.frequency.value = 9; g.gain.value = .0001;
+          lfo.connect(dep).connect(am.gain);
+          o1.connect(lp); o2.connect(lp); lp.connect(am).connect(g).connect(s.inG);
+          [o1, o2, lfo].forEach(o => o.start());
+          s.engine = v => {
+            if (v < 0) { setP(g.gain, .0001); return; }
+            const k = Math.min(1, v / 3);
+            setP(g.gain, .16 + k * .14); setP(o1.frequency, 36 + k * 30); setP(o2.frequency, 72 + k * 60); setP(lfo.frequency, 9 + k * 14); setP(lp.frequency, 480 + k * 600);
+          };
+          s.loop = () => { setP(g.gain, .0001); [o1, o2, lfo].forEach(o => { try { o.stop(ctx.currentTime + .5); } catch (e) {} }); };
+        }
         return s;
       },
       // một tiếng phát một lần tại một điểm
@@ -568,7 +615,7 @@
   // mưa lất phất: nền rì rào và những hạt rơi lách tách lệch trái phải ngẫu nhiên. Nút Bật/Tắt mưa ở Hẻm 360° phát sự kiện
   // 'hemrain': tạnh thì tiếng mưa nhỏ dần rồi thôi, giọt nước từ mái còn rớt thêm một lúc
   const rains = new Set();
-  let rainOn = true, rainOffAt = 0;
+  let rainOn = !SANG, rainOffAt = 0;
   window.addEventListener('hemrain', e => {
     rainOn = !(e.detail && e.detail.on === false);
     if (!rainOn && ctx) rainOffAt = ctx.currentTime;

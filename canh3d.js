@@ -2,7 +2,7 @@
    - Mô hình quét từ đồ thật (.glb trong assets/3d/models, giấy phép CC BY, ghi công ở hồ sơ mục 11): tải một lần,
      sửa vật liệu, cắt phần nền dính theo lúc quét, rồi thu về đúng kích thước thật.
    - Vật liệu ảnh thật (assets/3d/tex, Poly Haven CC0): màu, độ gồ ghề (normal), độ nhám.
-   - Ánh sáng môi trường (assets/3d/env/dem.hdr, Poly Haven CC0): phản chiếu trên kính, vũng nước, kim loại.
+   - Ánh sáng môi trường (assets/3d/env/sang.hdr buổi sáng, dem.hdr bản đêm; Poly Haven CC0): phản chiếu trên kính, vũng nước, kim loại.
    - Hậu kỳ như máy quay: quầng sáng quanh đèn (bloom), nhòe trên dưới kiểu tilt-shift, tông màu phim, hạt nhiễu,
      viền tối. Vẽ vào ảnh trung gian dải động cao (half float), tự lùi về cách vẽ thường nếu máy không hỗ trợ.
    - Mở trang bằng file:// thì trình duyệt chặn tải tư liệu: Canh3D.ok = false, hai cảnh tự dùng hình dựng bằng code. */
@@ -54,16 +54,17 @@
   };
 
   /* ---------- ánh sáng môi trường ---------- */
-  let envP = null;
-  C.env = function (renderer) {
+  const envP = {};
+  // name: 'sang' (mặc định, phố buổi sáng có nắng) hoặc 'dem'
+  C.env = function (renderer, name) {
     if (!C.ok || !T.RGBELoader) return Promise.resolve(null);
-    if (envP) return envP;
-    envP = new Promise(res => {
-      new T.RGBELoader().load(BASE + 'env/dem.hdr', hdr => {
+    name = name || 'sang';
+    if (envP[name]) return envP[name];
+    return (envP[name] = new Promise(res => {
+      new T.RGBELoader().load(BASE + 'env/' + name + '.hdr', hdr => {
         try { const pm = new T.PMREMGenerator(renderer); const t = pm.fromEquirectangular(hdr).texture; hdr.dispose(); pm.dispose(); res(t); } catch (e) { res(null); }
       }, undefined, () => res(null));
-    });
-    return envP;
+    }));
   };
 
   /* ---------- mô hình quét ---------- */
@@ -387,6 +388,31 @@ void main(){
   gl_FragColor = s;
 }`
   };
+  /* nhòe kiểu ống kính (tilt-shift như chụp mô hình thu nhỏ): một lượt, 48 mẫu rải theo vòng xoắn góc vàng trong một hình tròn
+     nên điểm sáng nhỏ ở vùng nhòe loang thành đốm tròn đều như ống kính thật (bokeh). Bán kính nhòe tăng dần ra xa dải nét.
+     Mẫu sáng được tính nặng hơn để đèn nổi thành đĩa sáng; mẫu nét hơn chỗ đang vẽ thì chỉ lấy khi đốm của nó phủ tới. */
+  const BOKEH = {
+    uniforms: { tDiffuse: { value: null }, uTexel: { value: new T.Vector2(1, 1) }, uCenter: { value: .5 }, uBand: { value: .18 }, uAmt: { value: 0 } },
+    vertexShader: VS,
+    fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uTexel; uniform float uCenter, uBand, uAmt; varying vec2 vUv;
+float coc(float y) { return smoothstep(uBand, uBand + .36, abs(y - uCenter)) * uAmt; }
+void main(){
+  vec4 c0 = texture2D(tDiffuse, vUv);
+  float rad = coc(vUv.y);
+  if (rad < .6) { gl_FragColor = c0; return; }
+  vec3 acc = c0.rgb; float ws = 1.;
+  for (int i = 0; i < 48; i++) {
+    float fi = float(i) + .5, rr = sqrt(fi / 48.) * rad, a = fi * 2.39996323;
+    vec2 o = vec2(cos(a), sin(a)) * rr * uTexel;
+    vec3 s = texture2D(tDiffuse, vUv + o).rgb;
+    float cover = smoothstep(rr - 1.5, rr + .5, coc(vUv.y + o.y) + .75);
+    float l = dot(s, vec3(.2126, .7152, .0722));
+    float w = cover * (1. + 5. * smoothstep(.7, 2.6, l));
+    acc += s * w; ws += w;
+  }
+  gl_FragColor = vec4(acc / ws, 1.);
+}`
+  };
   const FINAL = {
     uniforms: { tDiffuse: { value: null }, uExpo: { value: 1 }, uVig: { value: .5 }, uGrain: { value: .035 }, uCA: { value: .006 }, uTime: { value: 0 },
       uRes: { value: new T.Vector2(1, 1) }, uLift: { value: new T.Color(0x0d0f12) }, uWarm: { value: .5 }, uSat: { value: 1.05 } },
@@ -453,8 +479,9 @@ void main(){ vec4 c = texture2D(tDiffuse, vUv);
       const m = new T.ShaderMaterial({ uniforms: T.UniformsUtils.clone(def.uniforms), vertexShader: VS_FS, fragmentShader: def.fragmentShader, depthTest: false, depthWrite: false });
       return { pass: new PP.ShaderPass(m, 'tDiffuse'), u: m.uniforms };
     };
-    let th = null, tv = null;
-    if (o.tilt) { th = shaderPass(TILT); tv = shaderPass(TILT); comp.addPass(th.pass); comp.addPass(tv.pass); }
+    let th = null, tv = null, bk = null;
+    if (o.tilt === 'bokeh') { bk = shaderPass(BOKEH); comp.addPass(bk.pass); }
+    else if (o.tilt) { th = shaderPass(TILT); tv = shaderPass(TILT); comp.addPass(th.pass); comp.addPass(tv.pass); }
     const fin = shaderPass(FINAL); comp.addPass(fin.pass);
     // không có khử răng cưa phần cứng thì khử bằng SMAA, sau khi đã ra ảnh cuối (dải sáng thấp, đúng chỗ SMAA làm tốt nhất)
     if (!o.msaa) comp.addPass(new PP.EffectPass(camera, new PP.SMAAEffect({ preset: PP.SMAAPreset.HIGH, edgeDetectionMode: PP.EdgeDetectionMode.COLOR })));
@@ -463,14 +490,17 @@ void main(){ vec4 c = texture2D(tDiffuse, vUv);
     renderer.toneMapping = T.NoToneMapping; renderer.outputEncoding = T.LinearEncoding;
     const k = 1.4;
     return {
-      comp, ao, fin: fin.u, tilt: th ? th.u : null, modern: true,
+      comp, ao, fin: fin.u, tilt: th ? th.u : bk ? bk.u : null, modern: true,
       // giữ cách gọi cũ: post.bloom.strength = …
       bloom: bloomFx ? { get strength() { return bloomFx.intensity / k; }, set strength(v) { bloomFx.intensity = v * k; } } : null,
-      setTilt(center, band, amt) { if (!th) return; [th, tv].forEach(p => { p.u.uCenter.value = center; p.u.uBand.value = band; p.u.uAmt.value = amt; }); },
+      // amt: với nhòe ống kính là bán kính đốm lớn nhất tính bằng điểm ảnh; với tilt-shift cũ là bước lấy mẫu
+      setTilt(center, band, amt) { [th, tv, bk].forEach(p => { if (!p) return; p.u.uCenter.value = center; p.u.uBand.value = band; p.u.uAmt.value = amt; }); },
+      bokeh: !!bk,
       setSize(w, h, pr) {
         comp.setSize(w, h, false);
         const W = Math.max(1, Math.round(w * pr)), H = Math.max(1, Math.round(h * pr));
         if (th) { th.u.uDir.value.set(1 / W, 0); tv.u.uDir.value.set(0, 1 / H); }
+        if (bk) bk.u.uTexel.value.set(1 / W, 1 / H);
         fin.u.uRes.value.set(W, H);
       },
       render(t) { fin.u.uTime.value = t || 0; comp.render(); }
@@ -493,19 +523,21 @@ void main(){ vec4 c = texture2D(tDiffuse, vUv);
       comp.addPass(new T.RenderPass(scene, camera));
       let bloom = null;
       if (T.UnrealBloomPass && o.bloom) { bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), o.bloom[0], o.bloom[1], o.bloom[2]); comp.addPass(bloom); }
-      let th = null, tv = null;
-      if (o.tilt) { th = new T.ShaderPass(TILT); tv = new T.ShaderPass(TILT); comp.addPass(th); comp.addPass(tv); }
+      let th = null, tv = null, bk = null;
+      if (o.tilt === 'bokeh') { bk = new T.ShaderPass(BOKEH); comp.addPass(bk); }
+      else if (o.tilt) { th = new T.ShaderPass(TILT); tv = new T.ShaderPass(TILT); comp.addPass(th); comp.addPass(tv); }
       const fin = new T.ShaderPass(FINAL); comp.addPass(fin);
       if (o.lift != null) fin.uniforms.uLift.value.set(o.lift);
       if (o.expo) fin.uniforms.uExpo.value = o.expo;
       renderer.toneMapping = T.NoToneMapping; renderer.outputEncoding = T.LinearEncoding;
       const api = {
-        comp, bloom, fin: fin.uniforms, tilt: th ? th.uniforms : null,
-        setTilt(center, band, amt) { if (!th) return; [th, tv].forEach(p => { p.uniforms.uCenter.value = center; p.uniforms.uBand.value = band; p.uniforms.uAmt.value = amt; }); },
+        comp, bloom, fin: fin.uniforms, tilt: th ? th.uniforms : bk ? bk.uniforms : null, bokeh: !!bk,
+        setTilt(center, band, amt) { [th, tv, bk].forEach(p => { if (!p) return; p.uniforms.uCenter.value = center; p.uniforms.uBand.value = band; p.uniforms.uAmt.value = amt; }); },
         setSize(w, h, pr) {
           comp.setPixelRatio(pr); comp.setSize(w, h);
           const W = Math.max(1, Math.round(w * pr)), H = Math.max(1, Math.round(h * pr));
           if (th) { th.uniforms.uDir.value.set(1 / W, 0); tv.uniforms.uDir.value.set(0, 1 / H); }
+          if (bk) bk.uniforms.uTexel.value.set(1 / W, 1 / H);
           fin.uniforms.uRes.value.set(W, H);
         },
         render(t) { fin.uniforms.uTime.value = t || 0; comp.render(); }

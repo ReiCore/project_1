@@ -367,5 +367,65 @@
     };
   }
 
-  window.Nguoi3D = { ok: true, load, make, seatOn, ik, posedBox, canon, retarget, quatNan };
+  /* ---------- nhìn theo và chớp mắt (gọi mỗi khung hình, sau khi chạy hoạt ảnh) ----------
+     look(p, đích, muốn, dt): cổ quay một phần, đầu quay nốt, mắt (nếu mô hình có xương mắt) nhìn đúng vào đích trong thế giới.
+     "muốn" 0..1 là mức muốn nhìn, đổi dần cho êm. Hướng nhìn thẳng của từng xương lấy ở lần gọi đầu, lúc người đang nhìn về
+     trước mặt (+z của wrap). Góc quay giới hạn như cổ người: ngang 70°, ngẩng 20°, cúi 30°; đích ở sau lưng thì thôi nhìn.
+     blink(p, dt): mô hình có xương mí mắt (Renderpeople) thì vài giây chớp một lần, thỉnh thoảng chớp đôi. */
+  const lv = [0, 1, 2, 3, 4].map(() => new T.Vector3()), lq = [0, 1, 2, 3, 4].map(() => new T.Quaternion()), QI = new T.Quaternion();
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function lookSetup(p) {
+    const b = p.by;
+    p.wrap.updateMatrixWorld(true);
+    const f = new T.Vector3(0, 0, 1).applyQuaternion(p.wrap.getWorldQuaternion(new T.Quaternion()));
+    // xương không có trong hoạt ảnh thì mỗi khung phải trả về tư thế cũ trước khi xoay, kẻo góc xoay cộng dồn
+    const clips = [p.idle, p.walk].filter(Boolean).map(a => a.getClip()), has = bone => clips.some(c => c.tracks.some(t => t.name === bone.name + '.quaternion'));
+    const mk = (bone, k) => ({ bone, k, q0: bone.quaternion.clone(), anim: has(bone), fwd: f.clone().applyQuaternion(bone.getWorldQuaternion(new T.Quaternion()).invert()).normalize() });
+    const chain = []; if (b.neck) chain.push(mk(b.neck, .35)); if (b.head) chain.push(mk(b.head, 1));
+    const eyes = [b.lefteye || b.eye_l, b.righteye || b.eye_r].filter(Boolean).map(e => mk(e, 1));
+    const lids = [b.eyelid_l, b.eyelid_r].filter(Boolean).map(bone => ({ bone, q0: bone.quaternion.clone(), anim: has(bone) }));
+    p.lk = { chain, eyes, lids, w: 0, next: 1 + Math.random() * 3, bt: -1 };
+  }
+  // xoay xương sao cho hướng nhìn thẳng của nó tiến về dir một phần amt (trong thế giới)
+  function turn(c, dir, amt) {
+    const wq = c.bone.getWorldQuaternion(lq[0]), cur = lv[0].copy(c.fwd).applyQuaternion(wq);
+    lq[1].setFromUnitVectors(cur, dir); lq[2].copy(QI).slerp(lq[1], amt).multiply(wq);
+    c.bone.quaternion.copy(c.bone.parent.getWorldQuaternion(lq[3]).invert().multiply(lq[2]));
+    c.bone.updateMatrixWorld(true);
+  }
+  function look(p, target, want, dt) {
+    if (!p.by.head) return;
+    if (!p.lk) lookSetup(p);
+    const L = p.lk;
+    p.wrap.updateMatrixWorld(true);
+    const hp = p.by.head.getWorldPosition(lv[1]), dir = lv[2].subVectors(target, hp).normalize();
+    const wq = p.wrap.getWorldQuaternion(lq[4]), loc = lv[3].copy(dir).applyQuaternion(lq[3].copy(wq).invert());
+    let yaw = Math.atan2(loc.x, loc.z), pit = Math.asin(clamp(loc.y, -1, 1));
+    if (Math.abs(yaw) > 2) want = 0;
+    yaw = clamp(yaw, -1.2, 1.2); pit = clamp(pit, -.5, .35);
+    loc.set(Math.sin(yaw) * Math.cos(pit), Math.sin(pit), Math.cos(yaw) * Math.cos(pit)).applyQuaternion(wq);
+    L.w += (want - L.w) * Math.min(1, dt * 2.2);
+    L.chain.concat(L.eyes).forEach(c => { if (!c.anim) { c.bone.quaternion.copy(c.q0); c.bone.updateMatrixWorld(true); } });
+    if (L.w < .01) return;
+    L.chain.forEach(c => turn(c, loc, c.k * L.w));
+    L.eyes.forEach(c => {
+      const e = lv[4].subVectors(target, c.bone.getWorldPosition(lv[1])).normalize();
+      const cur = lv[0].copy(c.fwd).applyQuaternion(c.bone.getWorldQuaternion(lq[0]));
+      if (cur.angleTo(e) < .45) turn(c, e, L.w);
+    });
+  }
+  function blink(p, dt) {
+    if (!p.lk) lookSetup(p);
+    const L = p.lk; if (!L.lids.length) return;
+    L.next -= dt;
+    if (L.next <= 0 && L.bt < 0) L.bt = 0;
+    let k = 0;
+    if (L.bt >= 0) {
+      L.bt += dt; const u = L.bt / .17; k = u < .45 ? u / .45 : Math.max(0, 1 - (u - .45) / .55);
+      if (u >= 1) { L.bt = -1; L.next = Math.random() < .18 ? .22 : 2.2 + Math.random() * 3.5; }
+    }
+    L.lids.forEach(l => { if (!l.anim) l.bone.quaternion.copy(l.q0); if (k > 0) l.bone.rotateZ(-.62 * k); l.bone.updateMatrixWorld(true); });
+  }
+
+  window.Nguoi3D = { ok: true, load, make, seatOn, ik, posedBox, canon, retarget, quatNan, look, blink };
 })();

@@ -1,22 +1,22 @@
-/* Ảnh tham khảo tạm thời (giấy phép mở, có ghi công), phần lớn từ Wikimedia Commons.
+/* Ảnh tham khảo tạm thời (Pexels và Wikimedia Commons, có ghi công).
    Website chỉ dùng ảnh ở đây khi assets/anh/ chưa có ảnh nhóm tự chụp cùng tên.
    Trang web không in ghi công lên ảnh; tác giả, giấy phép, nguồn ghi ở đây và ở mục 11 của ho-so.html. Khi nhóm đã chụp đủ, có thể xóa cả thư mục này. */
 window.ANH_THAM_KHAO = {
  "banh-mi": {
-  "alt": "Ổ bánh mì xẻ dọc: pa tê, thịt nguội, đồ chua, dưa leo, ớt và ngò",
-  "pos": "38% 50%",
-  "author": "Stu Spivack",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.vi",
-  "page": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC.jpg"
+  "alt": "Ổ bánh mì vỏ vàng giòn kẹp chả, thịt nguội, ớt, dưa leo, ngò, đặt trên tờ báo",
+  "pos": "65% 55%",
+  "author": "Hậu Mai",
+  "license": "Giấy phép Pexels",
+  "licenseUrl": "https://www.pexels.com/vi-vn/license/",
+  "page": "https://www.pexels.com/photo/32961654/"
  },
  "hu-tieu-go": {
-  "alt": "Đêm mưa Sài Gòn: người bán hàng rong che dù bên lề đường, đèn xe in trên mặt đường ướt",
-  "pos": "50% 62%",
-  "author": "M Huy Photography",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.vi",
-  "page": "https://commons.wikimedia.org/wiki/File:Under_the_rain_-_Flickr_-_M_Huy_Photography.jpg"
+  "alt": "Xe hủ tiếu gõ bên vỉa hè Sài Gòn, chị bán hàng đứng sau nồi nước lèo, ghế nhựa xanh xếp cạnh",
+  "pos": "50% 52%",
+  "author": "Trần Phan Phạm Lê",
+  "license": "Giấy phép Pexels",
+  "licenseUrl": "https://www.pexels.com/vi-vn/license/",
+  "page": "https://www.pexels.com/photo/36696103/"
  },
  "hu-tieu-to": {
   "alt": "Tô hủ tiếu Nam Vang nhìn từ trên xuống: tôm, nước dùng trong, hành lá",
@@ -35,28 +35,28 @@ window.ANH_THAM_KHAO = {
   "page": "https://commons.wikimedia.org/wiki/File:C%C6%A1m_t%E1%BA%A5m_SG_%E1%BB%9F_ch%E1%BB%A3_BL_ng8th4n2023_(d%C4%A9a_c%C6%A1m_s%C6%B0%E1%BB%9Dn_tr%E1%BB%A9ng_ch%E1%BA%A3)_(3).jpg"
  },
  "com-tam-than": {
-  "alt": "Thịt ướp đỏ nướng trên vỉ than, khói bốc lên, ở một xe hàng ven công viên Lê Thị Riêng",
-  "pos": "50% 42%",
-  "author": "Phương Huy",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.vi",
-  "page": "https://commons.wikimedia.org/wiki/File:Th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng_than_(tr%C6%B0%E1%BB%9Bc_Cv_LTR),_ng26th9n2022_(3).jpg"
+  "alt": "Thịt nướng trên vỉ, lửa than bùng lên, tay cầm kẹp gắp",
+  "pos": "50% 45%",
+  "author": "Min An",
+  "license": "Giấy phép Pexels",
+  "licenseUrl": "https://www.pexels.com/vi-vn/license/",
+  "page": "https://www.pexels.com/photo/1482803/"
  },
  "ca-phe-phin": {
-  "alt": "Phin nhôm đặt trên ly, cà phê đen nằm trên lớp sữa đặc",
-  "pos": "50% 38%",
-  "author": "Phương Huy",
-  "license": "CC0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.vi",
-  "page": "https://commons.wikimedia.org/wiki/File:Cafe_%C4%90%E1%BA%A3o_c%C3%A1_Koi_ng10th9n2022_(ly_c%C3%A0_ph%C3%AA_s%E1%BB%AFa_n%C3%B3ng)_(3).jpg"
+  "alt": "Phin cà phê inox đặt trên ly thủy tinh, hũ cà phê phía sau",
+  "pos": "50% 48%",
+  "author": "Mikhail Nilov",
+  "license": "Giấy phép Pexels",
+  "licenseUrl": "https://www.pexels.com/vi-vn/license/",
+  "page": "https://www.pexels.com/photo/6932521/"
  },
  "ca-phe-ghe": {
-  "alt": "Vỉa hè Sài Gòn giờ trưa: khách ngồi ghế nhựa thấp sát mép đường",
-  "pos": "50% 62%",
-  "author": "RG72",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.vi",
-  "page": "https://commons.wikimedia.org/wiki/File:Homoj_tagman%C4%9Das_sur_trotuaro_en_Ho-%C4%88i-Min-urbo.jpg"
+  "alt": "Góc phố Sài Gòn nhìn từ trên cao: khách ngồi ghế nhựa thấp quanh bàn nhỏ ngay bên đường",
+  "pos": "50% 50%",
+  "author": "Alan Turkus from Hopewell, New Jersey, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.vi",
+  "page": "https://commons.wikimedia.org/wiki/File:Saigon_Street_Corner_Dining_(at_noon).jpg"
  },
  "hem-dem": {
   "alt": "Hẻm 40 Bùi Viện ban đêm, dãy xe máy và bảng hiệu sáng đèn",
